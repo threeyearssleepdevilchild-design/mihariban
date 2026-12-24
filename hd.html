@@ -208,7 +208,7 @@ const bodies=COL.map(c=>{const b=new THREE.Group();scene.add(b);b.visible=false;
  box(0.36,0.6,0.22,0,1.1,0,lam(c),false,b);box(0.3,0.8,0.18,0,0.4,0,lam(0x2f3a55),false,b);box(0.2,0.24,0.2,0,1.54,0,lam(0xe0b898),false,b);box(0.07,0.07,0.2,0.2,1.2,0.2,new THREE.MeshBasicMaterial({color:0xfff0c0}),false,b);return b;});
 
 let ac=null;
-function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){ac=null;}return ac;}
+function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();loadSnd();}catch(e){ac=null;}return ac;}
 function peta(v){const a=ac;if(!a)return;const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*0.09|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*0.011));n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=850;const g=a.createGain();g.gain.value=v;n.connect(f).connect(g).connect(a.destination);n.start();}
 function sting(){const a=ac;if(!a)return;const t=a.currentTime;const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(72,t);o.frequency.exponentialRampToValueAtTime(38,t+1.3);const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.5);
  const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*0.9|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2300;f.Q.value=5;const g2=a.createGain();g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.18,t+0.02);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.9);n.connect(f).connect(g2).connect(a.destination);n.start(t);}
@@ -218,10 +218,16 @@ let dist=null;function crunch(){if(!dist){dist=new Float32Array(1024);for(let i=
 function nz(t,len,type,f0,f1,q,v,out){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*len|0,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+len);const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+len*.12);g.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(f).connect(g).connect(out);n.start(t);}
 function scream(t,len,base,v,out){const g=ac.createGain(),c=crunch(),f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(1100,t);f.frequency.linearRampToValueAtTime(2300,t+len*.25);f.frequency.linearRampToValueAtTime(700,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.025);g.gain.setValueAtTime(v,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);
  for(const k of[1,1.06,1.49,2.03]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(base*k,t);o.frequency.linearRampToValueAtTime(base*k*1.7,t+len*.2);o.frequency.exponentialRampToValueAtTime(base*k*.55,t+len);const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=23+k*9;lg.gain.value=base*k*.12;l.connect(lg).connect(o.frequency);o.connect(c);o.start(t);l.start(t);o.stop(t+len);l.stop(t+len);}c.connect(f).connect(g).connect(out);}
-function attackSound(){if(!ac)return;const t=ac.currentTime,m=ac.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=12;const g=ac.createGain();g.gain.value=.7;m.connect(g).connect(ac.destination);
+// 本物の鳴き声から作った音（snd/）。読めなかったときだけ、下の合成音を使う
+const SND={},pick=(new URLSearchParams(location.search).get('snd')||'').match(/^[abc]$/)?.[0];let sndT=false;
+function loadSnd(){if(!ac||sndT)return;sndT=true;for(const n of['attack_a','attack_b','attack_c','cry_a','cry_b','cry_c','neck'])fetch('snd/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,ng)=>ac.decodeAudioData(b,ok,ng))).then(b=>SND[n]=b).catch(()=>{});}
+const vo=()=>pick||'abc'[Math.random()*3|0];
+function playS(n,v,far=0){const b=SND[n];if(!b)return false;const q=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();q.buffer=b;q.playbackRate.value=n[0]==='a'?1:.96+Math.random()*.08;f.type='lowpass';f.frequency.value=Math.max(700,16000*Math.exp(-far*.22));g.gain.value=v;q.connect(f).connect(g).connect(ac.destination);q.start();return true;}
+function neck(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.1:.9/(1+d*d*.06));if(v>.03)playS('neck',v,d);}
+function attackSound(){if(!ac)return;if(playS('attack_'+vo(),.8))return;const t=ac.currentTime,m=ac.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=12;const g=ac.createGain();g.gain.value=.7;m.connect(g).connect(ac.destination);
  nz(t+.12,.46,'bandpass',500,2600,3,.10,m);const h=t+.62;scream(h,1.35,330,.5,m);nz(h,.5,'lowpass',2400,120,1,.9,m);nz(h,1.5,'bandpass',2800,900,2,.22,m);
  for(const[a,v]of[[.17,.8],[.25,.6],[.36,.7],[.9,.4],[1.22,.45]])nz(h+a,.1,'lowpass',700,120,1,v,m);for(let i=0;i<4;i++)nz(t+2.35+i*.17,.16,'lowpass',420,90,1,.35,m);}
-function cry(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.05:.32/(1+d*d*.05));if(v<.012)return;scream(ac.currentTime,.75,210,v,ac.destination);}
+function cry(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.05:.32/(1+d*d*.05));if(v<.012)return;if(playS('cry_'+vo(),Math.min(.6,v*1.8),d))return;scream(ac.currentTime,.75,210,v,ac.destination);}
 function soundAt(x,z,vol,kind){ // アルキの耳で聞く。ミハリには音が届かない
  if(!ac||view==='cam')return;const far=net&&view==='god',dx=far?x-10:x-pl.x,dz=far?0.1:z-pl.z,d=far?6:Math.hypot(dx,dz);let v=far?vol*0.3:vol/(1+d*d*0.12);if(!far&&roomAt(x,z)!==roomAt(pl.x,pl.z))v*=0.6;if(v<0.01)return;
  const t=ac.currentTime,n=ac.createBufferSource(),len=kind==='door'?0.35:kind==='bang'?0.2:0.09,b=ac.createBuffer(1,ac.sampleRate*len|0,ac.sampleRate),q=b.getChannelData(0);
@@ -559,7 +565,7 @@ function draw(){
  camera.updateMatrixWorld();
 }
 const ang=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
-let lastM='wait',nT=0,kT=0,mx0=4,mz0=-4.6;
+let lastM='wait',lastN=false,nT=0,kT=0,mx0=4,mz0=-4.6;
 function update(dt){
  if(auth())time+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').hidden=true;
  for(const d of DOORS){d.a+=((d.open?1.9:0)-d.a)*Math.min(1,dt*7);d.g.rotation.y=d.z===0?d.a:-d.a;}
@@ -586,7 +592,7 @@ function update(dt){
  // 怪異の足音と、扉を叩く音
  if(!fx){const m=Math.hypot(mo.x-mx0,mo.z-mz0);if(m<1)mo.step+=m;if(mo.step>0.62){mo.step=0;soundAt(mo.x,mo.z,0.9,'peta');}}mx0=mo.x;mz0=mo.z;
  kT-=dt;if(mo.knock&&kT<=0){kT=0.45;soundAt(mo.x,mo.z,1,'bang');}
- if(wake>0)wake-=dt;if(mo.mode==='chase'&&lastM!=='chase')cry(mo.x,mo.z);lastM=mo.mode;
+ if(wake>0)wake-=dt;if(mo.mode==='chase'&&lastM!=='chase')cry(mo.x,mo.z);lastM=mo.mode;const nk=mo.sus>.45&&mo.mode!=='chase'&&!fx;if(nk&&!lastN)neck(mo.x,mo.z);lastN=nk;
  news();opsUI();pose(dt);if(!playing)return;
  use=canPlay()?findUse():null;$('hint').hidden=!use;if(use)$('hint').textContent=(touch?'':'E：')+use.t;
 }
@@ -685,7 +691,7 @@ function hdFrame(dt,raw){fT+=raw;fN++;if(fT>.6){const f=fN/fT;$('fps').textConte
  amb.intensity*=view==='walk'?1.25:1.5;}
 const clock=new THREE.Clock();
 function tick(){const raw=clock.getDelta(),dt=Math.min(raw,0.05);netTick(dt);if(playing)update(dt);draw();hdFrame(dt,raw);renderer.render(scene,camera);requestAnimationFrame(tick);}
-window.__ok=true;window.proto={setQ,setEnc(t){if(enc){enc.t=t;fx={t};}},get pose(){return{mode:mo.mode,sus:mo.sus}},hdFrame,render(){hdFrame(.01,.01);renderer.render(scene,camera)},pl,mo,DOORS,TUNE,setView,doUse,hearNoise,get net(){return net},get W(){return W},get roster(){return roster},get u(){return{lights:Object.keys(lights),shut,pw,pwLock}},set pw(v){pw=v},act,roomAt,get s(){return{running,view,role,frozen,hasKey,power,caught:times(ME()),playing,time,enc:!!enc,fx:!!fx,use:use&&use.t}},step(n,dt=0.033){for(let i=0;i<n;i++){if(playing)update(dt);draw();}}};
+window.__ok=true;window.proto={SND,setQ,setEnc(t){if(enc){enc.t=t;fx={t};}},get pose(){return{mode:mo.mode,sus:mo.sus}},hdFrame,render(){hdFrame(.01,.01);renderer.render(scene,camera)},pl,mo,DOORS,TUNE,setView,doUse,hearNoise,get net(){return net},get W(){return W},get roster(){return roster},get u(){return{lights:Object.keys(lights),shut,pw,pwLock}},set pw(v){pw=v},act,roomAt,get s(){return{running,view,role,frozen,hasKey,power,caught:times(ME()),playing,time,enc:!!enc,fx:!!fx,use:use&&use.t}},step(n,dt=0.033){for(let i=0;i<n;i++){if(playing)update(dt);draw();}}};
 $('oB').textContent='夜の公民館から脱出する協力ホラーの試作です。アルキは館内を歩き、ミハリは監視カメラで見守り、照明とシャッターで助けます。カメラに映っている間、怪異は動けません。明るい部屋には入ってきません。音が出て、急に驚かす演出があります。';
 $('oC').textContent=touch?'アルキの操作：画面の左側で移動、右側で見回す。左のスティックを大きく倒すと走ります。走る音は遠くまで聞こえます。':'アルキの操作：WASDで移動、マウスで見回す、Eで調べる、Shiftで走る、Qで振り向く。走る音は遠くまで聞こえます。';
 $('multi').textContent=invited?'部屋に入る':'部屋を作る';$('go').hidden=$('multi').hidden=false;ui();pose(0.01);setQ(true);tick();

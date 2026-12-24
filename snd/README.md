@@ -1,0 +1,14 @@
+# 音の素材
+すべて Freesound の CC0（クレジット不要）の録音から作成。ESC-50 データセット経由で取得し、tools/mksnd.py で加工。
+- Pig - Scream 5 - 96kHz.wav / JarredGibb / http://www.freesound.org/people/JarredGibb/sounds/233151/
+- Pig Squealing.mp3 / TheAcidRomance / http://www.freesound.org/people/TheAcidRomance/sounds/260640/
+- Pig Squealing.mp3 / TheAcidRomance / http://www.freesound.org/people/TheAcidRomance/sounds/260640/
+- MAD CAT !.wav / temawas / http://www.freesound.org/people/temawas/sounds/133047/
+- MAD CAT !.wav / temawas / http://www.freesound.org/people/temawas/sounds/133047/
+- catAttack.wav / Zabuhailo / http://www.freesound.org/people/Zabuhailo/sounds/146972/
+- Distressed Mother Cow and Calves.wav / lolamadeus / http://www.freesound.org/people/lolamadeus/sounds/194899/
+- crow.wav / nigelcoop / http://www.freesound.org/people/nigelcoop/sounds/75162/
+- Breath Human Sci.wav / cidchili / http://www.freesound.org/people/cidchili/sounds/54961/
+- Frightened Breathing.aiff / nickrave / http://www.freesound.org/people/nickrave/sounds/112557/
+- kast_extreem_kraken.mp3 / stijnjobse / http://www.freesound.org/people/stijnjobse/sounds/103401/
+- kast_extreem_kraken.mp3 / stijnjobse / http://www.freesound.org/people/stijnjobse/sounds/103401/

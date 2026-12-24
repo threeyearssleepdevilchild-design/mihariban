@@ -12,10 +12,16 @@ let dist=null;function crunch(){if(!dist){dist=new Float32Array(1024);for(let i=
 function nz(t,len,type,f0,f1,q,v,out){const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*len|0,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=ac.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+len);const g=ac.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+len*.12);g.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(f).connect(g).connect(out);n.start(t);}
 function scream(t,len,base,v,out){const g=ac.createGain(),c=crunch(),f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(1100,t);f.frequency.linearRampToValueAtTime(2300,t+len*.25);f.frequency.linearRampToValueAtTime(700,t+len);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.025);g.gain.setValueAtTime(v,t+len*.6);g.gain.exponentialRampToValueAtTime(.0001,t+len);
  for(const k of[1,1.06,1.49,2.03]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(base*k,t);o.frequency.linearRampToValueAtTime(base*k*1.7,t+len*.2);o.frequency.exponentialRampToValueAtTime(base*k*.55,t+len);const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=23+k*9;lg.gain.value=base*k*.12;l.connect(lg).connect(o.frequency);o.connect(c);o.start(t);l.start(t);o.stop(t+len);l.stop(t+len);}c.connect(f).connect(g).connect(out);}
-function attackSound(){if(!ac)return;const t=ac.currentTime,m=ac.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=12;const g=ac.createGain();g.gain.value=.7;m.connect(g).connect(ac.destination);
+// 本物の鳴き声から作った音（snd/）。読めなかったときだけ、下の合成音を使う
+const SND={},pick=(new URLSearchParams(location.search).get('snd')||'').match(/^[abc]$/)?.[0];let sndT=false;
+function loadSnd(){if(!ac||sndT)return;sndT=true;for(const n of['attack_a','attack_b','attack_c','cry_a','cry_b','cry_c','neck'])fetch('snd/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,ng)=>ac.decodeAudioData(b,ok,ng))).then(b=>SND[n]=b).catch(()=>{});}
+const vo=()=>pick||'abc'[Math.random()*3|0];
+function playS(n,v,far=0){const b=SND[n];if(!b)return false;const q=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();q.buffer=b;q.playbackRate.value=n[0]==='a'?1:.96+Math.random()*.08;f.type='lowpass';f.frequency.value=Math.max(700,16000*Math.exp(-far*.22));g.gain.value=v;q.connect(f).connect(g).connect(ac.destination);q.start();return true;}
+function neck(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.1:.9/(1+d*d*.06));if(v>.03)playS('neck',v,d);}
+function attackSound(){if(!ac)return;if(playS('attack_'+vo(),.8))return;const t=ac.currentTime,m=ac.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=12;const g=ac.createGain();g.gain.value=.7;m.connect(g).connect(ac.destination);
  nz(t+.12,.46,'bandpass',500,2600,3,.10,m);const h=t+.62;scream(h,1.35,330,.5,m);nz(h,.5,'lowpass',2400,120,1,.9,m);nz(h,1.5,'bandpass',2800,900,2,.22,m);
  for(const[a,v]of[[.17,.8],[.25,.6],[.36,.7],[.9,.4],[1.22,.45]])nz(h+a,.1,'lowpass',700,120,1,v,m);for(let i=0;i<4;i++)nz(t+2.35+i*.17,.16,'lowpass',420,90,1,.35,m);}
-function cry(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.05:.32/(1+d*d*.05));if(v<.012)return;scream(ac.currentTime,.75,210,v,ac.destination);}
+function cry(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.05:.32/(1+d*d*.05));if(v<.012)return;if(playS('cry_'+vo(),Math.min(.6,v*1.8),d))return;scream(ac.currentTime,.75,210,v,ac.destination);}
 function soundAt(''')
 # ---------- brain: still -> burst ----------
 r("if(prey){const p=prey.o.p;mo.mode='chase';","if(prey){const p=prey.o.p;if(mo.mode!=='chase')mo.ct=0;mo.mode='chase';")
@@ -28,8 +34,8 @@ r("pl.yaw=enc.from+enc.turn*(calm?1:ease(enc.t/0.42));pl.pitch=enc.pf*(1-ease(en
 r("if(enc){k=22-18*ease(enc.t/0.45);if(!calm&&enc.t>0.45&&enc.t<0.58)k=0.4;}","if(enc){const t=enc.t;k=t<.3?18:t<.6?mix(18,9,(t-.3)/.3):mix(9,2,ease((t-.6)/.14));if(t>2.35)k*=1-ease((t-2.35)/.3);}else if(wake>0)k*=1-wake/1.9;")
 # camera work
 r(" else if(view==='cam'){const c=CAMS[camI];camera.position"," if(w){const e=enc?enc.t:-1;let bl=0;if(enc){const hit=calm?0:Math.exp(-Math.max(0,e-.62)*2.2)*(e>.62?1:0),grip=calm?0:(e>.8&&e<2.4?1:0),n=T*1;\n   camera.position.x+=(Math.sin(n*61)*.05+Math.sin(n*37)*.03)*hit+Math.sin(n*17)*.018*grip;camera.position.y+=Math.sin(n*53)*.05*hit+Math.sin(n*13)*.022*grip-(calm?0:.16*ease((e-.62)/.12)*(1-ease((e-1)/.8)))+(calm?0:.18*ease((e-1.8)/.6));\n   camera.rotation.z=Math.sin(n*43)*.07*hit+Math.sin(n*9)*.06*grip+(calm?0:.22*ease((e-1.8)/.6));camera.rotation.x+=Math.sin(n*31)*.05*hit+Math.sin(n*11)*.03*grip+(calm?0:.24*ease((e-.62)/.1)*(1-ease((e-.75)/.4)));\n   if(!calm){const b=innerWidth<innerHeight?82:72;camera.fov=b-12*ease((e-.25)/.35)+34*ease((e-.62)/.07)-20*ease((e-.75)/.5);camera.updateProjectionMatrix();}bl=ease((e-2.3)/.35);}\n  else if(wake>0){const u=ease(wake/1.7);camera.position.y=mix(1.5,.28,u);camera.rotation.z=.95*u;camera.rotation.x+=.25*u;bl=clamp((wake-1)/.6,0,1);}\n  $('blk').style.opacity=bl;}\n else if(view==='cam'){const c=CAMS[camI];camera.position")
-r(" news();opsUI();pose(dt);"," if(wake>0)wake-=dt;if(mo.mode==='chase'&&lastM!=='chase')cry(mo.x,mo.z);lastM=mo.mode;\n news();opsUI();pose(dt);")
-r("let nT=0,","let lastM='wait',nT=0,")
+r(" news();opsUI();pose(dt);"," if(wake>0)wake-=dt;if(mo.mode==='chase'&&lastM!=='chase')cry(mo.x,mo.z);lastM=mo.mode;const nk=mo.sus>.45&&mo.mode!=='chase'&&!fx;if(nk&&!lastN)neck(mo.x,mo.z);lastN=nk;\n news();opsUI();pose(dt);")
+r("let nT=0,","let lastM='wait',lastN=false,nT=0,")
 r("mon.position.set(mo.x,0,mo.z);\n bodies","mon.position.set(mo.x+Math.sin(mon.rotation.y)*sway.f,sway.y,mo.z+Math.cos(mon.rotation.y)*sway.f);\n bodies")
 # ---------- pose ----------
 sec('// ===== 怪異のポーズ','// ===== Firebase の部屋',r'''// ===== 怪異のポーズ =====
@@ -135,4 +141,6 @@ r("\\n#include <opaque_fragment>');};return m;}","for(int i=0;i<6;i++){vec4 q=uR
 r("rectU.value[i].set(...ROOMS[c.room].r));","rectU.value[i].set(...ROOMS[c.room].r));Object.values(ROOMS).forEach((q,i)=>roomU.value[i].set(...q.r));")
 r("renderer.shadowMap.enabled=v;","renderer.shadowMap.enabled=v;aoU.value=v?1:0;")
 r("window.proto={setQ,","window.proto={setQ,setEnc(t){if(enc){enc.t=t;fx={t};}},get pose(){return{mode:mo.mode,sus:mo.sus}},")
+r("if(ac.state==='suspended')ac.resume();","if(ac.state==='suspended')ac.resume();loadSnd();")
+r('window.proto={setQ,','window.proto={SND,setQ,')
 open(P,'w').write(s)
