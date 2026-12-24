@@ -565,7 +565,7 @@ function draw(){
  camera.updateMatrixWorld();
 }
 const ang=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
-let lastM='wait',lastN=false,nT=0,kT=0,mx0=4,mz0=-4.6;
+let lastM='wait',lastN=false,lastC=false,nT=0,kT=0,mx0=4,mz0=-4.6;
 function update(dt){
  if(auth())time+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').hidden=true;
  for(const d of DOORS){d.a+=((d.open?1.9:0)-d.a)*Math.min(1,dt*7);d.g.rotation.y=d.z===0?d.a:-d.a;}
@@ -592,7 +592,7 @@ function update(dt){
  // 怪異の足音と、扉を叩く音
  if(!fx){const m=Math.hypot(mo.x-mx0,mo.z-mz0);if(m<1)mo.step+=m;if(mo.step>0.62){mo.step=0;soundAt(mo.x,mo.z,0.9,'peta');}}mx0=mo.x;mz0=mo.z;
  kT-=dt;if(mo.knock&&kT<=0){kT=0.45;soundAt(mo.x,mo.z,1,'bang');}
- if(wake>0)wake-=dt;if(mo.mode==='chase'&&lastM!=='chase')cry(mo.x,mo.z);lastM=mo.mode;const nk=mo.sus>.45&&mo.mode!=='chase'&&!fx;if(nk&&!lastN)neck(mo.x,mo.z);lastN=nk;
+ if(wake>0)wake-=dt;if(mo.mode==='chase'&&lastM!=='chase')cry(mo.x,mo.z);lastM=mo.mode;const nk=mo.sus>.45&&mo.mode!=='chase'&&!fx&&!enc&&!(mo.hold>0);if(nk&&!lastN&&lastM!=='chase'&&!lastC)neck(mo.x,mo.z);lastN=nk;lastC=mo.mode==='chase';
  news();opsUI();pose(dt);if(!playing)return;
  use=canPlay()?findUse():null;$('hint').hidden=!use;if(use)$('hint').textContent=(touch?'':'E：')+use.t;
 }
