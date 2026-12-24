@@ -1,8 +1,7 @@
-s=open('/home/claude/mihariban/index.html').read()
+s=open('/home/claude/mihariban/tools/base.html').read()
 def r(a,b,n=1):
     global s
     assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
-r('<title>ミハリバン</title>','<title>ミハリバン 画質テスト</title>')
 r('\n#scan{','\n#grain{position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.45))}body.hd #grain{display:block}body.hd #c{image-rendering:auto}\n#fps{position:fixed;right:10px;top:calc(8px + env(safe-area-inset-top));font-size:12px;color:#cfcabf;background:rgba(0,0,0,.6);padding:1px 8px;border-radius:5px;pointer-events:none;font-variant-numeric:tabular-nums}\n#scan{')
 r('<div id="scan"></div>','<div id="grain"></div><div id="scan"></div><div id="fps"></div>')
 r('<button id="bSens">感度：中</button>','<button id="bSens">感度：中</button><button data-q></button>')
@@ -80,4 +79,4 @@ const clock=new THREE.Clock();
 r("const dt=Math.min(clock.getDelta(),0.05);netTick(dt);if(playing)update(dt);draw();","const raw=clock.getDelta(),dt=Math.min(raw,0.05);netTick(dt);if(playing)update(dt);draw();hdFrame(dt,raw);")
 r("ui();pose(0.01);tick();","ui();pose(0.01);setQ(true);tick();")
 r("window.proto={","window.proto={setQ,hdFrame,render(){hdFrame(.01,.01);renderer.render(scene,camera)},")
-open('/home/claude/mihariban/hd.html','w').write(s)
+open('/tmp/t/hd_stage.html','w').write(s)

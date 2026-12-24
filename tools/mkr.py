@@ -1,5 +1,5 @@
 exec(open('/tmp/t/mkhd.py').read())
-P='/home/claude/mihariban/hd.html'
+P='/tmp/t/hd_stage.html'
 s=open(P).read()
 def sec(a,b,new):
     global s
@@ -15,13 +15,12 @@ function scream(t,len,base,v,out){const g=ac.createGain(),c=crunch(),f=ac.create
 // 本物の鳴き声から作った音（snd/）。読めなかったときだけ、下の合成音を使う
 const SND={},pick=(new URLSearchParams(location.search).get('snd')||'').match(/^[abc]$/)?.[0];let sndT=false;
 function loadSnd(){if(!ac||sndT)return;sndT=true;for(const n of['attack_a','attack_b','attack_c','cry_a','cry_b','cry_c','neck'])fetch('snd/'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(b=>new Promise((ok,ng)=>ac.decodeAudioData(b,ok,ng))).then(b=>SND[n]=b).catch(()=>{});}
-const vo=()=>pick||'abc'[Math.random()*3|0];
 function playS(n,v,far=0){const b=SND[n];if(!b)return false;const q=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();q.buffer=b;q.playbackRate.value=n[0]==='a'?1:.96+Math.random()*.08;f.type='lowpass';f.frequency.value=Math.max(700,16000*Math.exp(-far*.22));g.gain.value=v;q.connect(f).connect(g).connect(ac.destination);q.start();return true;}
 function neck(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.1:.9/(1+d*d*.06));if(v>.03)playS('neck',v,d);}
-function attackSound(){if(!ac)return;if(playS('attack_'+vo(),.8))return;const t=ac.currentTime,m=ac.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=12;const g=ac.createGain();g.gain.value=.7;m.connect(g).connect(ac.destination);
+function attackSound(){if(!ac)return;if(playS('attack_'+(pick||'b'),.8))return;const t=ac.currentTime,m=ac.createDynamicsCompressor();m.threshold.value=-14;m.ratio.value=12;const g=ac.createGain();g.gain.value=.7;m.connect(g).connect(ac.destination);
  nz(t+.12,.46,'bandpass',500,2600,3,.10,m);const h=t+.62;scream(h,1.35,330,.5,m);nz(h,.5,'lowpass',2400,120,1,.9,m);nz(h,1.5,'bandpass',2800,900,2,.22,m);
  for(const[a,v]of[[.17,.8],[.25,.6],[.36,.7],[.9,.4],[1.22,.45]])nz(h+a,.1,'lowpass',700,120,1,v,m);for(let i=0;i<4;i++)nz(t+2.35+i*.17,.16,'lowpass',420,90,1,.35,m);}
-function cry(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.05:.32/(1+d*d*.05));if(v<.012)return;if(playS('cry_'+vo(),Math.min(.6,v*1.8),d))return;scream(ac.currentTime,.75,210,v,ac.destination);}
+function cry(x,z){if(!ac||view==='cam')return;const d=Math.hypot(x-pl.x,z-pl.z),v=(net&&view==='god'?.05:.32/(1+d*d*.05));if(v<.012)return;if(playS('cry_'+(pick||'a'),Math.min(.6,v*1.8),d))return;scream(ac.currentTime,.75,210,v,ac.destination);}
 function soundAt(''')
 # ---------- brain: still -> burst ----------
 r("if(prey){const p=prey.o.p;mo.mode='chase';","if(prey){const p=prey.o.p;if(mo.mode!=='chase')mo.ct=0;mo.mode='chase';")
@@ -143,4 +142,10 @@ r("renderer.shadowMap.enabled=v;","renderer.shadowMap.enabled=v;aoU.value=v?1:0;
 r("window.proto={setQ,","window.proto={setQ,setEnc(t){if(enc){enc.t=t;fx={t};}},get pose(){return{mode:mo.mode,sus:mo.sus}},")
 r("if(ac.state==='suspended')ac.resume();","if(ac.state==='suspended')ac.resume();loadSnd();")
 r('window.proto={setQ,','window.proto={SND,setQ,')
-open(P,'w').write(s)
+r("'レトロ（今の版）'","'レトロ（軽い）'")
+r("setQ(!hd)","(setQ(!hd),keepQ())")
+r("setQ(true)","setQ(savedQ())")
+r("function setQ(v){","const savedQ=()=>{try{return localStorage.getItem('mihari_q')!=='lo';}catch(e){return true;}},keepQ=()=>{try{localStorage.setItem('mihari_q',hd?'hi':'lo');}catch(e){}};\nfunction setQ(v){")
+if __import__('sys').argv[-1]!='fps':s=s.replace('\n#fps{','\nbody:not(.dbg) #fps{display:none}\n#fps{')
+r("window.proto={","if(new URLSearchParams(location.search).has('fps'))document.body.classList.add('dbg');window.proto={")
+open('/home/claude/mihariban/index.html','w').write(s)
