@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>ミハリバン</title>
 <meta name="robots" content="noindex">
+<meta property="og:title" content="ミハリバン">
+<meta property="og:description" content="見える人と、動ける人。通話しながら遊ぶ協力ホラー（試作版）">
+<meta property="og:image" content="https://mihariban-blue.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="夜の公民館を懐中電灯で歩く、PS1風ローポリ3Dの一人称ホラーゲームの試作。鍵を探し、電源を入れて出口から脱出する。監視カメラ視点と、真上から見る観戦視点に切り替えられる。アルキ（歩く人）、ミハリ（カメラを見る人）、観戦に分かれて、別々の端末から同時に遊べる。スマホはスティック操作、PCはキーボードとマウス。">
 <style>
 :root{color-scheme:dark}
@@ -63,7 +67,7 @@ body.cam #scan{display:block}
 <div id="ov"><div id="card"><h1 id="oT">ミハリバン</h1><p id="oB">読み込み中…</p><p id="oC"></p><button id="multi" class="big" hidden>部屋を作る</button><button id="go" hidden>一人で試す</button>
 <div id="lobby" hidden><label for="nm">名前<input id="nm" maxlength="10" autocomplete="off" placeholder="ねむい人"></label>
 <div class="row" role="group" aria-label="役割"><button data-r="aruki">アルキ</button><button data-r="mihari">ミハリ</button><button data-r="watch">観戦</button></div>
-<ul id="who"></ul><div class="row"><button id="inv">招待リンクを送る</button></div><p id="wait"></p><button id="begin" class="big" hidden>ゲームを始める</button></div></div></div>
+<ul id="who"></ul><div class="row"><button id="inv" style="overflow-wrap:anywhere">招待リンクをコピー</button></div><p id="wait"></p><button id="begin" class="big" hidden>ゲームを始める</button></div></div></div>
 <script>setTimeout(()=>{if(!window.__ok)document.getElementById('oB').textContent='3D表示を読み込めませんでした。最新のブラウザで開き直してみてください。'},10000)</script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
@@ -417,8 +421,10 @@ function openRoom(){return new Promise((ok,ng)=>{
  readyT=setTimeout(()=>ng(new Error('timeout')),15000);
 });}
 const inviteURL=()=>location.origin+location.pathname+'?r='+code+'&openExternalBrowser=1';
-$('inv').onclick=async()=>{const url=inviteURL();if(touch&&navigator.share){try{await navigator.share({title:'ミハリバン',text:'ミハリバンで遊ぼう',url});return;}catch(e){if(e.name==='AbortError')return;}}
- try{await navigator.clipboard.writeText(url);$('inv').textContent='コピーしました。友達に送ってください';}catch(e){$('inv').textContent=url;}setTimeout(()=>$('inv').textContent='招待リンクを送る',4000);};
+// 押したらすぐコピーする。古いブラウザやアプリ内ブラウザでは、昔ながらの方法に切り替える
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true;}catch(e){}
+ const a=document.createElement('textarea');a.value=t;a.readOnly=true;a.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px;-webkit-user-select:text;user-select:text';document.body.append(a);a.focus();a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();return ok;};
+let invT=0;$('inv').onclick=async()=>{const url=inviteURL(),ok=await copyText(url);clearTimeout(invT);$('inv').textContent=ok?'コピーしました！ 友達に貼り付けて送ってください':url;invT=setTimeout(()=>$('inv').textContent='招待リンクをコピー',ok?4000:20000);};
 
 // ===== 通信 =====
 // 使うのは「自分の状態を全員に見せる」機能だけ。つなぎ方を替えるときは、この節の room を差し替えればよい
