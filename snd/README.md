@@ -12,3 +12,5 @@
 - Frightened Breathing.aiff / nickrave / http://www.freesound.org/people/nickrave/sounds/112557/
 - kast_extreem_kraken.mp3 / stijnjobse / http://www.freesound.org/people/stijnjobse/sounds/103401/
 - kast_extreem_kraken.mp3 / stijnjobse / http://www.freesound.org/people/stijnjobse/sounds/103401/
+- door hinge squeak creak o,c.aiff / kyles / http://www.freesound.org/people/kyles/sounds/51805/
+- Creaking pier / morosopher / http://www.freesound.org/people/morosopher/sounds/191497/
