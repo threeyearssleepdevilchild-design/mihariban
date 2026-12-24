@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>ミハリバン</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="夜の公民館を懐中電灯で歩く、PS1風ローポリ3Dの一人称ホラーゲームの試作。鍵を探し、電源を入れて出口から脱出する。監視カメラ視点と、真上から見る観戦視点に切り替えられる。アルキ（歩く人）、ミハリ（カメラを見る人）、観戦に分かれて、別々の端末から同時に遊べる。スマホはスティック操作、PCはキーボードとマウス。">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:#e8e6df;font:15px/1.6 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #3a3f3b;background:rgba(21,24,22,.88);color:#e8e6df;font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:2px solid #e8b04a;outline-offset:2px}
+button[aria-pressed=true]{background:#e8b04a;color:#111;border-color:#e8b04a;font-weight:700}
+[hidden]{display:none!important}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;touch-action:none}
+body.cam #c{filter:grayscale(1) sepia(1) hue-rotate(85deg) saturate(1.6) contrast(1.2)}
+#scan{position:fixed;inset:0;pointer-events:none;display:none;background:radial-gradient(ellipse at center,transparent 50%,rgba(0,0,0,.7)),repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 2px,transparent 2px 4px)}
+body.cam #scan{display:block}
+#top{position:fixed;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 12px 0;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#top>*{pointer-events:auto}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+#goal{margin:0;font-size:14px;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}
+#hint{position:fixed;left:50%;top:66%;transform:translateX(-50%);margin:0;padding:4px 12px;border-radius:6px;background:rgba(0,0,0,.7);font-size:14px;text-align:center;pointer-events:none;max-width:86vw}
+#msg{position:fixed;left:50%;top:30%;transform:translateX(-50%);margin:0;padding:6px 14px;border-radius:6px;background:rgba(0,0,0,.78);font-size:15px;text-align:center;pointer-events:none;width:max-content;max-width:86vw}
+#pad{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;border:2px solid rgba(232,230,223,.35);pointer-events:none}
+#knob{position:absolute;left:34px;top:34px;width:40px;height:40px;border-radius:50%;background:rgba(232,230,223,.45)}
+#act{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+#act button{width:84px;height:56px;padding:0;border-radius:14px;touch-action:none}
+#pad.run{border-color:#e8b04a}#pad.run #knob{background:#e8b04a}
+#ops{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(420px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px}
+#ops .row{flex-wrap:nowrap}#ops button{flex:1 1 0;min-height:60px;line-height:1.35;padding:4px 8px}#ops button:disabled{opacity:.45}
+#pwr{display:flex;align-items:center;gap:8px;font-size:14px;text-shadow:0 0 4px #000}#barBox{flex:1;height:12px;border-radius:6px;background:rgba(0,0,0,.6);border:1px solid #3a3f3b;overflow:hidden}#bar{height:100%;width:100%;background:#e8b04a}#pNum{width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
+#guide{position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom));margin:0;font-size:13px;color:#d2cdc2;pointer-events:none;text-shadow:0 0 4px #000}
+.tag{position:fixed;left:0;top:0;font-size:12px;padding:0 5px;border-radius:4px;background:rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.86);display:flex;overflow:auto;padding:24px calc(20px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left))}
+#card{margin:auto;max-width:460px;display:flex;flex-direction:column;gap:14px}
+#card h1{margin:0;font-size:38px;line-height:1.15}
+#card p{margin:0;color:#cfcabf}
+.big{background:#e8b04a;color:#111;font-weight:700;font-size:17px;min-height:54px;border:0}.big:disabled{opacity:.4}
+#lobby{display:flex;flex-direction:column;gap:12px}
+#lobby label{font-size:14px;color:#cfcabf}
+#nm{width:100%;min-height:46px;margin-top:4px;padding:0 12px;border-radius:8px;border:1px solid #3a3f3b;background:#151816;color:#e8e6df;font:inherit;font-size:16px;-webkit-user-select:text;user-select:text}
+#who{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+#who li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border-radius:8px;background:#151816}
+#who span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#who span:last-child{flex:none;color:#e8b04a}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="ゲーム画面"></canvas><div id="scan"></div>
+<div id="tags"></div>
+<div id="top" hidden>
+<div class="row" role="group" aria-label="視点"><button data-v="walk">アルキ</button><button data-v="cam">ミハリ</button><button data-v="god">観戦</button><button id="bSens">感度：中</button></div>
+<div class="row" id="cams" role="group" aria-label="カメラ" hidden></div>
+<p id="goal"></p>
+</div>
+<p id="hint" hidden></p><p id="msg" role="status" hidden></p>
+<div id="pad" hidden><div id="knob"></div></div>
+<div id="act" hidden><button id="bBack">振り向く</button><button id="bUse">調べる</button><button id="bRun" aria-pressed="false">走る</button></div>
+<div id="ops" hidden><div id="pwr"><span>電力</span><div id="barBox"><div id="bar"></div></div><span id="pNum"></span></div><div class="row"><button id="bLight"></button><button id="bShut"></button></div></div>
+<p id="guide" hidden></p>
+<div id="ov"><div id="card"><h1 id="oT">ミハリバン</h1><p id="oB">読み込み中…</p><p id="oC"></p><button id="multi" class="big" hidden>部屋を作る</button><button id="go" hidden>一人で試す</button>
+<div id="lobby" hidden><label for="nm">名前<input id="nm" maxlength="10" autocomplete="off" placeholder="ねむい人"></label>
+<div class="row" role="group" aria-label="役割"><button data-r="aruki">アルキ</button><button data-r="mihari">ミハリ</button><button data-r="watch">観戦</button></div>
+<ul id="who"></ul><div class="row"><button id="inv">招待リンクを送る</button></div><p id="wait"></p><button id="begin" class="big" hidden>ゲームを始める</button></div></div></div>
+<script>setTimeout(()=>{if(!window.__ok)document.getElementById('oB').textContent='3D表示を読み込めませんでした。最新のブラウザで開き直してみてください。'},10000)</script>
+<script type="module">
+import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
+import {getDatabase,ref,update as dbUpdate,onDisconnect,onValue,onChildAdded,onChildChanged,onChildRemoved} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js';
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+{
+const $=i=>document.getElementById(i);
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:false});
+const scene=new THREE.Scene();scene.background=new THREE.Color(0);scene.fog=new THREE.Fog(0,1,9);
+const camera=new THREE.PerspectiveCamera(75,1,0.05,80);scene.add(camera);
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch=matchMedia('(pointer: coarse)').matches;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+// PS1風：頂点をピクセル格子にスナップしてガタつかせる
+const snapU={value:140};
+const rectU={value:[0,1,2,3].map(()=>new THREE.Vector4())},litU={value:[0,0,0,0]};
+function psx(m){m.onBeforeCompile=sh=>{sh.uniforms.uSnap=snapU;sh.vertexShader='uniform float uSnap;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n gl_Position.xy = floor(gl_Position.xy / gl_Position.w * uSnap + 0.5) / uSnap * gl_Position.w;');
+ // 照明の点いた部屋の中だけを明るくする
+ sh.uniforms.uRect=rectU;sh.uniforms.uLit=litU;sh.vertexShader='varying vec3 vWp;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+ sh.fragmentShader='varying vec3 vWp;uniform vec4 uRect[4];uniform float uLit[4];\n'+sh.fragmentShader.replace('#include <opaque_fragment>','for(int i=0;i<4;i++){vec4 q=uRect[i];if(vWp.x>q.x&&vWp.x<q.z&&vWp.z>q.y&&vWp.z<q.w)outgoingLight+=diffuseColor.rgb*vec3(.82,.88,.86)*uLit[i]*(.55+.2*vWp.y/2.6);}\n#include <opaque_fragment>');};return m;}
+function lam(color,o={}){return psx(new THREE.MeshLambertMaterial(Object.assign({color,flatShading:true},o)));}
+
+// 粗いテクスチャを canvas で描く
+function tex(w,h,draw,rx,ry){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const t=new THREE.CanvasTexture(c);t.magFilter=t.minFilter=THREE.NearestFilter;t.generateMipmaps=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function noise(g,w,h,a){for(let i=0;i<w*h*0.6;i++){const v=Math.random()<.5?0:255;g.fillStyle=`rgba(${v},${v},${v},${a})`;g.fillRect(Math.random()*w|0,Math.random()*h|0,1,1);}}
+const floorT=tex(32,32,(g,w,h)=>{for(let y=0;y<4;y++)for(let x=0;x<4;x++){g.fillStyle=(x+y)%2?'#4a4b44':'#5c5a50';g.fillRect(x*8,y*8,8,8);}noise(g,w,h,.12);g.fillStyle='rgba(60,40,20,.35)';g.fillRect(5,18,9,5);},1,1);
+const wallDraw=(g,w,h)=>{g.fillStyle='#8b8574';g.fillRect(0,0,w,h);g.fillStyle='#5d4b36';g.fillRect(0,40,w,24);g.fillStyle='#3e3124';g.fillRect(0,39,w,2);noise(g,w,h,.15);g.fillStyle='rgba(50,40,25,.4)';g.fillRect(12,6,4,30);};
+const wallT=tex(32,64,wallDraw,1,1);
+const ceilT=tex(32,32,(g,w,h)=>{g.fillStyle='#77746a';g.fillRect(0,0,w,h);g.strokeStyle='#4f4d46';for(const[x,y]of[[0,0],[16,0],[0,16],[16,16]])g.strokeRect(x+.5,y+.5,15,15);noise(g,w,h,.12);},1,1);
+
+
+// ===== 調整用の数字（ここを変えると難しさが変わる） =====
+const TUNE={walk:2.1,run:3.5,roam:1.0,search:1.5,chase:1.9,sight:7,sightCos:0.5,feel:1.3,notice:0.9,stillSight:3.5,stillNotice:3,noiseRun:10,noiseDoor:2.5,noiseDoorRun:8,noisePower:30,doorBreak:1.4,catchDist:0.95,powerMax:100,powerMax2:150,lightUse:3,regen:1.2,regen2:2.2,shutCost:30,shutTime:20,maxLights:2,giveUp:3,firstMove:12};
+
+// ===== マップ：x=東、z=南 =====
+const H=2.6,TH=0.16;
+const ROOMS={
+ corr:{n:'廊下',r:[0,0,20,2.6]},hall:{n:'大ホール',r:[0,-7,8,0]},office:{n:'事務室',r:[8,-5,14,0]},
+ store:{n:'倉庫',r:[14,-5,20,0]},entry:{n:'玄関ホール',r:[7,2.6,13,7.2]},kitchen:{n:'給湯室',r:[14,2.6,17.5,6.6]}
+};
+const roomAt=(x,z)=>{for(const k in ROOMS){const r=ROOMS[k].r;if(x>=r[0]&&x<=r[2]&&z>=r[1]&&z<=r[3])return k;}return'corr';};
+const DOORS=[{room:'hall',x:4,z:0},{room:'office',x:11,z:0},{room:'store',x:17,z:0,locked:true},{room:'entry',x:10,z:2.6},{room:'kitchen',x:15.7,z:2.6}];
+const solids=[],ceils=new THREE.Group();scene.add(ceils);
+function box(w,h,d,x,y,z,mat,solid,parent=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);if(solid)solids.push([x-w/2,z-d/2,x+w/2,z+d/2]);return m;}
+const wallM=lam(0xffffff,{map:wallT}),doorM=lam(0x4a3424),woodM=lam(0x6b4f35),grayM=lam(0x7d8280),signM=lam(0xc9c2a8);
+function wallBox(x1,z1,x2,z2){const w=Math.max(x2-x1,TH),d=Math.max(z2-z1,TH);const m=box(w,H,d,(x1+x2)/2,H/2,(z1+z2)/2,wallM,true),uv=m.geometry.attributes.uv,L=Math.max(w,d)/2;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*L);}
+function wallX(z,x1,x2){const ds=DOORS.filter(d=>d.z===z&&d.x>x1&&d.x<x2).sort((a,b)=>a.x-b.x);let x=x1;for(const d of ds){wallBox(x,z,d.x-0.55,z);box(1.1,H-2.05,TH,d.x,(H+2.05)/2,z,wallM);x=d.x+0.55;}wallBox(x,z,x2,z);}
+wallX(0,0,20);wallX(2.6,0,20);
+wallX(-7,0,8);wallX(-5,8,20);wallX(7.2,7,13);wallX(6.6,14,17.5);
+for(const[x,a,b]of[[0,-7,2.6],[20,-5,2.6],[8,-7,0],[14,-5,0],[7,2.6,7.2],[13,2.6,7.2],[14,2.6,6.6],[17.5,2.6,6.6]])wallBox(x,a,x,b);
+for(const k in ROOMS){const[a,b,c,d]=ROOMS[k].r,w=c-a,l=d-b;for(const up of[0,1]){const g=new THREE.PlaneGeometry(w,l),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*w/2,uv.getY(i)*l/2);const m=new THREE.Mesh(g,lam(0xffffff,{map:up?ceilT:floorT}));m.rotation.x=up?Math.PI/2:-Math.PI/2;m.position.set((a+c)/2,up?H:0,(b+d)/2);(up?ceils:scene).add(m);}}
+for(const d of DOORS){d.open=false;d.a=0;d.g=new THREE.Group();d.g.position.set(d.x-0.53,0,d.z);box(1.06,2.04,0.06,0.53,1.02,0,doorM,false,d.g);box(0.06,0.06,0.16,0.95,1,0,signM,false,d.g);scene.add(d.g);d.box=[d.x-0.55,d.z-0.08,d.x+0.55,d.z+0.08];box(0.5,0.14,0.02,d.x,2.25,d.z===0?0.1:2.5,signM);}
+// 家具
+box(6,0.5,1.6,4,0.25,-6.1,woodM,true);
+for(let i=0;i<3;i++)for(const x of[1.6,2.4,5.6,6.4]){box(0.45,0.06,0.45,x,0.45,-4.4+i*1.1,grayM,true);box(0.45,0.5,0.05,x,0.72,-4.2+i*1.1,grayM);}
+box(1.8,0.75,0.8,9.6,0.375,-3.9,grayM,true);box(1.8,0.75,0.8,12.4,0.375,-3.9,grayM,true);box(0.4,1.8,1.2,13.7,0.9,-1.6,grayM,true);
+box(0.5,1.9,3,14.45,0.95,-3.2,woodM,true);box(2,1.9,0.5,17.4,0.95,-4.7,woodM,true);box(0.7,0.7,0.7,19.4,0.35,-0.8,woodM,true);
+box(0.6,0.9,2.6,17.1,0.45,4.8,grayM,true);box(0.45,1.1,2.4,7.35,0.55,5,woodM,true);
+const exitDoor=box(1.8,2.1,0.1,10,1.05,7.1,lam(0x2f4a4a));const exitLamp=box(0.6,0.2,0.05,10,2.3,7.08,new THREE.MeshBasicMaterial({color:0x5a1512}));
+const keyM=box(0.22,0.05,0.1,12.4,0.79,-3.7,new THREE.MeshBasicMaterial({color:0xf0c04a}));
+const breaker=box(0.08,0.9,0.7,19.86,1.4,-3,lam(0xb03a2e,{emissive:0x240505}));
+
+// 廊下の中央の防火シャッター
+const SX=13,shutM=box(0.1,H,2.6,SX,H/2,1.3,lam(0x8a8f8c));for(let i=1;i<6;i++)box(0.12,0.03,2.6,0,-H/2+i*H/6,0,lam(0x555a58),false,shutM);shutM.visible=false;box(0.3,0.25,2.6,SX,H-0.12,1.3,lam(0x555a58));
+const SHBOX=[SX-0.08,0,SX+0.08,2.6];
+
+// ===== 光 =====
+const amb=new THREE.AmbientLight(0x8fa0b0,0.3);scene.add(amb);
+const sky=new THREE.DirectionalLight(0xdfe8ff,0);sky.position.set(3,10,4);scene.add(sky);
+const lamps=[0,1,2,3].map(()=>{const l=new THREE.SpotLight(0xffe3b0,0,15,0.52,0.55,1.2);scene.add(l,l.target);return l;});
+
+const UP=new THREE.Vector3(0,1,0);
+const mon=new THREE.Group();scene.add(mon);
+const glow={emissive:0x161616};
+// 割烹着：ギザギザの裾と茶色い汚れ
+const robeG=new THREE.CylinderGeometry(0.2,0.42,1.55,7,4,true);robeG.translate(0,0.8,0);
+{const p=robeG.attributes.position,cols=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.atan2(z,x);if(y<0.1){p.setY(i,y+0.05+0.04*Math.sin(a*5)+0.03*Math.sin(a*11));}const st=y<0.55?(0.55-y)/0.55:0;cols.push(0.86-0.36*st,0.87-0.40*st,0.85-0.47*st);}robeG.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));robeG.computeVertexNormals();}
+const robe=new THREE.Mesh(robeG,lam(0xffffff,{vertexColors:true,side:THREE.DoubleSide,...glow}));mon.add(robe);
+const yoke=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.21,0.14,7),lam(0xd9dcd6,glow));yoke.position.y=1.62;mon.add(yoke);
+const apron=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.55,0.02),lam(0xc3c8c0,glow));apron.position.set(0,1.2,0.255);apron.rotation.x=-0.14;mon.add(apron);
+
+function seg(r,c){const g=new THREE.CylinderGeometry(r*0.8,r,1,5);g.translate(0,0.5,0);const m=new THREE.Mesh(g,lam(c,glow));mon.add(m);return m;}
+const _d=new THREE.Vector3();
+function place(m,a,b){_d.subVectors(b,a);const len=Math.max(_d.length(),1e-4);m.position.copy(a);m.quaternion.setFromUnitVectors(UP,_d.normalize());m.scale.set(1,len,1);}
+
+// 頭
+const head=new THREE.Group();mon.add(head);
+const skull=new THREE.Mesh(new THREE.IcosahedronGeometry(0.17,0),lam(0xe6e8e2,glow));skull.scale.set(0.85,1.2,0.8);head.add(skull);
+const eyes=[];
+function addEye(x,y,s,extra){const e=new THREE.Group();const sock=new THREE.Mesh(new THREE.SphereGeometry(0.034*s,5,3),lam(0x3a1f1a));sock.scale.set(1.3,0.95,0.5);const wh=new THREE.Mesh(new THREE.SphereGeometry(0.028*s,6,4),lam(0xfbf6e8,{emissive:0x3a362c}));wh.scale.set(1.15,0.7,0.6);wh.position.z=0.006;const pu=new THREE.Mesh(new THREE.SphereGeometry(0.011*s,4,3),lam(0x5a0d08,{emissive:0x200000}));pu.position.z=0.021*s;e.add(sock,wh,pu);e.position.set(x,y,0.128-(x*x+y*y)*1.1);head.add(e);eyes.push({e,pu,extra});}
+addEye(0.0,0.06,1.25,false);addEye(-0.05,-0.05,1.0,false);addEye(0.055,0.0,0.85,false);addEye(0.06,0.085,0.75,true);addEye(-0.06,0.035,0.8,true);
+const mouth=new THREE.Group();mouth.position.set(0,-0.12,0.105);head.add(mouth);
+const mouthIn=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.1,0.02),lam(0x1a0808));mouth.add(mouthIn);
+for(const x of[-0.012,0,0.012]){const t=new THREE.Mesh(new THREE.BoxGeometry(0.007,0.018,0.012),lam(0xe6e2d2));t.position.set(x,0.045,0.006);mouth.add(t);}
+
+// 手（指は2関節）
+function makeHand(c,parent=mon){const g=new THREE.Group();const m=lam(c,glow);const palm=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.1,0.025),m);palm.position.y=0.05;g.add(palm);const fs=[];for(let i=0;i<5;i++){const f=new THREE.Group();const a=new THREE.Mesh(new THREE.BoxGeometry(0.014,0.12,0.014),m);a.position.y=0.06;const j=new THREE.Group();j.position.y=0.12;const b=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.11,0.012),m);b.position.y=0.055;j.add(b);f.add(a,j);f.position.set(-0.036+i*0.018,0.1,0);f.userData.j=j;g.add(f);fs.push(f);}g.userData.f=fs;parent.add(g);return g;}
+function shapeHand(h,spread,curl){h.userData.f.forEach((f,i)=>{f.rotation.z=(i-2)*spread*0.28;f.rotation.x=curl*0.6;f.userData.j.rotation.x=curl;});}
+
+// 6本の腕
+const armCols=[0xd6d9d3,0xbfc3bb,0xa9aea6];
+const shoulders=[[0.16,1.58,0.03],[0.2,1.28,0.05],[0.22,0.98,0.02]];
+const arms=[];
+shoulders.forEach(([x,y,z],tier)=>{for(const s of[-1,1])arms.push({s,tier,sh:new THREE.Vector3(s*x,y,z),up:seg(0.036-tier*0.004,armCols[tier]),fo:seg(0.03-tier*0.003,armCols[tier]),hand:makeHand(armCols[tier]),tgt:new THREE.Vector3(),cur:new THREE.Vector3(),el:new THREE.Vector3()});});
+
+// 裾から出ている「足の代わりの手」
+const floorHands=[-1,1].map(s=>{const h=makeHand(0xcfd3cc);h.position.set(s*0.17,0.03,0.22);h.rotation.set(Math.PI/2,0,-s*0.35);h.scale.set(1.1,1.1,0.8);return h;});
+
+const neck1=seg(0.05,0xd9dcd6),neck2=seg(0.045,0xd9dcd6);
+
+// ===== ポーズ =====
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const P={
+ cover:{head:V(0.04,2.2,0.04),rot:new THREE.Euler(0.15,0,-0.25),mid:V(0.02,1.92,0),spread:0.3,curl:0.45,mouth:0.6,extra:false},
+ chest:{head:V(0.04,2.2,0.06),rot:new THREE.Euler(0.2,0,-0.25),mid:V(0.02,1.92,0),spread:0.65,curl:0.2,mouth:1,extra:true},
+ hang:{head:V(0.14,2.05,0.2),rot:new THREE.Euler(0.5,0,-0.55),mid:V(0.06,1.9,0.06),spread:1.0,curl:0.7,mouth:1.9,extra:true},
+ enc:{head:V(0,1.5,1.25),rot:new THREE.Euler(0,0,Math.PI),mid:V(0,2.45,0.5),spread:1.2,curl:0.08,mouth:1.7,extra:true}
+};
+const encAng=[150,30,200,340,245,295].map(d=>d*Math.PI/180);
+function targetsFor(st,F,r){
+ return arms.map((a,i)=>{const s=a.s,t=a.tier;
+  if(st==='cover'){const o=[[0.07,0.1,0.12],[0.12,-0.02,0.11],[0.05,-0.14,0.13]][t];return V(F.x+s*o[0],F.y+o[1],F.z+o[2]);}
+  if(st==='chest'){const o=[[0.09,1.56,0.3],[0.16,1.43,0.3],[0.1,1.3,0.33]][t];return V(s*o[0],o[1],o[2]);}
+  if(st==='hang'){const o=[[0.5,0.35],[0.64,0.0],[0.46,-0.36]][t];return V(s*o[0],0.05,o[1]);}
+  const ang=encAng[i];return V(F.x+Math.cos(ang)*r,F.y+Math.sin(ang)*r,F.z+0.1);
+ });
+}
+
+
+// アルキの体（自分以外のアルキと、カメラ・観戦から見える）
+const COL=[0xd08a35,0x3f86c9,0xc0507a,0x5aa05a],CSS=['#f0b45a','#7fb8f0','#f08ab4','#8fd98f'];
+const bodies=COL.map(c=>{const b=new THREE.Group();scene.add(b);b.visible=false;
+ box(0.36,0.6,0.22,0,1.1,0,lam(c),false,b);box(0.3,0.8,0.18,0,0.4,0,lam(0x2f3a55),false,b);box(0.2,0.24,0.2,0,1.54,0,lam(0xe0b898),false,b);box(0.07,0.07,0.2,0.2,1.2,0.2,new THREE.MeshBasicMaterial({color:0xfff0c0}),false,b);return b;});
+
+let ac=null;
+function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}catch(e){ac=null;}return ac;}
+function peta(v){const a=ac;if(!a)return;const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*0.09|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.exp(-i/(a.sampleRate*0.011));n.buffer=b;const f=a.createBiquadFilter();f.type='lowpass';f.frequency.value=850;const g=a.createGain();g.gain.value=v;n.connect(f).connect(g).connect(a.destination);n.start();}
+function sting(){const a=ac;if(!a)return;const t=a.currentTime;const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(72,t);o.frequency.exponentialRampToValueAtTime(38,t+1.3);const g=a.createGain();g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+1.4);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.5);
+ const n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*0.9|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=2300;f.Q.value=5;const g2=a.createGain();g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(0.18,t+0.02);g2.gain.exponentialRampToValueAtTime(0.0001,t+0.9);n.connect(f).connect(g2).connect(a.destination);n.start(t);}
+
+function soundAt(x,z,vol,kind){ // アルキの耳で聞く。ミハリには音が届かない
+ if(!ac||view==='cam')return;const far=net&&view==='god',dx=far?x-10:x-pl.x,dz=far?0.1:z-pl.z,d=far?6:Math.hypot(dx,dz);let v=far?vol*0.3:vol/(1+d*d*0.12);if(!far&&roomAt(x,z)!==roomAt(pl.x,pl.z))v*=0.6;if(v<0.01)return;
+ const t=ac.currentTime,n=ac.createBufferSource(),len=kind==='door'?0.35:kind==='bang'?0.2:0.09,b=ac.createBuffer(1,ac.sampleRate*len|0,ac.sampleRate),q=b.getChannelData(0);
+ for(let i=0;i<q.length;i++)q[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*len*0.2));n.buffer=b;
+ const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value={step:420,peta:900,door:600,bang:180}[kind];
+ const g=ac.createGain();g.gain.value=Math.min(1,v)*(kind==='bang'?2:1);n.connect(f).connect(g);
+ let out=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=d<0.3?0:clamp((dx*Math.cos(pl.yaw)-(far?0:dz*Math.sin(pl.yaw)))/d,-1,1)*0.9;g.connect(p);out=p;}out.connect(ac.destination);n.start(t);
+}
+
+// ===== 状態 =====
+// 世界（怪異・扉・鍵など）を動かすのは「進行役」の端末1台だけ。ほかの端末は受け取って表示する
+const pl={x:10,z:5.8,yaw:0,pitch:0,step:0,bob:0,still:0};
+const mo={x:4,z:-4.6,mode:'wait',tx:4,tz:-4.6,t:0,step:0,bang:0,lost:0,sus:0,look:0,last:'',hold:0,sm:{}};
+const MODES=['wait','roam','search','chase'],ROLE={aruki:'アルキ',mihari:'ミハリ',watch:'観戦'};
+let net=null,roster={},role='aruki',W={g:0,play:0,end:'',c:{},esc:{},crew:[],G:null};
+// ミハリの設備：点いている部屋、シャッターの残り秒、電力
+let lights={},shut=0,pw=100,pwLock=false;const pwMax=()=>power?TUNE.powerMax2:TUNE.powerMax,nLit=()=>Object.keys(lights).length;
+let view='walk',playing=false,time=0,hasKey=false,power=false,sawExit=false,enc=null,fx=null,gSeen=0,camI=0,use=null,frozen=false,msgT=0,moving=false,running=false,seen={};
+const ME=()=>net?net.id:'me',auth=()=>!net||net.host,times=id=>W.c[id]||0,active=id=>times(id)<2&&!W.esc[id];
+const nameOf=id=>id===ME()?(net?net.name:'アルキ'):roster[id]?roster[id].n:'だれか';
+// 今動いているアルキの一覧
+const arukis=()=>W.crew.map((id,i)=>({id,i})).filter(o=>active(o.id)&&(o.id===ME()||roster[o.id])).map(o=>Object.assign(o,{p:o.id===ME()?pl:roster[o.id]}));
+const CAMS=[{n:'玄関',room:'entry',p:[7.4,2.4,3],l:[10.6,0.7,6]},{n:'事務室',room:'office',p:[8.4,2.4,-0.4],l:[11.6,0.7,-3]},{n:'廊下',room:'corr',p:[19.6,2.4,1.3],l:[13,0.5,1.3]},{n:'大ホール',room:'hall',p:[7.6,2.4,-0.4],l:[3.6,0.6,-4.4]}];
+CAMS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.n;b.onclick=()=>{b.blur();camI=i;ui();};$('cams').append(b);});
+const say=(t,s=3)=>{$('msg').textContent=t;$('msg').hidden=false;msgT=s;};
+const goal=()=>power?'玄関の出口から脱出する':hasKey?'倉庫の配電盤で電源を入れる':sawExit?'倉庫の鍵を探す（事務室？）':'玄関の出口を調べる';
+function ui(){
+ document.querySelectorAll('[data-v]').forEach(b=>{b.hidden=!!net;b.setAttribute('aria-pressed',b.dataset.v===view);});
+ [...$('cams').children].forEach((b,i)=>{b.setAttribute('aria-pressed',i===camI);b.textContent=CAMS[i].n+(lights[CAMS[i].room]?'（灯）':'');});$('ops').hidden=!playing||view!=='cam';opsUI();
+ $('cams').hidden=view!=='cam';document.body.classList.toggle('cam',view==='cam');
+ $('act').hidden=!playing||!!enc||!touch||(net?view!=='walk':view==='cam');$('top').hidden=!playing;$('bSens').hidden=view!=='walk';
+ $('goal').textContent=view==='cam'?(net?'アルキの目的：'+goal():'アルキは立ち止まっています。映している間、怪異は動けません'):view==='god'?(net?'観戦中　アルキの目的：'+goal():'全体が見えます（このままアルキも動かせます）'):'目的：'+goal();
+ $('guide').hidden=!playing||touch||(view==='cam'&&!net)||(net&&view==='god');
+ $('guide').textContent=view==='cam'?'1〜4 カメラ / F 照明 / G シャッター':'WASD 移動 / マウス 見回す / Shift 走る / E 調べる / Q 振り向く'+(net?'':' / 1・2・3 視点');
+ resize();
+}
+function opsUI(){if($('ops').hidden)return;const on=!!lights[CAMS[camI].room],p=Math.round(pw),q=Math.ceil(shut);
+ const k=[p,on,q,nLit(),pwLock,camI,power].join();if(opsUI.k===k)return;opsUI.k=k;$('bar').style.width=pw/pwMax()*100+'%';$('bar').style.background=pwLock||pw<20?'#ff7a6b':'#e8b04a';$('pNum').textContent=p;
+ $('bLight').setAttribute('aria-pressed',on);$('bLight').textContent=on?CAMS[camI].n+'の照明を消す':pwLock?'充電中…':nLit()>=TUNE.maxLights?'照明は2か所まで':CAMS[camI].n+'の照明を点ける';$('bLight').disabled=!on&&(pwLock||nLit()>=TUNE.maxLights);
+ $('bShut').textContent=q>0?`シャッター閉鎖中 ${q}秒`:`廊下のシャッターを下ろす（電力${TUNE.shutCost}）`;$('bShut').disabled=q>0||pwLock||pw<TUNE.shutCost;}
+$('bLight').onclick=()=>{$('bLight').blur();if(view==='cam'&&playing)act('light',camI);};
+$('bShut').onclick=()=>{$('bShut').blur();if(view==='cam'&&playing)act('shut',0);};
+function setView(v){if(enc||!playing||net)return;view=v;if(v!=='walk'&&document.pointerLockElement)document.exitPointerLock();ui();}
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{b.blur();setView(b.dataset.v);});
+// 進行役だけが呼ぶ：世界を最初の状態に戻して始める
+function newWorld(crew){Object.assign(mo,{x:4,z:-4.6,mode:'wait',t:0,bang:0,lost:0,sus:0,look:0,last:'',hold:0,sm:{},flee:0,balk:0});DOORS.forEach(d=>{d.open=false;d.locked=d.room==='store';});time=0;hasKey=power=sawExit=false;lights={};shut=0;pw=TUNE.powerMax;pwLock=false;W={g:W.g+1,play:1,end:'',c:{},esc:{},crew,G:null};begin();}
+// 全員の端末で呼ばれる：自分の画面をゲーム開始にする
+function begin(){gSeen=W.g;const i=W.crew.indexOf(ME());if(net&&i<0&&role==='aruki')role='watch';Object.assign(pl,{x:10+[0,-1,1,-2][Math.max(0,i)%4],z:5.8,yaw:0,pitch:0,still:0});DOORS.forEach(d=>{d.a=d.open?1.9:0;d.was=d.open;});seen={li:Object.keys(lights).join(),sh:shut>0,k:hasKey,p:power,l:!DOORS[2].locked,G:W.G?W.G.n:0,esc:Object.assign({},W.esc)};enc=fx=null;spin=0;stick=look=null;$('pad').hidden=true;camI=0;run=false;$('bRun').setAttribute('aria-pressed','false');for(const k in keys)delete keys[k];
+ view=!net||i>=0&&active(ME())?'walk':role==='mihari'?'cam':'god';snap=true;$('msg').hidden=true;$('ov').hidden=true;playing=true;ui();if(!touch&&view==='walk')lock();}
+function finish(){playing=false;enc=fx=null;$('msg').hidden=$('hint').hidden=true;$('pad').hidden=true;if(document.pointerLockElement)document.exitPointerLock();
+ const m=time/60|0,s=String(time%60|0).padStart(2,'0'),ok=Object.keys(W.esc),win=W.end==='win';
+ $('oT').textContent=win?'脱出成功':'全員捕まった';if(!net&&!win)$('oT').textContent='捕まった';
+ $('oB').textContent=win?`${m}分${s}秒。`+(net?`脱出：${ok.map(nameOf).join('、')}（${W.crew.length}人中${ok.length}人）`:`捕まった回数は${times('me')}回。`):`${m}分${s}秒で終わりです。`;$('oC').textContent='';
+ $('go').textContent='もう一度';$('go').hidden=$('multi').hidden=!!net;$('lobby').hidden=!net;$('ov').hidden=false;ui();lobbyUI();}
+$('go').onclick=()=>{audio();newWorld(['me']);};
+
+// ===== 操作 =====
+const keys={};let run=false,look=null,stick=null;
+const lock=()=>{try{const p=canvas.requestPointerLock();p&&p.catch&&p.catch(()=>{});}catch(e){}};
+addEventListener('keydown',e=>{if(!playing||e.target.tagName==='INPUT')return;keys[e.code]=1;if(e.repeat)return;if(net&&view==='cam'){const n=/^Digit([1-4])$/.exec(e.code);if(n){camI=n[1]-1;ui();}if(e.code==='KeyF')$('bLight').click();if(e.code==='KeyG')$('bShut').click();}if(e.code==='KeyE')doUse();if(e.code==='KeyQ')back();if(e.code==='Digit1')setView('walk');if(e.code==='Digit2')setView('cam');if(e.code==='Digit3')setView('god');if(/^(Arrow|Space)/.test(e.code))e.preventDefault();});
+addEventListener('keyup',e=>delete keys[e.code]);addEventListener('blur',()=>{for(const k in keys)delete keys[k];});
+const SENS=[['低',0.67],['中',1],['高',1.35],['最高',1.8]];let sens=1,spin=0;try{const v=+localStorage.getItem('mihari-sens');if(SENS[v]&&localStorage.getItem('mihari-sens')!==null)sens=v;}catch(e){}
+const sensUI=()=>$('bSens').textContent='感度：'+SENS[sens][0];sensUI();$('bSens').onclick=()=>{$('bSens').blur();sens=(sens+1)%SENS.length;sensUI();try{localStorage.setItem('mihari-sens',sens);}catch(e){}};
+const turn=(dx,dy,k)=>{if(view!=='walk'||enc)return;k*=SENS[sens][1];pl.yaw-=dx*k;pl.pitch=clamp(pl.pitch-dy*k*0.7,-1.1,1.1);};
+// 感度「中」は最初の試作(0.006)の1.5倍
+const swipe=(dx,dy)=>turn(dx,dy,0.009);
+const back=()=>{if(view==='walk'&&!enc&&!spin)spin=Math.PI;};
+addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas)turn(e.movementX,e.movementY,0.0024);});
+canvas.addEventListener('pointerdown',e=>{if(!playing)return;if(e.pointerType==='mouse'){if(view==='walk'&&!enc&&!document.pointerLockElement){lock();look={id:e.pointerId,x:e.clientX,y:e.clientY};}return;}
+ try{canvas.setPointerCapture(e.pointerId);}catch(_){}
+ if(!stick&&(e.clientX<innerWidth*0.4||view==='god'&&!net)){stick={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};$('pad').style.left=e.clientX+'px';$('pad').style.top=e.clientY+'px';$('knob').style.transform='';$('pad').hidden=view==='cam';}
+ else if(!look)look={id:e.pointerId,x:e.clientX,y:e.clientY};});
+canvas.addEventListener('pointermove',e=>{if(stick&&e.pointerId===stick.id){let x=(e.clientX-stick.x)/48,y=(e.clientY-stick.y)/48;const l=Math.hypot(x,y);stick.run=l>1.55;$('pad').classList.toggle('run',stick.run);if(l>1){x/=l;y/=l;}stick.dx=x;stick.dy=y;$('knob').style.transform=`translate(${x*36}px,${y*36}px)`;}else if(look&&e.pointerId===look.id&&!document.pointerLockElement){if(e.pointerType==='mouse')turn(e.clientX-look.x,e.clientY-look.y,0.005);else swipe(e.clientX-look.x,e.clientY-look.y);look.x=e.clientX;look.y=e.clientY;}});
+const up=e=>{if(stick&&e.pointerId===stick.id){stick=null;$('pad').hidden=true;}if(look&&e.pointerId===look.id)look=null;};
+canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);canvas.addEventListener('contextmenu',e=>e.preventDefault());
+// ボタンの上から指を滑らせても見回せる。動かさずに離したときだけ押したことにする
+for(const[id,f]of[['bUse',()=>doUse()],['bBack',back],['bRun',()=>{run=!run;$('bRun').setAttribute('aria-pressed',run);}]]){const b=$(id);let p=null;
+ b.addEventListener('pointerdown',e=>{p={id:e.pointerId,x:e.clientX,y:e.clientY,m:0};try{b.setPointerCapture(e.pointerId);}catch(_){}});
+ b.addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.m+=Math.hypot(dx,dy);p.x=e.clientX;p.y=e.clientY;if(p.m>10)swipe(dx,dy);});
+ b.addEventListener('pointerup',e=>{if(p&&e.pointerId===p.id&&p.m<=10)f();p=null;});b.addEventListener('pointercancel',()=>p=null);
+ b.addEventListener('click',e=>{if(e.detail===0)f();});}
+
+// ===== 調べる =====
+function targets(){const a=DOORS.map((d,i)=>({x:d.x,z:d.z,t:d.locked?(hasKey?'鍵を開ける':'鍵がかかっている'):d.open?'扉を閉める':'扉を開ける',f(){if(d.locked&&!hasKey)say('鍵がかかっている');else act('door',i);}}));
+ if(!hasKey)a.push({x:12.4,z:-3.7,t:'鍵を取る',f(){act('key',0);}});
+ if(!power)a.push({x:19.8,z:-3,t:'電源を入れる',f(){act('power',0);}});
+ a.push({x:10,z:7.1,t:power?'脱出する':'出口を調べる',f(){if(power)act('exit',0);else{say('電子錠の電源が落ちている。倉庫の配電盤を動かさないと');act('look',0);}}});return a;}
+function findUse(){let best=null,bd=1.75;for(const t of targets()){const dx=t.x-pl.x,dz=t.z-pl.z,d=Math.hypot(dx,dz);if(d>bd)continue;if(view==='walk'&&d>0.5&&(-Math.sin(pl.yaw)*dx-Math.cos(pl.yaw)*dz)/d<0.55)continue;if(!clear(pl.x,pl.z,t.x,t.z,0.55))continue;best=t;bd=d;}return best;}
+const canPlay=()=>playing&&!enc&&active(ME())&&(net?view==='walk':view!=='cam');
+function doUse(){if(canPlay()){use=findUse();if(use)use.f();}}
+function act(k,i){if(auth())apply(k,i,ME(),running);else{net.a.push([++net.an,k,i,running?1:0]);if(net.a.length>6)net.a.shift();}}
+function apply(k,i,id,loud){if(!playing)return;
+ if(k==='light'||k==='shut'){if(net&&(id===ME()?role:(roster[id]||{}).r)!=='mihari')return;
+  if(k==='light'){const c=CAMS[i];if(!c)return;if(lights[c.room])delete lights[c.room];else if(!pwLock&&nLit()<TUNE.maxLights)lights[c.room]=1;}
+  else if(shut<=0&&!pwLock&&pw>=TUNE.shutCost){if(roomAt(mo.x,mo.z)==='corr'&&Math.abs(mo.x-SX)<0.6||arukis().some(o=>roomAt(o.p.x,o.p.z)==='corr'&&Math.abs(o.p.x-SX)<0.6))return;pw-=TUNE.shutCost;shut=TUNE.shutTime;}
+  return;}
+ if(!active(id)||!W.crew.includes(id))return;
+ if(k==='door'){const d=DOORS[i];if(!d)return;if(d.locked){if(!hasKey)return;d.locked=false;}if(d.open&&arukis().some(o=>Math.abs(o.p.x-d.x)<0.75&&Math.abs(o.p.z-d.z)<0.38))return;d.open=!d.open;hearNoise(d.x,d.z,loud?TUNE.noiseDoorRun:TUNE.noiseDoor);}
+ if(k==='key')hasKey=true;if(k==='look')sawExit=true;
+ if(k==='power'&&!power){power=true;hearNoise(19.8,-3,TUNE.noisePower);}
+ if(k==='exit'&&power)W.esc[id]=1;}
+// 世界の変化に気づいて、音と文字で知らせる（全端末共通）
+function news(){
+ for(const d of DOORS)if(d.was!==d.open){d.was=d.open;soundAt(d.x,d.z,0.6,'door');}
+ if(hasKey&&!seen.k){seen.k=1;say('倉庫の鍵を手に入れた');ui();}
+ if(!DOORS[2].locked&&!seen.l){seen.l=1;say('倉庫の鍵が開いた');}
+ if(power&&!seen.p){seen.p=1;soundAt(19.8,-3,2,'bang');say('電源が入った。大きな音が響いた……');ui();}
+ const li=Object.keys(lights).join();if(li!==seen.li){const was=seen.li.split(',');for(const c of CAMS)if(!!lights[c.room]!==was.includes(c.room))soundAt((ROOMS[c.room].r[0]+ROOMS[c.room].r[2])/2,(ROOMS[c.room].r[1]+ROOMS[c.room].r[3])/2,0.9,'step');seen.li=li;ui();}
+ if((shut>0)!==seen.sh){seen.sh=shut>0;soundAt(SX,1.3,1.6,'bang');if(view==='walk'&&roomAt(pl.x,pl.z)==='corr')say(shut>0?'廊下の中央でシャッターが下りた':'シャッターが上がった');}
+ if(sawExit&&!seen.s){seen.s=1;ui();}
+ for(const id in W.esc)if(!seen.esc[id]){seen.esc[id]=1;if(net){say(id===ME()?'脱出した！ ここからは観戦です':nameOf(id)+'が脱出した');if(id===ME()){view='god';if(document.pointerLockElement)document.exitPointerLock();ui();}}}
+ if(W.G&&W.G.n!==seen.G){seen.G=W.G.n;caughtBy(W.G);}
+ keyM.visible=!hasKey;exitLamp.material.color.set(power?0x4be08a:0x5a1512);
+}
+
+// ===== 当たり判定と見通し =====
+const blocks=()=>solids.concat(DOORS.filter(d=>!d.open).map(d=>d.box),shut>0?[SHBOX]:[]);
+const WALLS=()=>solids.filter(b=>Math.min(b[2]-b[0],b[3]-b[1])<=TH+0.001).concat(DOORS.filter(d=>!d.open).map(d=>d.box),shut>0?[SHBOX]:[]);
+function collide(o,r){for(const b of blocks()){const cx=clamp(o.x,b[0],b[2]),cz=clamp(o.z,b[1],b[3]),dx=o.x-cx,dz=o.z-cz,d=Math.hypot(dx,dz);if(d>=r)continue;if(d>1e-5){o.x=cx+dx/d*r;o.z=cz+dz/d*r;}else{const e=[o.x-b[0],b[2]-o.x,o.z-b[1],b[3]-o.z],i=e.indexOf(Math.min(...e));if(i===0)o.x=b[0]-r;if(i===1)o.x=b[2]+r;if(i===2)o.z=b[1]-r;if(i===3)o.z=b[3]+r;}}}
+function clear(x1,z1,x2,z2,stop=0){const L=Math.hypot(x2-x1,z2-z1),n=Math.ceil((L-stop)/0.1),w=WALLS();for(let i=1;i<n;i++){const k=i*0.1/L,x=x1+(x2-x1)*k,z=z1+(z2-z1)*k;for(const b of w)if(x>b[0]&&x<b[2]&&z>b[1]&&z<b[3])return false;}return true;}
+
+// ===== ヒトミシリの頭脳 =====
+// 音は「だいたいの場所」しか分からない。遠いほどズレる
+function hearNoise(x,z,r){const d=Math.hypot(mo.x-x,mo.z-z);if(mo.mode==='chase'||d>r)return;const e=d*0.15,q=ROOMS[roomAt(x,z)].r;mo.mode='search';mo.look=0;mo.t=0;mo.tx=clamp(x+(Math.random()-.5)*2*e,q[0]+0.4,q[2]-0.4);mo.tz=clamp(z+(Math.random()-.5)*2*e,q[1]+0.4,q[3]-0.4);}
+function reach(k){return k==='corr'||!DOORS.find(d=>d.room===k).locked;}
+// 巡回：プレイヤーの居場所は一切見ない。さっき行った部屋、明るい部屋、シャッターの向こうは避ける
+const sideX=x=>x<SX?-1:1;
+function roam(){const here=roomAt(mo.x,mo.z),my=sideX(mo.x);let ks=Object.keys(ROOMS).filter(k=>reach(k)&&k!==here&&!lights[k]&&(k==='corr'||shut<=0||sideX(DOORS.find(d=>d.room===k).x)===my));if(!mo.flee&&lights.corr&&here!=='corr')ks=[];const fresh=ks.filter(k=>k!==mo.last);if(fresh.length)ks=fresh;
+ const k=ks[Math.random()*ks.length|0]||here;mo.last=here;const r=ROOMS[k].r;let a=r[0]+0.8,b=r[2]-0.8;if(k==='corr'&&shut>0){if(my<0)b=SX-0.8;else a=SX+0.8;}mo.mode='roam';mo.t=0;mo.look=0;mo.balk=0;mo.tx=a+Math.random()*(b-a);mo.tz=r[1]+0.8+Math.random()*(r[3]-r[1]-1.6);}
+const eyeCam=new THREE.PerspectiveCamera(74,1,0.05,80);
+function watched(){const w=net?Object.values(roster).filter(q=>q.r==='mihari'):[];if(net?role==='mihari':view==='cam')w.push({cam:camI,asp:camera.aspect});
+ for(const q of w){const c=CAMS[q.cam];if(!c||roomAt(mo.x,mo.z)!==c.room)continue;eyeCam.aspect=q.asp;eyeCam.fov=q.asp<1?98:74;eyeCam.position.set(...c.p);eyeCam.lookAt(...c.l);eyeCam.updateProjectionMatrix();eyeCam.updateMatrixWorld();
+  for(const y of[0.4,1.2,2.1]){const v=new THREE.Vector3(mo.x,y,mo.z).project(eyeCam);if(Math.abs(v.x)<1.02&&Math.abs(v.y)<1.02&&v.z<1)return true;}}return false;}
+function think(dt){
+ if(mo.hold>0){mo.hold-=dt;if(mo.hold<=0){Object.assign(mo,{x:4,z:-4.6,mode:'wait',t:0,sus:0,look:0,sm:{},flee:0,balk:0});DOORS[4].open=false;}return;}
+ frozen=watched();if(frozen)return;
+ if(mo.mode==='wait'){mo.t+=dt;if(mo.t>TUNE.firstMove){roam();mo.tx=1.5+Math.random()*5;mo.tz=-2.5;}return;}
+ const here0=roomAt(mo.x,mo.z);if(!lights[here0])mo.flee=0;else if(!mo.flee){mo.flee=1;roam();} // 明るい部屋からは逃げ出す
+ // アルキ全員について「見えているか・どれだけ怪しんでいるか」を調べる
+ let prey=null,odd=null;mo.sus=0;
+ for(const o of mo.flee?[]:arukis()){const p=o.p,d=Math.hypot(p.x-mo.x,p.z-mo.z),fwd=d<0.01?1:(Math.sin(mon.rotation.y)*(p.x-mo.x)+Math.cos(mon.rotation.y)*(p.z-mo.z))/d;
+  const still=p.still>0.6&&mo.mode!=='chase'; // じっとしていると見つかりにくい
+  const inView=d<(still?TUNE.stillSight:TUNE.sight)&&(d<TUNE.feel||fwd>TUNE.sightCos)&&clear(mo.x,mo.z,p.x,p.z);
+  const q=mo.sm[o.id]=clamp((mo.sm[o.id]||0)+(inView?dt/(TUNE.notice*(still?TUNE.stillNotice:1)*(0.35+d/TUNE.sight)):-dt*0.5),0,1);mo.sus=Math.max(mo.sus,q);
+  if(!inView)continue;if((mo.mode==='chase'||q>=1)&&(!prey||d<prey.d))prey={o,d};if(q>0.45&&(!odd||q>odd.q))odd={p,q};}
+ if(prey){const p=prey.o.p;mo.mode='chase';mo.lost=0;mo.tx=p.x;mo.tz=p.z;if(prey.d<TUNE.catchDist&&!lights[roomAt(p.x,p.z)]){grab(prey.o);return;}}
+ else if(mo.mode==='chase'){mo.lost+=dt;if(mo.lost>0.6){mo.mode='search';mo.t=0;mo.look=0;}}
+ mo.t+=dt;
+ if(!prey&&odd&&mo.mode!=='chase'){face(odd.p.x,odd.p.z,dt);return;} // 気配に気づいて立ち止まり、じっと見る
+ // 目的地が別の部屋なら、まず扉を通る（部屋はすべて廊下につながっている）
+ const here=roomAt(mo.x,mo.z),to=roomAt(mo.tx,mo.tz);let gx=mo.tx,gz=mo.tz,door=null;
+ if(here!==to){door=DOORS.find(q=>q.room===(here==='corr'?to:here));if(door.locked){roam();return;}
+  const nx=here==='corr'?to:'corr';if(lights[nx]&&!mo.flee&&Math.abs(mo.x-door.x)<0.3&&Math.abs(mo.z-door.z)<0.95){mo.bang=0;mo.balk+=dt;face(door.x,door.z,dt);if(mo.balk>TUNE.giveUp)roam();return;} // 明るい部屋の手前で立ち止まり、あきらめる
+  const side=Math.sign(mo.z-door.z)||1;const al=Math.abs(mo.x-door.x)<0.18;gx=door.x;gz=door.z+(al?-0.6:0.7)*side;
+  if(!door.open&&Math.abs(mo.z-door.z)<0.85&&al){mo.bang+=dt;if(mo.bang>TUNE.doorBreak){door.open=true;mo.bang=0;}face(door.x,door.z,dt);return;}}
+ // シャッターに行く手をふさがれたら、しばらく叩いてあきらめる
+ if(shut>0&&here==='corr'&&sideX(mo.x)!==sideX(gx)&&Math.abs(mo.x-SX)<0.75){mo.bang+=dt;mo.balk+=dt;face(SX,mo.z,dt);if(mo.balk>TUNE.giveUp){mo.bang=0;roam();}return;}
+ mo.bang=0;
+ const dx=gx-mo.x,dz=gz-mo.z,L=Math.hypot(dx,dz);
+ if(!door&&L<0.25){if(mo.mode==='chase')return;mo.look=(mo.look||0)+dt;mon.rotation.y+=Math.sin(mo.look*1.6)*1.5*dt;if(mo.look>(mo.mode==='search'?4:2))roam();return;}if(L<1e-4)return;
+ const m=Math.min((mo.flee?TUNE.chase:TUNE[mo.mode])*dt,L);mo.x+=dx/L*m;mo.z+=dz/L*m;face(gx,gz,dt);
+}
+function face(x,z,dt){const a=Math.atan2(x-mo.x,z-mo.z);let q=a-mon.rotation.y;q=Math.atan2(Math.sin(q),Math.cos(q));mon.rotation.y+=q*Math.min(1,dt*6);}
+
+// ===== 遭遇シーン =====
+// 進行役：誰をどの向きで捕まえたかを決める
+function grab(o){const p=o.p,base=Math.atan2(mo.x-p.x,mo.z-p.z);let dir=base;for(let i=0;i<24;i++){const a=base+(i%2?1:-1)*Math.ceil(i/2)*Math.PI/12;if(clear(p.x,p.z,p.x+Math.sin(a)*2.7,p.z+Math.cos(a)*2.7)){dir=a;break;}}
+ W.c[o.id]=times(o.id)+1;mo.x=p.x+Math.sin(dir)*2.5;mo.z=p.z+Math.cos(dir)*2.5;mon.rotation.y=dir+Math.PI;mo.mode='wait';mo.hold=3.3;W.G={n:(W.G?W.G.n:0)+1,w:o.id,x:p.x,z:p.z,d:dir};}
+// 全端末：捕まった本人は遭遇シーン、ほかの人には怪異がその姿になって見える
+function caughtBy(G){mo.x=mo.nx=G.x+Math.sin(G.d)*2.5;mo.z=mo.nz=G.z+Math.cos(G.d)*2.5;mon.rotation.y=mo.nyaw=G.d+Math.PI;fx={t:0};soundAt(mo.x,mo.z,1,'peta');
+ if(G.w!==ME()){say(nameOf(G.w)+'が捕まった');return;}
+ if(view!=='walk')view='walk';spin=0;$('hint').hidden=true;pl.x=G.x;pl.z=G.z;const q=G.d+Math.PI-pl.yaw;enc={t:0,from:pl.yaw,turn:Math.atan2(Math.sin(q),Math.cos(q)),pf:pl.pitch,hit:false};stick=look=null;$('pad').hidden=true;ui();}
+function encEnd(){enc=null;if(times(ME())>=2){if(net){view='god';if(document.pointerLockElement)document.exitPointerLock();say('2回捕まった。ここからは観戦です',4);}ui();return;}pl.x=15;pl.z=5.4;pl.yaw=0;pl.pitch=0;pl.still=0;say('給湯室に連れ去られた……ライトが弱くなっている',4);ui();}
+
+// ===== 怪異のポーズ =====
+const _F=new THREE.Vector3(),_hb=new THREE.Vector3(),_o=new THREE.Vector3(),_d2=new THREE.Vector3(),hp=P.cover.head.clone(),mp=P.cover.mid.clone(),hq=new THREE.Quaternion().setFromEuler(P.cover.rot),tq=new THREE.Quaternion();let jit=0,T=0,snap=true;
+function pose(dt){
+ const E=enc||fx;const st=E?'enc':mo.mode==='chase'?'hang':mo.mode==='search'?'chest':'cover',p=P[st];if(frozen&&!E&&!snap)return;T+=dt;
+ const k=snap||E&&E.t<0.1?1:1-Math.exp(-dt*(E?16:4));
+ hp.lerp(p.head,k);mp.lerp(p.mid,k);hq.slerp(tq.setFromEuler(p.rot),k);head.position.copy(hp);head.quaternion.copy(hq);
+ _hb.set(0,-0.2,0).applyQuaternion(hq).add(hp);place(neck1,V(0,1.64,0),mp);place(neck2,mp,_hb);
+ eyes.forEach(o=>o.e.visible=!o.extra||p.extra);
+ const op=E?ease((E.t-0.5)/0.6):0,rm=clamp(camera.aspect*0.36,0.2,0.42),r=0.07+(rm-0.07)*op,ms=E?0.4+1.3*op:p.mouth;mouth.scale.set(1+Math.max(0,ms-1)*0.4,ms,1);
+ _F.copy(hp);const tg=targetsFor(st,_F,r);
+ arms.forEach((a,i)=>{a.cur.lerp(tg[i],k);if(st==='enc')_o.set(a.s*0.16,0.12-a.tier*0.14,-0.1);else _o.set(a.s*(0.26+a.tier*0.06),-0.1,0.12);
+  a.el.addVectors(a.sh,a.cur).multiplyScalar(0.5).add(_o);place(a.up,a.sh,a.el);place(a.fo,a.el,a.cur);a.hand.position.copy(a.cur);_d2.subVectors(a.cur,a.el).normalize();
+  if(E){_o.set(a.cur.x-_F.x,a.cur.y-_F.y,0).normalize().multiplyScalar(-1+2*op);_o.z=0.55*op;_d2.copy(_o).normalize();}
+  a.hand.quaternion.setFromUnitVectors(UP,_d2);shapeHand(a.hand,p.spread,p.curl);});
+ floorHands.forEach((h,i)=>{shapeHand(h,0.9,0.5+0.3*Math.sin(T*5+i*3));h.position.z=0.22+0.08*Math.sin(T*5+i*Math.PI);});
+ jit-=dt;if(jit<=0){jit=0.2+Math.random()*0.3;eyes.forEach(o=>o.pu.position.set((Math.random()-.5)*0.012,(Math.random()-.5)*0.008,o.pu.position.z));}snap=false;
+}
+
+// ===== Firebase の部屋 =====
+// 友達はリンク（?r=部屋番号）を開くだけで同じ部屋に入る。全員が抜けると部屋のデータは自動で消える
+const FB={apiKey:'AIzaSyCmf4X4aYPmkHW34zUEzFRtMEQOACmCUvQ',authDomain:'deathnote-game.firebaseapp.com',databaseURL:'https://deathnote-game-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'deathnote-game',appId:'1:728920717639:web:4815c7edb6a988b7e67462'};
+const rnd=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(v=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[v%31]).join('');
+const askR=(new URLSearchParams(location.search).get('r')||'').toUpperCase();let code=/^[A-Z0-9]{8}$/.test(askR)?askR:'';
+const invited=!!code;
+function openRoom(){return new Promise((ok,ng)=>{
+ if(!code)code=rnd(8);history.replaceState(null,'','?r='+code);
+ const db=getDatabase(initializeApp(FB)),id=rnd(10),base='rooms/mihari_'+code+'/'+id,me=ref(db,base),all=ref(db,'rooms/mihari_'+code),others=new Map();let mine={},sent={},live=false,opened=false,lostCb=()=>{},readyT=0;
+ const flat=o=>{const f={};for(const k in o)if(k==='w'&&o.w)for(const j in o.w)f['w/'+j]=o.w[j];else f[k]=o[k];return f;};
+ // 変わった項目だけを送って、通信量を抑える
+ const push=()=>{if(!live)return Promise.resolve();const f=flat(mine),d={};let n=0;for(const k in f){const j=JSON.stringify(f[k]);if(sent[k]!==j){d[k]=f[k];sent[k]=j;n++;}}for(const k in sent)if(!(k in f)){d[k]=null;delete sent[k];n++;}return n?dbUpdate(me,d):Promise.resolve();};
+ const seen=x=>{if(x.key!==id)others.set(x.key,{peer:x.key,sameTab:false,kind:'viewer',presence:x.val()||{},updatedAt:Date.now()});};
+ const api={peers:()=>[{peer:id,sameTab:true,kind:'viewer',presence:mine,updatedAt:Date.now()},...others.values()],onPeers(f,e){lostCb=e;},presence(p){for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k];}return push();}};
+ onValue(ref(db,'.info/connected'),x=>{live=!!x.val();clearTimeout(readyT);if(live){sent={};onDisconnect(me).remove().then(()=>{push();if(!opened){opened=true;ok(api);}},ng);}});
+ onChildAdded(all,seen,ng);onChildChanged(all,seen);onChildRemoved(all,x=>others.delete(x.key));
+ readyT=setTimeout(()=>ng(new Error('timeout')),15000);
+});}
+const inviteURL=()=>location.origin+location.pathname+'?r='+code+'&openExternalBrowser=1';
+$('inv').onclick=async()=>{const url=inviteURL();if(touch&&navigator.share){try{await navigator.share({title:'ミハリバン',text:'ミハリバンで遊ぼう',url});return;}catch(e){if(e.name==='AbortError')return;}}
+ try{await navigator.clipboard.writeText(url);$('inv').textContent='コピーしました。友達に送ってください';}catch(e){$('inv').textContent=url;}setTimeout(()=>$('inv').textContent='招待リンクを送る',4000);};
+
+// ===== 通信 =====
+// 使うのは「自分の状態を全員に見せる」機能だけ。つなぎ方を替えるときは、この節の room を差し替えればよい
+const num=(v,d,a=-1e4,b=1e4)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):d;
+async function joinRoom(){
+ $('multi').disabled=true;$('multi').textContent='つないでいます…';audio();let room=null;try{room=await openRoom();}catch(e){console.warn('room',e&&e.message);}
+ $('multi').disabled=false;$('multi').textContent=invited?'部屋に入る':'部屋を作る';
+ if(!room){$('oC').textContent='つなげませんでした。電波を確かめて、ページを開き直してみてください。「一人で試す」はこのまま遊べます。';return;}
+ let nm='';try{nm=localStorage.getItem('mihari-name')||'';}catch(e){}
+ net={room,id:'',name:nm||'名無し',jt:Date.now(),t0:performance.now(),host:false,e:0,maxE:0,a:[],an:0,done:{},acc:0,beat:0,lost:false,away:false,lastW:null,ui:''};
+ room.onPeers(()=>{},()=>{net.lost=true;});
+ $('nm').value=nm;$('oT').textContent='ロビー';$('oB').textContent='招待リンクを開いた人が、ここに集まります。通話をつないで遊んでください。';$('oC').textContent='';$('go').hidden=$('multi').hidden=true;$('lobby').hidden=false;lobbyUI();
+}
+$('multi').onclick=joinRoom;
+$('nm').oninput=()=>{net.name=$('nm').value.trim().slice(0,10)||'名無し';net.acc=9;try{localStorage.setItem('mihari-name',$('nm').value.trim().slice(0,10));}catch(e){}};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{role=b.dataset.r;net.acc=9;lobbyUI();});
+$('begin').onclick=()=>{if(!net)return;if(late()){if(role==='aruki')return;net.skip=-1;mo.x=mo.nx;mo.z=mo.nz;begin();return;}if(!net.host)return;const l=members().filter(m=>m.r==='aruki').slice(0,4).map(m=>m.id);if(l.length)newWorld(l);};
+const late=()=>net&&!net.host&&W.play&&!playing; // ゲームの途中で来た人
+const members=()=>net&&net.id?[{id:net.id,n:net.name,r:role,jt:net.jt,me:1}].concat(Object.entries(roster).map(([id,q])=>({id,n:q.n,r:q.r,jt:q.jt}))).sort((a,b)=>a.jt-b.jt||(a.id<b.id?-1:1)):[];
+function lobbyUI(){if(!net||$('lobby').hidden)return;const l=members(),na=l.filter(m=>m.r==='aruki').length;const key=JSON.stringify([l,role,net.host,net.hostId,net.lost,W.play]);if(key===net.ui)return;net.ui=key;
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===role));
+ $('who').replaceChildren(...l.map(m=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=m.n+(m.me?'（自分）':'')+(m.id===net.hostId?'　進行役':'');b.textContent=ROLE[m.r];li.append(a,b);return li;}));
+ $('begin').hidden=!net.host&&!late();$('begin').disabled=late()?role==='aruki':!na;$('begin').textContent=late()?'途中から入る':'ゲームを始める';
+ $('wait').textContent=net.lost?'接続が切れました。ページを開き直してください。':late()?'今ゲーム中です。ミハリか観戦なら途中から入れます。':!net.hostId?'ほかの人を探しています…':net.host?(na?na>4?'アルキは4人まで。5人目からは観戦になります。':l.some(m=>m.r==='mihari')?'全員そろったら始めてください。':'ミハリがいないと、怪異を止められません。':'アルキが1人は必要です。'):'進行役が始めるのを待っています。';}
+const pack=()=>({e:net.e,g:W.g,play:W.play,end:W.end,t:Math.round(time),m:[+mo.x.toFixed(2),+mo.z.toFixed(2),+mon.rotation.y.toFixed(2),MODES.indexOf(mo.mode),frozen?1:0,+mo.sus.toFixed(2),mo.bang>0?1:0],d:DOORS.map(d=>(d.open?1:0)+(d.locked?2:0)),f:[hasKey?1:0,power?1:0,sawExit?1:0],u:[CAMS.reduce((v,c,i)=>v+(lights[c.room]?1<<i:0),0),+shut.toFixed(1),+pw.toFixed(1),pwLock?1:0],c:W.c,esc:W.esc,crew:W.crew,G:W.G});
+function unpack(w){const m=w.m;mo.nx=num(m[0],mo.x);mo.nz=num(m[1],mo.z);mo.nyaw=num(m[2],0);mo.mode=MODES[m[3]]||'roam';frozen=!!m[4];mo.sus=num(m[5],0);mo.knock=!!m[6];w.d.forEach((v,i)=>{if(DOORS[i]){DOORS[i].open=!!(v&1);DOORS[i].locked=!!(v&2);}});hasKey=!!w.f[0];power=!!w.f[1];sawExit=!!w.f[2];time=num(w.t,time);if(Array.isArray(w.u)){lights={};CAMS.forEach((c,i)=>{if(w.u[0]>>i&1)lights[c.room]=1;});shut=num(w.u[1],0);pw=num(w.u[2],0);pwLock=!!w.u[3];}
+ const o=v=>Object.assign({},v&&typeof v==='object'?v:{});W={g:num(w.g,0),play:w.play?1:0,end:w.end==='win'?'win':w.end?'lose':'',c:o(w.c),esc:o(w.esc),crew:Array.isArray(w.crew)?w.crew.map(String).slice(0,4):[],G:w.G&&typeof w.G==='object'?{n:num(w.G.n,0),w:String(w.G.w),x:num(w.G.x,10),z:num(w.G.z,5),d:num(w.G.d,0)}:null};
+ if(!net.met){net.met=1;if(W.play)net.skip=W.g;}
+ if(W.play&&net.skip!==W.g&&(!playing||gSeen!==W.g)){mo.x=mo.nx;mo.z=mo.nz;begin();}else if(!W.play&&playing)finish();}
+const rank=w=>[num(w.e,0),w.play?1:0];
+function netTick(dt){
+ if(!net||net.lost)return;const all=net.room.peers(),mine=all.find(p=>p.sameTab);if(!mine)return;net.id=mine.peer;
+ // 名簿の更新
+ const now=Date.now(),live={};let boss=null;
+ for(const p of all){if(p.sameTab||p.kind==='agent'||!p.presence||!p.presence.j)continue;const q=p.presence;const stale=now-p.updatedAt>7000;if(stale&&now-p.updatedAt>30000)continue;
+  const v=Array.isArray(q.p)?q.p:[],o=roster[p.peer]||{x:num(v[0],10),z:num(v[1],5),yaw:num(v[2],0),step:0,still:0};
+  Object.assign(o,{n:String(q.n||'名無し').slice(0,10),r:ROLE[q.r]?q.r:'watch',jt:num(q.jt,0,0,1e15),tx:num(v[0],o.x),tz:num(v[1],o.z),tyaw:num(v[2],o.yaw),mv:!!v[3],rn:!!v[4],cam:num(q.cam,0),asp:num(q.asp,1,0.3,4),a:Array.isArray(q.a)?q.a:[],off:stale||!!q.away});live[p.peer]=o;
+  if(q.w&&!o.off&&typeof q.w==='object'){net.maxE=Math.max(net.maxE,num(q.w.e,0));const a=rank(q.w),b=boss&&rank(boss.w);if(!boss||a[0]>b[0]||a[0]===b[0]&&(a[1]>b[1]||a[1]===b[1]&&p.peer<boss.id))boss={id:p.peer,w:q.w};}}
+ roster=live;
+ // 進行役を決める。いなくなったら、次に入った人が世界の続きを引き継ぐ
+ const off=document.hidden;
+ if(net.host&&(off||boss&&(boss.w.e>net.e||boss.w.e===net.e&&(!!boss.w.play&&!W.play||!!boss.w.play===!!W.play&&boss.id<net.id)))&&(boss||Object.values(roster).some(q=>!q.off)))net.host=false;
+ if(!net.host&&!boss&&!off&&performance.now()-net.t0>2500){const first=members().find(m=>m.me||!roster[m.id].off);if(first&&first.me){net.host=true;net.e=net.maxE+1;net.maxE=net.e;for(const id in roster)net.done[id]=net.done[id]??Math.max(0,...roster[id].a.map(x=>num(x[0],0)));if(W.play&&!playing)begin();if(playing){mo.sm={};mo.bang=0;mo.hold=fx?3.3-fx.t:0;if(mo.mode!=='wait')roam();}}}
+ net.hostId=net.host?net.id:boss?boss.id:'';
+ if(net.host){for(const id in roster){for(const x of roster[id].a){const n=num(x[0],0);if(n>(net.done[id]||0)){net.done[id]=n;if(playing)apply(String(x[1]),num(x[2],0),id,!!x[3]);}}}}
+ else if(boss&&boss.w!==net.lastW){net.lastW=boss.w;try{unpack(boss.w);}catch(e){}}
+ // 送信（ゲーム中は毎秒約15回）
+ net.acc+=dt;if(net.acc>(playing?0.1:0.7)){net.acc=0;net.room.presence({j:1,n:net.name,r:role,jt:net.jt,b:Math.floor(Date.now()/2500),away:off?1:null,cam:camI,asp:+camera.aspect.toFixed(2),p:[+pl.x.toFixed(2),+pl.z.toFixed(2),+pl.yaw.toFixed(2),moving?1:0,running?1:0],a:net.a,w:net.host?pack():null}).catch(()=>{});}
+ lobbyUI();
+}
+document.addEventListener('visibilitychange',()=>{if(net){net.acc=9;netTick(0);}});
+
+// ===== 表示 =====
+const tagEls={};function tag(k,t,x,y,z,col){let e=tagEls[k];if(!e){e=tagEls[k]=document.createElement('span');e.className='tag';$('tags').append(e);}e.hidden=false;e.textContent=t;e.style.color=col;const v=new THREE.Vector3(x,y,z).project(camera);e.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;}
+function resize(){const w=innerWidth,h=innerHeight,px=view==='god'?1.5:3;renderer.setPixelRatio(1);renderer.setSize(Math.max(1,w/px|0),Math.max(1,h/px|0),false);camera.aspect=w/h;camera.fov=view==='god'?50:view==='cam'?(w<h?98:74):w<h?82:72;camera.updateProjectionMatrix();snapU.value=Math.max(60,h/px/2.2);}
+addEventListener('resize',resize);
+let lit=1,shutY=0;CAMS.forEach((c,i)=>rectU.value[i].set(...ROOMS[c.room].r));
+function draw(){
+ const w=view==='walk',list=arukis();ceils.visible=view!=='god';$('tags').hidden=view!=='god'||!playing;
+ mon.position.set(mo.x,0,mo.z);
+ bodies.forEach((b,i)=>{const o=list.find(q=>q.i===i);b.visible=!!o&&!(w&&o.id===ME());if(b.visible){b.position.set(o.p.x,0,o.p.z);b.rotation.y=o.p.yaw+Math.PI;}});
+ lamps.forEach((l,i)=>{const o=list.find(q=>q.i===i),me=o&&o.id===ME()&&w;l.intensity=0;if(!o)return;const p=o.p,pit=me?pl.pitch:0,fx1=-Math.sin(p.yaw)*Math.cos(pit),fz=-Math.cos(p.yaw)*Math.cos(pit);
+  l.position.set(p.x+fx1*0.15,me?1.42:1.2,p.z+fz*0.15);l.target.position.set(p.x+fx1*3,(me?1.5:1.1)+Math.sin(pit)*3,p.z+fz*3);let k=20*(times(o.id)?0.5:1);
+  if(me){let wd=0.3;while(wd<2.6&&clear(p.x,p.z,p.x-Math.sin(p.yaw)*wd,p.z-Math.cos(p.yaw)*wd))wd+=0.3;lit+=(clamp(Math.pow(wd/2.6,1.3),0.08,1)-lit)*0.2;k*=lit; // 壁に近いときは白飛びしないよう弱める
+   if(enc){k=22-18*ease(enc.t/0.45);if(!calm&&enc.t>0.45&&enc.t<0.58)k=0.4;}}
+  l.intensity=k;});
+ CAMS.forEach((c,i)=>{const v=playing&&lights[c.room]?1:0;litU.value[i]+=(v-litU.value[i])*0.35;});shutY+=((shut>0&&playing?1:0)-shutY)*0.25;shutM.visible=shutY>0.02;shutM.position.y=H/2+H*(1-shutY);
+ amb.intensity=w?(enc?0.6:0.5):view==='cam'?2.2:2.4;sky.intensity=w?0:view==='cam'?0.9:1.6;scene.fog.near=w?1:4;scene.fog.far=w?9:view==='cam'?19:300;camera.up.set(0,1,0);
+ if(w){camera.position.set(pl.x,1.5+(calm?0:Math.sin(pl.bob)*0.03),pl.z);camera.rotation.set(pl.pitch,pl.yaw,0,'YXZ');}
+ else if(view==='cam'){const c=CAMS[camI];camera.position.set(...c.p);camera.lookAt(...c.l);}
+ else{const por=camera.aspect<1,t=Math.tan(25*Math.PI/180),vh=por?22:16,hw=por?16:22;const h=H+Math.max(vh/2/t,hw/2/(t*camera.aspect))*1.05;camera.up.set(por?1:0,0,por?0:-1);camera.position.set(10,h,0.1);camera.lookAt(10,0,0.1);camera.updateMatrixWorld();for(const k in tagEls)tagEls[k].hidden=true;for(const k in ROOMS){const r=ROOMS[k].r;tag(k,ROOMS[k].n,(r[0]+r[2])/2,0,(r[1]+r[3])/2,'#a9a59c');}
+  for(const o of list)tag('p'+o.i,nameOf(o.id),o.p.x,2.9,o.p.z,CSS[o.i]);tag('mo','ヒトミシリ：'+(fx?'捕まえた':frozen?'見られて固まっている':mo.balk>0?'明かりかシャッターに阻まれている':mo.sus>0.45&&mo.mode!=='chase'?'気配に気づいた':{wait:'眠っている',roam:'見回り中',search:'音・見失った場所を調べている',chase:'追いかけている'}[mo.mode]),mo.x,2.9,mo.z,'#ff8a7c');}
+ camera.updateMatrixWorld();
+}
+const ang=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
+let nT=0,kT=0,mx0=4,mz0=-4.6;
+function update(dt){
+ if(auth())time+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').hidden=true;
+ for(const d of DOORS){d.a+=((d.open?1.9:0)-d.a)*Math.min(1,dt*7);d.g.rotation.y=d.z===0?d.a:-d.a;}
+ // ほかの端末から届いた位置へなめらかに寄せる
+ const k=1-Math.exp(-dt*12);
+ for(const id in roster){const q=roster[id],dx=q.tx-q.x,dz=q.tz-q.z,far=Math.hypot(dx,dz)>3;const ox=q.x,oz=q.z;q.x+=dx*(far?1:k);q.z+=dz*(far?1:k);q.yaw=ang(q.yaw,q.tyaw,k);q.still=q.mv?0:q.still+dt;if(W.crew.includes(id)&&active(id)&&!far){q.step+=Math.hypot(q.x-ox,q.z-oz);if(q.step>(q.rn?1.1:0.85)){q.step=0;soundAt(q.x,q.z,q.rn?0.5:0.16,'step');}}}
+ if(!auth()&&!fx){const far=Math.hypot(mo.nx-mo.x,mo.nz-mo.z)>3;mo.x+=(mo.nx-mo.x)*(far?1:k);mo.z+=(mo.nz-mo.z)*(far?1:k);mon.rotation.y=ang(mon.rotation.y,mo.nyaw,k);}
+ if(fx&&(fx.t+=dt)>3.1)fx=null;
+ if(enc){enc.t+=dt;pl.yaw=enc.from+enc.turn*(calm?1:ease(enc.t/0.42));pl.pitch=enc.pf*(1-ease(enc.t/0.42));if(!enc.hit&&enc.t>0.42){enc.hit=true;sting();}if(enc.t>3)encEnd();}
+ moving=running=false;
+ if(canPlay()){
+  if(spin>0){const q=calm?spin:Math.min(spin,dt*Math.PI/0.28);pl.yaw+=q;spin-=q;if(spin<1e-6)spin=0;}
+  let mx=0,my=0;if(keys.KeyW||keys.ArrowUp)my-=1;if(keys.KeyS||keys.ArrowDown)my+=1;if(keys.KeyA||keys.ArrowLeft)mx-=1;if(keys.KeyD||keys.ArrowRight)mx+=1;if(stick){mx+=stick.dx;my+=stick.dy;}
+  let L=Math.hypot(mx,my);moving=L>0.15;pl.still=moving||spin?0:(pl.still||0)+dt;running=moving&&!!(run||stick&&stick.run||keys.ShiftLeft||keys.ShiftRight);
+  if(moving){if(L>1){mx/=L;my/=L;L=1;}let wx,wz;if(view==='god'){const por=camera.aspect<1;wx=por?-my:mx;wz=por?mx:my;pl.yaw=Math.atan2(-wx,-wz);}else{const s=Math.sin(pl.yaw),c=Math.cos(pl.yaw);wx=mx*c+my*s;wz=-mx*s+my*c;}
+   const sp=(running?TUNE.run:TUNE.walk)*dt;pl.x+=wx*sp;pl.z+=wz*sp;collide(pl,0.27);pl.step+=sp*L;pl.bob+=sp*L*4.5;if(pl.step>(running?1.1:0.85)){pl.step=0;soundAt(pl.x,pl.z,running?0.5:0.16,'step');}}
+ }else pl.still+=dt;
+ if(auth()){
+  nT-=dt;if(nT<=0){nT=0.3;for(const o of arukis())if(o.id===ME()?running:o.p.mv&&o.p.rn)hearNoise(o.p.x,o.p.z,TUNE.noiseRun);}
+   if(nLit())pw-=nLit()*TUNE.lightUse*dt;else pw+=(power?TUNE.regen2:TUNE.regen)*dt;pw=clamp(pw,0,pwMax());if(pw<=0){lights={};pwLock=true;}if(pw>=15)pwLock=false;if(shut>0)shut=Math.max(0,shut-dt);
+  think(dt);mo.knock=mo.bang>0;
+  if(mo.hold<=0&&!arukis().length){W.play=0;W.end=Object.keys(W.esc).length?'win':'lose';if(net)net.acc=9;finish();return;}
+ }
+ // 怪異の足音と、扉を叩く音
+ if(!fx){const m=Math.hypot(mo.x-mx0,mo.z-mz0);if(m<1)mo.step+=m;if(mo.step>0.62){mo.step=0;soundAt(mo.x,mo.z,0.9,'peta');}}mx0=mo.x;mz0=mo.z;
+ kT-=dt;if(mo.knock&&kT<=0){kT=0.45;soundAt(mo.x,mo.z,1,'bang');}
+ news();opsUI();pose(dt);if(!playing)return;
+ use=canPlay()?findUse():null;$('hint').hidden=!use;if(use)$('hint').textContent=(touch?'':'E：')+use.t;
+}
+const clock=new THREE.Clock();
+function tick(){const dt=Math.min(clock.getDelta(),0.05);netTick(dt);if(playing)update(dt);draw();renderer.render(scene,camera);requestAnimationFrame(tick);}
+window.__ok=true;window.proto={pl,mo,DOORS,TUNE,setView,doUse,hearNoise,get net(){return net},get W(){return W},get roster(){return roster},get u(){return{lights:Object.keys(lights),shut,pw,pwLock}},set pw(v){pw=v},act,roomAt,get s(){return{running,view,role,frozen,hasKey,power,caught:times(ME()),playing,time,enc:!!enc,fx:!!fx,use:use&&use.t}},step(n,dt=0.033){for(let i=0;i<n;i++){if(playing)update(dt);draw();}}};
+$('oB').textContent='夜の公民館から脱出する協力ホラーの試作です。アルキは館内を歩き、ミハリは監視カメラで見守り、照明とシャッターで助けます。カメラに映っている間、怪異は動けません。明るい部屋には入ってきません。音が出て、急に驚かす演出があります。';
+$('oC').textContent=touch?'アルキの操作：画面の左側で移動、右側で見回す。左のスティックを大きく倒すと走ります。走る音は遠くまで聞こえます。':'アルキの操作：WASDで移動、マウスで見回す、Eで調べる、Shiftで走る、Qで振り向く。走る音は遠くまで聞こえます。';
+$('multi').textContent=invited?'部屋に入る':'部屋を作る';$('go').hidden=$('multi').hidden=false;ui();pose(0.01);tick();
+}
+</script>
+</body>
+</html>
