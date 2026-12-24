@@ -133,13 +133,24 @@ r('<p id="wait"></p>','<div id="dfRow" hidden>'+DFH+'</div><p id="wait"></p>')
 r('<button id="go" hidden>','<div id="dfSolo">'+DFH+'</div><button id="go" hidden>')
 r("\n#lobby{","\n#dfRow,#dfSolo{display:flex;flex-direction:column;gap:6px}#dfRow button,#dfSolo button{flex:1 1 0}.dfT{font-size:13px}body.net #dfSolo{display:none}\n#lobby{")
 r("$('oT').textContent='ロビー';","document.body.classList.add('net');$('oT').textContent='ロビー';")
+i=s.index("// アルキの体（自分以外");j=s.index("let ac=null;",i);s=s[:i]+rd('body.js')+"\n"+s[j:]
+r("b.position.set(o.p.x,0,o.p.z);b.rotation.y=o.p.yaw+Math.PI;","b.position.set(o.p.x,0,o.p.z);b.rotation.y=o.p.yaw+Math.PI;walkBody(b,o.p,dT);")
+r("function draw(){","let dT=0;\nfunction draw(){")
+r("function update(dt){\n","function update(dt){\n dT=dt;")
+# 館内図
+r("const say=(t,s=3)",rd('plan.js')+"const say=(t,s=3)")
+r("$('cams').hidden=view!=='cam';","$('cams').hidden=view!=='cam';$('bPlan').hidden=view!=='cam';if(view!=='cam'){planEl.hidden=true;$('bPlan').setAttribute('aria-pressed','false');}")
+r('感度：中</button><button data-q></button></div>','感度：中</button><button data-q></button><button id="bPlan" aria-pressed="false" hidden>館内図</button></div>')
+r("if(view==='walk'&&time<5)say(","if(view==='cam'&&time<5)say('監視室。カメラで仲間を見守り、声で伝える。館内図は上のボタンから',7);if(view==='walk'&&time<5)say(")
 # HTML
 r('<div id="fps"></div>','<div id="fps"></div><div id="hide" hidden></div>')
 r('amb.intensity=w?(enc?0.6:0.5)','amb.intensity=w?(enc?0.6:pl.hid?1.5:0.5)')
 r('body.cam #scan{display:block}','body.cam #scan{display:block}body.cam #msg{top:44%}')
 r('<div class="row" id="cams" role="group" aria-label="カメラ" hidden></div>','<div id="cams" role="group" aria-label="カメラ" hidden><div class="row" id="cam1"></div><div class="row" id="cam2"></div></div>')
 r('<div id="ov">','<div id="ring" hidden><p id="ringT"></p><div class="row" id="ringB"></div></div>\n<div id="note" hidden><p id="nT"></p><b id="nB"></b><p id="nS"></p></div>\n<div id="kp" role="dialog" aria-label="番号を入れる" hidden><p id="kpT"></p><output id="kpD"></output><div id="kpB"></div></div>\n<div id="ov">')
+r('<div id="kp" ','<div id="plan" hidden></div>\n<div id="kp" ')
 r("\n#ov{","""
+#plan{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:92vh;overflow:auto;padding:12px 14px;border-radius:12px;background:rgba(12,18,14,.95);border:1px solid #3a4f40;cursor:pointer}#plan p{margin:2px 0;font-size:13px;color:#a9c7b2}#plan svg{display:block;width:100%;max-height:36vh}#plan rect{fill:#15251b;stroke:#7fb893;stroke-width:.09}#plan rect.no{fill:#0b0f0c;stroke-dasharray:.35 .25;stroke:#6d7a70}#plan rect.d{fill:#0c120e;stroke:#e8b04a;stroke-width:.07}#plan rect.sh{fill:#ff8a6b;stroke:none}#plan text{font-size:.92px;fill:#e0efe4;text-anchor:middle}#plan text.s{font-size:.72px;fill:#8fb09b}
 #cams{display:flex;flex-direction:column;gap:6px}#cams button{min-height:40px;padding:0 10px;font-size:13px}
 #hide{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#050403 0 33%,rgba(5,4,3,.93) 41%,rgba(0,0,0,0) 47%,rgba(0,0,0,0) 53%,rgba(5,4,3,.93) 59%,#050403 67%)}
 #note{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-1.2deg);background:#d8ccaa;color:#1f1a12;padding:20px 30px;text-align:center;box-shadow:0 10px 40px #000;pointer-events:none;width:min(320px,82vw)}#note p{margin:0;font-size:14px;line-height:1.6}#nB{display:block;font-size:46px;line-height:1.35;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}

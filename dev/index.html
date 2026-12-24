@@ -43,6 +43,7 @@ body.cam #scan{display:block}body.cam #msg{top:44%}
 #pwr{display:flex;align-items:center;gap:8px;font-size:14px;text-shadow:0 0 4px #000}#barBox{flex:1;height:12px;border-radius:6px;background:rgba(0,0,0,.6);border:1px solid #3a3f3b;overflow:hidden}#bar{height:100%;width:100%;background:#e8b04a}#pNum{width:2.4em;text-align:right;font-variant-numeric:tabular-nums}
 #guide{position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom));margin:0;font-size:13px;color:#d2cdc2;pointer-events:none;text-shadow:0 0 4px #000}
 .tag{position:fixed;left:0;top:0;font-size:12px;padding:0 5px;border-radius:4px;background:rgba(0,0,0,.65);pointer-events:none;white-space:nowrap}
+#plan{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:92vh;overflow:auto;padding:12px 14px;border-radius:12px;background:rgba(12,18,14,.95);border:1px solid #3a4f40;cursor:pointer}#plan p{margin:2px 0;font-size:13px;color:#a9c7b2}#plan svg{display:block;width:100%;max-height:36vh}#plan rect{fill:#15251b;stroke:#7fb893;stroke-width:.09}#plan rect.no{fill:#0b0f0c;stroke-dasharray:.35 .25;stroke:#6d7a70}#plan rect.d{fill:#0c120e;stroke:#e8b04a;stroke-width:.07}#plan rect.sh{fill:#ff8a6b;stroke:none}#plan text{font-size:.92px;fill:#e0efe4;text-anchor:middle}#plan text.s{font-size:.72px;fill:#8fb09b}
 #cams{display:flex;flex-direction:column;gap:6px}#cams button{min-height:40px;padding:0 10px;font-size:13px}
 #hide{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#050403 0 33%,rgba(5,4,3,.93) 41%,rgba(0,0,0,0) 47%,rgba(0,0,0,0) 53%,rgba(5,4,3,.93) 59%,#050403 67%)}
 #note{position:fixed;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-1.2deg);background:#d8ccaa;color:#1f1a12;padding:20px 30px;text-align:center;box-shadow:0 10px 40px #000;pointer-events:none;width:min(320px,82vw)}#note p{margin:0;font-size:14px;line-height:1.6}#nB{display:block;font-size:46px;line-height:1.35;letter-spacing:.06em;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -66,7 +67,7 @@ body.cam #scan{display:block}body.cam #msg{top:44%}
 <canvas id="c" aria-label="ゲーム画面"></canvas><div id="grain"></div><div id="blk"></div><div id="scan"></div><canvas id="nz" width="160" height="100"></canvas><div id="nzt" role="status"></div><div id="fps"></div><div id="hide" hidden></div>
 <div id="tags"></div>
 <div id="top" hidden>
-<div class="row" role="group" aria-label="視点"><button data-v="walk">アルキ</button><button data-v="cam">ミハリ</button><button data-v="god">観戦</button><button id="bSens">感度：中</button><button data-q></button></div>
+<div class="row" role="group" aria-label="視点"><button data-v="walk">アルキ</button><button data-v="cam">ミハリ</button><button data-v="god">観戦</button><button id="bSens">感度：中</button><button data-q></button><button id="bPlan" aria-pressed="false" hidden>館内図</button></div>
 <div id="cams" role="group" aria-label="カメラ" hidden><div class="row" id="cam1"></div><div class="row" id="cam2"></div></div>
 <p id="goal"></p>
 </div>
@@ -77,6 +78,7 @@ body.cam #scan{display:block}body.cam #msg{top:44%}
 <p id="guide" hidden></p>
 <div id="ring" hidden><p id="ringT"></p><div class="row" id="ringB"></div></div>
 <div id="note" hidden><p id="nT"></p><b id="nB"></b><p id="nS"></p></div>
+<div id="plan" hidden></div>
 <div id="kp" role="dialog" aria-label="番号を入れる" hidden><p id="kpT"></p><output id="kpD"></output><div id="kpB"></div></div>
 <div id="ov"><div id="card"><h1 id="oT">ミハリバン</h1><p id="oB">読み込み中…</p><p id="oC"></p><button data-q></button><button id="multi" class="big" hidden>部屋を作る</button><div id="dfSolo"><div class="row" role="group" aria-label="難しさ"><button data-df="0">やさしい</button><button data-df="1">ふつう</button><button data-df="2">こわい</button></div><p class="dfT"></p></div><button id="go" hidden>一人で試す</button>
 <div id="lobby" hidden><label for="nm">名前<input id="nm" maxlength="10" autocomplete="off" placeholder="ねむい人"></label>
@@ -271,10 +273,21 @@ function targetsFor(st,F,r){
 }
 
 
-// アルキの体（自分以外のアルキと、カメラ・観戦から見える）
+// アルキの体：歩くと手足が動く。色は上着で見分ける
 const COL=[0xd08a35,0x3f86c9,0xc0507a,0x5aa05a],CSS=['#f0b45a','#7fb8f0','#f08ab4','#8fd98f'];
-const bodies=COL.map(c=>{const b=new THREE.Group();scene.add(b);b.visible=false;
- box(0.36,0.6,0.22,0,1.1,0,lam(c),false,b);box(0.3,0.8,0.18,0,0.4,0,lam(0x2f3a55),false,b);box(0.2,0.24,0.2,0,1.54,0,lam(0xe0b898),false,b);box(0.07,0.07,0.2,0.2,1.2,0.2,new THREE.MeshBasicMaterial({color:0xfff0c0}),false,b);return b;});
+const bodies=COL.map((c,ci)=>{const b=new THREE.Group();scene.add(b);b.visible=false;const jk=lam(c),jk2=lam(new THREE.Color(c).multiplyScalar(.7).getHex()),pt=lam(0x252b3a),sk=lam(0xd9ab8c),hr=lam([0x17120f,0x2a1a10,0x0e0d0f,0x3a2718][ci]),sh=lam(0x15130f),bk=lam(0x3a3a34);
+ const M=(g,m,x,y,z,p=b)=>{const q=new THREE.Mesh(g,m);q.position.set(x,y,z);q.userData.keep=1;q.castShadow=true;p.add(q);return q;},cap=(r,l)=>new THREE.CapsuleGeometry(r,l,4,12);
+ M(cap(.15,.3),jk,0,1.12,0).scale.set(1.12,1,.72);M(cap(.135,.06),pt,0,.88,0).scale.set(1.08,1,.8);M(new THREE.TorusGeometry(.085,.034,8,16),jk2,0,1.4,-.01).rotation.x=Math.PI/2;M(new THREE.BoxGeometry(.23,.32,.12),bk,0,1.16,-.16);
+ const hd=new THREE.Group();hd.position.set(0,1.44,0);b.add(hd);M(new THREE.SphereGeometry(.098,18,14),sk,0,.11,.01,hd).scale.set(.92,1.12,1);M(new THREE.SphereGeometry(.108,18,12,0,Math.PI*2,0,1.75),hr,0,.125,-.018,hd).rotation.x=-.3;for(const s of[-1,1])M(new THREE.SphereGeometry(.011,8,6),sh,s*.035,.115,.1,hd);
+ const J=(x,y,z)=>{const g=new THREE.Group();g.position.set(x,y,z);b.add(g);return g;};const lg=[-1,1].map(s=>{const g=J(s*.082,.86,0);M(cap(.066,.28),pt,0,-.19,0,g);const k=new THREE.Group();k.position.y=-.4;g.add(k);M(cap(.052,.28),pt,0,-.17,0,k);M(new THREE.BoxGeometry(.09,.07,.23),sh,0,-.42,.045,k);g.userData.k=k;return g;});
+ const ar=[-1,1].map(s=>{const g=J(s*.205,1.3,0);M(cap(.048,.2),jk,0,-.13,0,g);const k=new THREE.Group();k.position.y=-.27;g.add(k);M(cap(.04,.18),jk,0,-.11,0,k);M(new THREE.SphereGeometry(.042,10,8),sk,0,-.25,0,k);g.userData.k=k;return g;});
+ // 右手の懐中電灯
+ M(new THREE.CylinderGeometry(.022,.03,.17,12),sh,0,-.27,.07,ar[0].userData.k).rotation.x=Math.PI/2;M(new THREE.CircleGeometry(.028,14),new THREE.MeshBasicMaterial({color:0xfff0c0}),0,-.27,.157,ar[0].userData.k);
+ b.userData={lg,ar,hd,ph:0,x:0,z:0,am:0};return b;});
+function walkBody(b,p,dt){const u=b.userData,d=Math.hypot(p.x-u.x,p.z-u.z);u.x=p.x;u.z=p.z;if(d<1)u.ph+=d*3.9;const v=dt>0&&d<1?Math.min(1,d/dt/2):0;u.am+=(v-u.am)*Math.min(1,dt*10);const a=u.am,s=Math.sin(u.ph);
+ u.lg.forEach((g,i)=>{const q=i?-s:s;g.rotation.x=-q*.55*a;g.userData.k.rotation.x=Math.max(0,-Math.cos(u.ph)*(i?-1:1))*.85*a+.05;});
+ u.ar[1].rotation.x=s*.45*a;u.ar[1].rotation.z=.09;u.ar[1].userData.k.rotation.x=-.3-.3*a;u.ar[0].rotation.x=-.5+s*.06*a;u.ar[0].rotation.z=-.06;u.ar[0].userData.k.rotation.x=-1.0;
+ b.position.y=Math.abs(Math.cos(u.ph))*.025*a;u.hd.rotation.x=.05;}
 
 let ac=null;
 function audio(){try{if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();loadSnd();}catch(e){ac=null;}return ac;}
@@ -345,6 +358,8 @@ const phase=()=>time>=TUNE.t2?2:time>=TUNE.t1?1:0,left=()=>Math.max(0,TUNE.tEnd-
 const CAMS=[{n:'玄関',room:'entry',p:[7.4,2.4,3],l:[10.6,0.7,6]},{n:'事務室',room:'office',p:[8.4,2.4,-0.4],l:[11.6,0.7,-3]},{n:'1階廊下',room:'corr',p:[23.6,2.4,1.3],l:[15,0.5,1.3]},{n:'大ホール',room:'hall',p:[7.6,2.4,-0.4],l:[3.6,0.6,-4.4]},{n:'和室',room:'wa',p:[6,2.4,3],l:[2.8,.5,6]},
  {n:'図書室',room:'lib',p:[8.4,2.4,ZO-.4],l:[11.6,.7,ZO-3]},{n:'会議室B',room:'mb',p:[14.4,2.4,ZO-.4],l:[17.6,.6,ZO-3]},{n:'2階廊下',room:'corr2',p:[.4,2.4,ZO+1.3],l:[9,.5,ZO+1.3]}];
 CAMS.forEach((c,i)=>{const b=document.createElement('button');b.onclick=()=>{b.blur();camI=i;ui();};$(i<5?'cam1':'cam2').append(b);c.b=b;});
+const planEl=$('plan');{const S=(z0,t)=>{let h='<p>'+t+'</p><svg viewBox="-.3 '+(z0-7.3)+' 24.6 14.9" role="img" aria-label="'+t+'の見取り図">';for(const k in ROOMS){const r=ROOMS[k].r;if(flo(r[1])!==(z0?1:0))continue;const cm=CAMS.findIndex(c=>c.room===k),li=LITR.includes(k);h+='<rect x="'+r[0]+'" y="'+r[1]+'" width="'+(r[2]-r[0])+'" height="'+(r[3]-r[1])+'" class="'+(cm<0?'no':'')+'"/><text x="'+(r[0]+r[2])/2+'" y="'+((r[1]+r[3])/2+(/^corr/.test(k)?.3:0))+'">'+ROOMS[k].n+'</text>';if(!/^corr/.test(k))h+='<text class="s" x="'+(r[0]+r[2])/2+'" y="'+((r[1]+r[3])/2+1.1)+'">'+(cm<0?'カメラなし':(cm+1)+(li?' 照明':''))+'</text>';}for(const d of DOORS)if(flo(d.z)===(z0?1:0))h+='<rect class="d" x="'+(d.x-.5)+'" y="'+(d.z-.14)+'" width="1" height=".28"/>';h+='<rect class="sh" x="12.9" y="'+z0+'" width=".2" height="2.6"/>';return h+'</svg>';};planEl.innerHTML=S(ZO,'2階')+S(0,'1階')+'<p class="k">点線の部屋はカメラに映りません。廊下の中央の線は防火シャッターです。</p>';}
+$('bPlan').onclick=()=>{$('bPlan').blur();planEl.hidden=!planEl.hidden;$('bPlan').setAttribute('aria-pressed',!planEl.hidden);};planEl.onclick=()=>$('bPlan').onclick();
 const say=(t,s=3)=>{$('msg').textContent=t;$('msg').hidden=false;msgT=s;};
 // 次にやることは、分かっている範囲だけを出す（番号そのものは、読んだ人にしか見えない）
 function goal(){const up=view==='walk'&&flo(pl.z);if(F.open)return'玄関から脱出する';
@@ -357,7 +372,7 @@ function goal(){const up=view==='walk'&&flo(pl.z);if(F.open)return'玄関から�
 function ui(){
  document.querySelectorAll('[data-v]').forEach(b=>{b.hidden=!!net;b.setAttribute('aria-pressed',b.dataset.v===view);});
  CAMS.forEach((c,i)=>{c.b.setAttribute('aria-pressed',i===camI);c.b.textContent=c.n+(lights[c.room]?'（灯）':'');});$('ops').hidden=!playing||view!=='cam';opsUI();
- $('cams').hidden=view!=='cam';document.body.classList.toggle('cam',view==='cam');
+ $('cams').hidden=view!=='cam';$('bPlan').hidden=view!=='cam';if(view!=='cam'){planEl.hidden=true;$('bPlan').setAttribute('aria-pressed','false');}document.body.classList.toggle('cam',view==='cam');
  $('act').hidden=!playing||!!enc||!touch||(net?view!=='walk':view==='cam');$('top').hidden=!playing;$('bSens').hidden=view!=='walk';
  $('ring').hidden=!(playing&&net&&view==='god'&&W.crew.includes(ME())&&times(ME())>=LV());
  goalUI(true);
@@ -385,7 +400,7 @@ const wantUt=new URLSearchParams(location.search).has('u');let decT=70;
 const startAt=i=>i%2?{x:10.6+(i>1?1.2:0),z:ZO-1.9,yaw:Math.PI*.55}:{x:10+(i>1?-1.2:0),z:5.6,yaw:0};
 // 全員の端末で呼ばれる：自分の画面をゲーム開始にする
 function begin(){gSeen=W.g;const i=W.crew.indexOf(ME());if(net&&i<0&&role==='aruki')role='watch';Object.assign(pl,{pitch:0,still:0,hid:0,hidT:0},startAt(Math.max(0,i)));DOORS.forEach(d=>{d.a=d.open?1.9:0;d.was=d.open;d.wl=d.locked;});seen={li:Object.keys(lights).join(),sh:shut.map(v=>v>0),F:Object.assign({},F),G:W.G?W.G.n:0,U:W.U?W.U.n:0,V:W.V?W.V.n:0,esc:Object.assign({},W.esc),ph:phase(),bt:Object.assign({},W.bt)};enc=fx=spook=null;fade=dark=wake=0;fadeF=null;spin=0;stick=look=null;$('pad').hidden=true;camI=0;run=false;closeKp();note();$('hide').hidden=true;$('bRun').setAttribute('aria-pressed','false');for(const k in keys)delete keys[k];
- view=!net||i>=0&&active(ME())?'walk':role==='mihari'?'cam':'god';snap=true;$('msg').hidden=true;$('ov').hidden=true;playing=true;ui();if(view==='walk'&&time<5)say(i%2?'2階の図書室で目を覚ました。もう閉館している':'1階の玄関ホール。扉が開かない',5);if(!touch&&view==='walk')lock();}
+ view=!net||i>=0&&active(ME())?'walk':role==='mihari'?'cam':'god';snap=true;$('msg').hidden=true;$('ov').hidden=true;playing=true;ui();if(view==='cam'&&time<5)say('監視室。カメラで仲間を見守り、声で伝える。館内図は上のボタンから',7);if(view==='walk'&&time<5)say(i%2?'2階の図書室で目を覚ました。もう閉館している':'1階の玄関ホール。扉が開かない',5);if(!touch&&view==='walk')lock();}
 function finish(){playing=false;enc=fx=spook=null;$('msg').hidden=$('hint').hidden=$('hide').hidden=true;closeKp();note();$('pad').hidden=true;if(document.pointerLockElement)document.exitPointerLock();$('blk').style.opacity=0;
  const ok=Object.keys(W.esc),win=W.end==='win';
  $('oT').textContent=win?'脱出成功':W.end==='late'?'閉館時間':net?'全員捕まった':'捕まった';
@@ -739,10 +754,11 @@ const tagEls={};function tag(k,t,x,y,z,col){let e=tagEls[k];if(!e){e=tagEls[k]=d
 let hd=true,auto=1;function resize(){const w=innerWidth,h=innerHeight,px=view==='god'?1.5:3;renderer.setPixelRatio(1);const q=hd?1/(clamp(devicePixelRatio||1,1.4,1.6)*(view==='cam'?0.6:1)*auto):px;renderer.setSize(Math.max(1,w/q|0),Math.max(1,h/q|0),false);camera.aspect=w/h;camera.fov=view==='god'?50:view==='cam'?(w<h?98:74):w<h?82:72;camera.updateProjectionMatrix();snapU.value=hd?30000:Math.max(60,h/px/2.2);}
 addEventListener('resize',resize);
 let lit=1,shutY=[0,0],ryS=null;LITR.forEach((k,i)=>rectU.value[i].set(...ROOMS[k].r));const RL=Object.values(ROOMS).map(q=>q.r);let aoT=0;
+let dT=0;
 function draw(){
  const w=view==='walk',list=arukis();ceils.visible=view!=='god';$('tags').hidden=view!=='god'||!playing;
  if(ryS!==null){mon.rotation.y=ryS;ryS=null;}mon.visible=!(mo.tr>0)&&playing;mon.position.set(mo.x+Math.sin(mon.rotation.y)*sway.f,sway.y,mo.z+Math.cos(mon.rotation.y)*sway.f);
- bodies.forEach((b,i)=>{const o=list.find(q=>q.i===i);b.visible=!!o&&!o.p.hid&&!(w&&o.id===ME());if(b.visible){b.position.set(o.p.x,0,o.p.z);b.rotation.y=o.p.yaw+Math.PI;}});
+ bodies.forEach((b,i)=>{const o=list.find(q=>q.i===i);b.visible=!!o&&!o.p.hid&&!(w&&o.id===ME());if(b.visible){b.position.set(o.p.x,0,o.p.z);b.rotation.y=o.p.yaw+Math.PI;walkBody(b,o.p,dT);}});
  lamps.forEach((l,i)=>{const o=list.find(q=>q.i===i),me=o&&o.id===ME()&&w;l.intensity=0;if(!o)return;const p=o.p,pit=me?pl.pitch:0,fx1=-Math.sin(p.yaw)*Math.cos(pit),fz=-Math.cos(p.yaw)*Math.cos(pit);
   l.position.set(p.x+fx1*0.15,me?1.42:1.2,p.z+fz*0.15);l.target.position.set(p.x+fx1*3,(me?1.5:1.1)+Math.sin(pit)*3,p.z+fz*3);let k=o.p.hid?0:20*lampK(o.id);if(me&&dark>0)k*=dark>1?0:1-dark;if(me&&spook&&spook.t<.75)k=5;
   if(me){let wd=0.3;while(wd<2.6&&clear(p.x,p.z,p.x-Math.sin(p.yaw)*wd,p.z-Math.cos(p.yaw)*wd))wd+=0.3;lit+=(clamp(Math.pow(wd/2.6,1.3),0.08,1)-lit)*0.2;k*=lit; // 壁に近いときは白飛びしないよう弱める
@@ -790,7 +806,7 @@ const blob=new THREE.Mesh(new THREE.CircleGeometry(.62,28).rotateX(-Math.PI/2),n
 const hdF=[new THREE.Group(),new THREE.Group()];
 let hT=0,uT=0,lastM='wait',lastN=false,lastC=false,nT=0,kT=0,mx0=4,mz0=-4.6;
 function update(dt){
- time+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').hidden=true;
+ dT=dt; time+=dt;if(msgT>0&&(msgT-=dt)<=0)$('msg').hidden=true;
  for(const d of DOORS){d.a+=((d.open?1.9:0)-d.a)*Math.min(1,dt*7);d.g.rotation.y=d.n?d.a:-d.a;}
  // ほかの端末から届いた位置へなめらかに寄せる
  const k=1-Math.exp(-dt*12);
