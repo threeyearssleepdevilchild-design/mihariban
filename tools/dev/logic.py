@@ -20,7 +20,7 @@ with sync_playwright() as p:
     U('脱出',10,5.9,10,7.1);print(J("[document.getElementById('oT').textContent,document.getElementById('oB').textContent]"))
     # 怪異だけを30分歩かせる
     print(J("""(()=>{document.getElementById('go').click();const m=S.mo;S.TUNE.firstMove=1;S.TUNE.tEnd=1e9;S.TUNE.t1=1e9;S.TUNE.t2=1e9;S.TUNE.sight=0;S.TUNE.feel=0;Object.assign(S.pl,{x:21.4,z:5.6});S.F.lad=1;S.DOORS.forEach(d=>d.locked=false);const vis={},n={},stuck=[];let last=[m.x,m.z],lt=0,tr=0;
-     for(let t=0;t<1800;t+=.05){S.stepU(.05);const k=m.tr>0?'移動中':S.roomAt(m.x,m.z);vis[k]=(vis[k]||0)+.05;if(m.tr>0&&!n.p)tr++;n.p=m.tr>0;if(Math.hypot(m.x-last[0],m.z-last[1])>.4||m.tr>0){last=[m.x,m.z];lt=t;}else if(t-lt>9){stuck.push([k,m.x.toFixed(1),m.z.toFixed(1),m.mode,m.tx.toFixed(1),m.tz.toFixed(1)].join(' '));lt=t;}
+     for(let t=0;t<5400;t+=.05){S.stepU(.05);const k=m.tr>0?'移動中':S.roomAt(m.x,m.z);vis[k]=(vis[k]||0)+.05;if(m.tr>0&&!n.p)tr++;n.p=m.tr>0;if(Math.hypot(m.x-last[0],m.z-last[1])>.4||m.tr>0){last=[m.x,m.z];lt=t;}else if(t-lt>9){stuck.push([k,m.x.toFixed(1),m.z.toFixed(1),m.mode,m.tx.toFixed(1),m.tz.toFixed(1)].join(' '));lt=t;}
       for(const q of S.solids[S.flo(m.z)])if(m.x>q[0]+.05&&m.x<q[2]-.05&&m.z>q[1]+.05&&m.z<q[3]-.05&&Math.min(q[2]-q[0],q[3]-q[1])>.2)n.in=(n.in||0)+.05;}
      return JSON.stringify({滞在秒:Object.fromEntries(Object.entries(vis).map(([k,v])=>[(S.ROOMS[k]||{n:k}).n,Math.round(v)])),階移動:tr,詰まり:stuck.length,例:stuck.slice(0,8),家具内秒:n.in})})()"""))
     b.close()

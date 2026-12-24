@@ -5,6 +5,10 @@ const NEST=[4,-4.6];
 const mo={x:4,z:-4.6,mode:'wait',tx:4,tz:-4.6,t:0,step:0,bang:0,lost:0,sus:0,look:0,last:'',hold:0,sm:{},st:0,tr:0,trTo:null,slow:1};
 const ut={on:0,x:0,z:0,yaw:0,t:0,nx:0,nz:0,nyaw:0}; // 2体目「ウツシミ」：カメラにだけ映る
 const MODES=['wait','roam','search','chase'],ROLE={aruki:'アルキ',mihari:'ミハリ',watch:'観戦'};
+// 難しさ。進行役が選ぶ
+const DF=[{n:'やさしい',d:'3回まで捕まれる。怪異は気づくのが遅い',lives:3,roam:.95,search:1.3,chase:1.75,notice:1.7,sight:5.5,stare:9,firstMove:45},{n:'ふつう',d:'2回捕まると脱落',lives:2,roam:1.05,search:1.45,chase:1.95,notice:1.25,sight:6.5,stare:7,firstMove:35},{n:'こわい',d:'1回で脱落。怪異は速く、目がいい',lives:1,roam:1.2,search:1.7,chase:2.15,notice:.9,sight:7.5,stare:5.5,firstMove:20}];
+let df=0;try{const v=+localStorage.getItem('mihari-df');if(DF[v])df=v;}catch(e){}
+const setDf=i=>{for(const k of['roam','search','chase','notice','sight','stare','firstMove'])TUNE[k]=DF[i][k];};
 let net=null,roster={},role='aruki',W={g:0,play:0,end:'',c:{},esc:{},crew:[],G:null,U:null,V:null,bt:{}};
 // 仕掛けの状態（1ビットずつ）と、毎回変わる番号 [金庫3桁, 出口の前半, 出口の後半]
 const FK=['key','power','look','safe','card','sw','lev','fr','bk','open','lad','bat'];let F={},NUM=[0,0,0];
@@ -13,7 +17,7 @@ const p2=n=>String(n).padStart(2,'0');
 const LITR=['hall','corr','wa','corr2'];
 let lights={},shut=[0,0],pw=100,pwLock=false;const pwMax=()=>F.power?TUNE.powerMax2:TUNE.powerMax,nLit=()=>Object.keys(lights).length;
 let view='walk',playing=false,time=0,enc=null,fx=null,gSeen=0,camI=0,use=null,frozen=false,msgT=0,moving=false,running=false,seen={},fade=0,fadeF=null,spook=null,dark=0,dec={i:-1,x:0,z:0,t:0};
-const ME=()=>net?net.id:'me',auth=()=>!net||net.host,times=id=>W.c[id]||0,active=id=>times(id)<2&&!W.esc[id];
+const ME=()=>net?net.id:'me',auth=()=>!net||net.host,times=id=>W.c[id]||0,LV=()=>DF[W.df||0].lives,active=id=>times(id)<LV()&&!W.esc[id];
 const lampK=id=>W.bt[id]?1:times(id)?.5:1;
 const nameOf=id=>id===ME()?(net?net.name:'アルキ'):roster[id]?roster[id].n:'だれか';
 // 今動いているアルキの一覧
@@ -37,7 +41,7 @@ function ui(){
  CAMS.forEach((c,i)=>{c.b.setAttribute('aria-pressed',i===camI);c.b.textContent=c.n+(lights[c.room]?'（灯）':'');});$('ops').hidden=!playing||view!=='cam';opsUI();
  $('cams').hidden=view!=='cam';document.body.classList.toggle('cam',view==='cam');
  $('act').hidden=!playing||!!enc||!touch||(net?view!=='walk':view==='cam');$('top').hidden=!playing;$('bSens').hidden=view!=='walk';
- $('ring').hidden=!(playing&&net&&view==='god'&&W.crew.includes(ME())&&times(ME())>=2);
+ $('ring').hidden=!(playing&&net&&view==='god'&&W.crew.includes(ME())&&times(ME())>=LV());
  goalUI(true);
  $('guide').hidden=!playing||touch||(view==='cam'&&!net)||(net&&view==='god');
  $('guide').style.bottom=view==='cam'?'124px':'';$('guide').textContent=view==='cam'?'1〜8 カメラ / F 照明 / G シャッター':'WASD 移動 / マウス 見回す / Shift 走る / E 調べる / Q 振り向く'+(net?'':' / 1・2・3 視点');
@@ -56,9 +60,9 @@ document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{b.blur();setView
 const R=n=>Math.random()*n|0;
 const resetMo=()=>Object.assign(mo,{x:NEST[0],z:NEST[1],mode:'wait',t:0,bang:0,lost:0,sus:0,look:0,last:'',hold:0,sm:{},flee:0,balk:0,st:0,tr:0,trTo:null,slow:1});
 // 進行役だけが呼ぶ：世界を最初の状態に戻して始める
-function newWorld(crew){resetMo();DOORS.forEach(d=>{d.open=false;d.locked=!!d.lk;});time=0;camOff={i:-1,t:0};dec={i:-1,x:0,z:0,t:0};decT=70;F={};NUM=[100+R(900),10+R(90),R(100)];lights={};shut=[0,0];pw=TUNE.powerMax;pwLock=false;
+function newWorld(crew){setDf(df);resetMo();DOORS.forEach(d=>{d.open=false;d.locked=!!d.lk;});time=0;camOff={i:-1,t:0};dec={i:-1,x:0,z:0,t:0};decT=70;F={};NUM=[100+R(900),10+R(90),R(100)];lights={};shut=[0,0];pw=TUNE.powerMax;pwLock=false;
  const n=crew.length+(net?members().filter(m=>m.r==='mihari').length:0);Object.assign(ut,{on:n>=5||wantUt?1:0,x:ROOMS.ma.r[0]+3,z:ROOMS.ma.r[1]+2.6,yaw:0,t:TUNE.utFirst});
- W={g:W.g+1,play:1,end:'',c:{},esc:{},crew,G:null,U:null,V:null,bt:{}};begin();}
+ W={g:W.g+1,play:1,end:'',c:{},esc:{},crew,G:null,U:null,V:null,bt:{},df};begin();}
 const wantUt=new URLSearchParams(location.search).has('u');let decT=70;
 const startAt=i=>i%2?{x:10.6+(i>1?1.2:0),z:ZO-1.9,yaw:Math.PI*.55}:{x:10+(i>1?-1.2:0),z:5.6,yaw:0};
 // 全員の端末で呼ばれる：自分の画面をゲーム開始にする

@@ -65,7 +65,7 @@ function think(dt){
  const m=Math.min((mo.flee?TUNE.chase:TUNE[mo.mode])*beat*mo.slow*(1+.06*ph)*dt,L);mo.x+=dx/L*m;mo.z+=dz/L*m;face(gx,gz,dt);
 }
 // 家具をよけて歩くための経路探索（25cm のマス目）
-const GC=.25,GW=100,GH=60,GZ=[-8,ZO-8],GRID=[0,1].map(f=>{const g=new Uint8Array(GW*GH),r=.21;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=(i+.5)*GC,z=GZ[f]+(j+.5)*GC;for(const b of solids[f])if(x>b[0]-r&&x<b[2]+r&&z>b[1]-r&&z<b[3]+r){g[j*GW+i]=1;break;}}return g;});
+const GC=.25,GW=100,GH=60,GZ=[-8,ZO-8],GRID=[0,1].map(f=>{const g=new Uint8Array(GW*GH),r=.21;for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=(i+.5)*GC,z=GZ[f]+(j+.5)*GC;if(!Object.values(ROOMS).some(({r})=>x>r[0]&&x<r[2]&&z>r[1]-.1&&z<r[3]+.1)){g[j*GW+i]=1;continue;}for(const b of solids[f])if(x>b[0]-r&&x<b[2]+r&&z>b[1]-r&&z<b[3]+r){g[j*GW+i]=1;break;}}return g;});
 const cellOf=(f,x,z)=>[clamp(x/GC|0,0,GW-1),clamp((z-GZ[f])/GC|0,0,GH-1)];
 function freeCell(f,x,z){const[ci,cj]=cellOf(f,x,z);let best=-1,bd=1e9;for(let r=0;r<8;r++){for(let j=cj-r;j<=cj+r;j++)for(let i=ci-r;i<=ci+r;i++){if(i<0||j<0||i>=GW||j>=GH||Math.max(Math.abs(i-ci),Math.abs(j-cj))!==r||GRID[f][j*GW+i])continue;const d=Math.hypot((i+.5)*GC-x,GZ[f]+(j+.5)*GC-z);if(d<bd){bd=d;best=j*GW+i;}}if(best>=0&&r>0)return best;if(best>=0)return best;}return cj*GW+ci;}
 function gline(f,x1,z1,x2,z2){const L=Math.hypot(x2-x1,z2-z1),n=Math.ceil(L/.12);for(let i=0;i<=n;i++){const k=n?i/n:0,[a,b]=cellOf(f,x1+(x2-x1)*k,z1+(z2-z1)*k);if(GRID[f][b*GW+a])return false;}return true;}
@@ -104,5 +104,5 @@ function caughtBy(G){mo.x=mo.nx=G.x+Math.sin(G.d)*2.5;mo.z=mo.nz=G.z+Math.cos(G.
  if(G.w!==ME()){say(nameOf(G.w)+'が捕まった');return;}
  closeKp();note();if(pl.hid){pl.hid=0;$('hide').hidden=true;}fade=0;fadeF=null;spook=null;
  if(view!=='walk')view='walk';spin=0;$('hint').hidden=true;pl.x=G.x;pl.z=G.z;attackSound();if(!calm&&navigator.vibrate)try{navigator.vibrate([40,540,90,40,260,60,160]);}catch(e){}const q=G.d+Math.PI-pl.yaw;enc={t:0,from:pl.yaw,turn:Math.atan2(Math.sin(q),Math.cos(q)),pf:pl.pitch,hit:false,q:G.q};stick=look=null;$('pad').hidden=true;ui();}
-let wake=0;function encEnd(){const L=LAIR[enc.q]||LAIR[0];enc=null;resize();$('blk').style.opacity=0;if(times(ME())>=2){if(net){view='god';if(document.pointerLockElement)document.exitPointerLock();say('2回捕まった。ここからは、館内の電話を鳴らして仲間を助けられる',6);}ui();return;}pl.x=L[1];pl.z=L[2];pl.yaw=L[3];pl.pitch=0;pl.still=0;wake=1.7;say(ROOMS[L[0]].n+'に連れ去られた……ライトが弱くなっている',5);ui();}
+let wake=0;function encEnd(){const L=LAIR[enc.q]||LAIR[0];enc=null;resize();$('blk').style.opacity=0;if(times(ME())>=LV()){if(net){view='god';if(document.pointerLockElement)document.exitPointerLock();say('もう動けない。ここからは、館内の電話を鳴らして仲間を助けられる',6);}ui();return;}pl.x=L[1];pl.z=L[2];pl.yaw=L[3];pl.pitch=0;pl.still=0;wake=1.7;say(ROOMS[L[0]].n+'に連れ去られた……ライトが弱くなっている',5);ui();}
 

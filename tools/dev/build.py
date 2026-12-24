@@ -8,7 +8,7 @@ def sec(a,b,new):
     assert s.count(a)==1,(s.count(a),a);i=s.index(a);j=s.index(b,i);s=s[:i]+new+s[j:]
 import re
 i=s.index("const TUNE={");j=s.index("};",i)+2
-s=s[:i]+"""const TUNE={stare:7,forget:.4,camDead:12,walk:2.1,run:3.5,roam:1.15,search:1.6,chase:1.95,sight:7,sightCos:0.5,feel:1.3,notice:0.9,stillSight:3.5,stillNotice:3,noiseRun:10,noiseDoor:2.5,noiseDoorRun:8,noisePower:40,noiseNg:13,noisePiano:18,doorBreak:1.4,catchDist:0.95,powerMax:100,powerMax2:150,lightUse:3,regen:1.2,regen2:2.2,shutCost:30,shutTime:20,maxLights:2,giveUp:3,firstMove:20,
+s=s[:i]+"""const TUNE={stare:7,forget:.4,camDead:12,walk:2.1,run:3.5,roam:1.05,search:1.45,chase:1.95,sight:6.5,sightCos:0.5,feel:1.3,notice:1.25,stillSight:3,stillNotice:3,noiseRun:8,noiseDoor:2.5,noiseDoorRun:8,noisePower:22,noiseNg:11,noisePiano:14,doorBreak:1.4,catchDist:0.95,powerMax:100,powerMax2:150,lightUse:3,regen:1.2,regen2:2.2,shutCost:30,shutTime:20,maxLights:2,giveUp:3,firstMove:35,
  t1:480,t2:720,tEnd:900,slow1:.4,floorCh:.3,followCh:.6,breath:22,ut:.62,utFirst:60,utCool:45,dark:14,ringWait:35};"""+s[j:]
 sec("// ===== マップ：x=東、z=南 =====","// ===== 光 =====",rd('map.js'))
 r("const ceilT=tex(","const tatT=tex(32,32,(g,w,h)=>{g.fillStyle='#8a8558';g.fillRect(0,0,w,h);g.fillStyle='#2f3324';g.fillRect(0,0,2,32);g.fillRect(16,0,2,32);noise(g,w,h,.14);},1,1);\nconst ceilT=tex(")
@@ -20,11 +20,11 @@ r("keys[e.code]=1;if(e.repeat)return;","if(kp){const n=/^(?:Digit|Numpad)(\\d)$/
 r("/^Digit([1-4])$/","/^Digit([1-8])$/")
 # 通信
 r("const pack=()=>({","const pack=()=>({v:2,")
-r("DOORS.map(d=>(d.open?1:0)+(d.locked?2:0)),f:[hasKey?1:0,power?1:0,sawExit?1:0],u:[CAMS.reduce((v,c,i)=>v+(lights[c.room]?1<<i:0),0),+shut.toFixed(1),+pw.toFixed(1),pwLock?1:0]","DOORS.reduce((v,d,i)=>v+((d.open?1:0)+(d.locked?2:0))*4**i,0),f:FK.reduce((v,k,i)=>v+(F[k]?1<<i:0),0),nu:NUM,u:[LITR.reduce((v,k,i)=>v+(lights[k]?1<<i:0),0),Math.ceil(shut[0]),Math.ceil(shut[1]),+pw.toFixed(1),pwLock?1:0],dc:dec.t>0?[dec.i,+dec.x.toFixed(1),+dec.z.toFixed(1)]:0,ut:ut.on?[+ut.x.toFixed(2),+ut.z.toFixed(2),+ut.yaw.toFixed(2),ut.t>0?0:1]:0,U:W.U,V:W.V,bt:W.bt")
+r("DOORS.map(d=>(d.open?1:0)+(d.locked?2:0)),f:[hasKey?1:0,power?1:0,sawExit?1:0],u:[CAMS.reduce((v,c,i)=>v+(lights[c.room]?1<<i:0),0),+shut.toFixed(1),+pw.toFixed(1),pwLock?1:0]","DOORS.reduce((v,d,i)=>v+((d.open?1:0)+(d.locked?2:0))*4**i,0),f:FK.reduce((v,k,i)=>v+(F[k]?1<<i:0),0),nu:NUM,u:[LITR.reduce((v,k,i)=>v+(lights[k]?1<<i:0),0),Math.ceil(shut[0]),Math.ceil(shut[1]),+pw.toFixed(1),pwLock?1:0],dc:dec.t>0?[dec.i,+dec.x.toFixed(1),+dec.z.toFixed(1)]:0,ut:ut.on?[+ut.x.toFixed(2),+ut.z.toFixed(2),+ut.yaw.toFixed(2),ut.t>0?0:1]:0,U:W.U,V:W.V,bt:W.bt,df:W.df||0")
 r("camOff.t>0?camOff.i:-1,Math.ceil(camOff.t)]","camOff.t>0?camOff.i:-1,Math.ceil(camOff.t),mo.tr>0?1:0,mo.slow<1?1:0]")
 r("w.d.forEach((v,i)=>{if(DOORS[i]){DOORS[i].open=!!(v&1);DOORS[i].locked=!!(v&2);}});hasKey=!!w.f[0];power=!!w.f[1];sawExit=!!w.f[2];","mo.tr=m[10]?1:0;mo.slow=m[11]?.4:1;{let q=num(w.d,0,0,1e12);for(const d of DOORS){d.open=!!(q&1);d.locked=!!(q%4>=2);q=Math.floor(q/4);}}F={};FK.forEach((k,i)=>{if(num(w.f,0)>>i&1)F[k]=1;});if(Array.isArray(w.nu))NUM=[0,1,2].map(i=>num(w.nu[i],0));if(Array.isArray(w.dc))dec={i:num(w.dc[0],-1),x:num(w.dc[1],0),z:num(w.dc[2],0),t:1};else dec={i:-1,x:0,z:0,t:0};if(Array.isArray(w.ut)){if(!ut.on){ut.x=num(w.ut[0],0);ut.z=num(w.ut[1],0);}ut.on=1;ut.nx=num(w.ut[0],0);ut.nz=num(w.ut[1],0);ut.nyaw=num(w.ut[2],0);ut.t=w.ut[3]?0:1;}else ut.on=0;")
 r("lights={};CAMS.forEach((c,i)=>{if(w.u[0]>>i&1)lights[c.room]=1;});shut=num(w.u[1],0);pw=num(w.u[2],0);pwLock=!!w.u[3];","lights={};LITR.forEach((k,i)=>{if(w.u[0]>>i&1)lights[k]=1;});shut=[num(w.u[1],0),num(w.u[2],0)];pw=num(w.u[3],0);pwLock=!!w.u[4];")
-r("end:w.end==='win'?'win':w.end?'lose':'',","end:['win','late'].includes(w.end)?w.end:w.end?'lose':'',bt:o(w.bt),U:w.U&&typeof w.U==='object'?{n:num(w.U.n,0),w:String(w.U.w),x:num(w.U.x,10),z:num(w.U.z,5)}:null,V:w.V&&typeof w.V==='object'?{n:num(w.V.n,0),k:String(w.V.k),x:num(w.V.x,10),z:num(w.V.z,5)}:null,")
+r("end:w.end==='win'?'win':w.end?'lose':'',","df:DF[num(w.df,0)]?num(w.df,0):0,end:['win','late'].includes(w.end)?w.end:w.end?'lose':'',bt:o(w.bt),U:w.U&&typeof w.U==='object'?{n:num(w.U.n,0),w:String(w.U.w),x:num(w.U.x,10),z:num(w.U.z,5)}:null,V:w.V&&typeof w.V==='object'?{n:num(w.V.n,0),k:String(w.V.k),x:num(w.V.x,10),z:num(w.V.z,5)}:null,")
 r("d:num(w.G.d,0)}","d:num(w.G.d,0),q:num(w.G.q,0)}")
 r("rn:!!v[4],","rn:!!v[4],hid:num(v[5],0),")
 r("running?1:0],a:net.a","running?1:0,pl.hid],a:net.a")
@@ -122,6 +122,17 @@ r("hdOnly.visible=dust.visible=v;","hdOnly.visible=dust.visible=v;stat.lo.visibl
 r("FL.forEach((g,f)=>g.visible=cf<0||cf===f);","FL.forEach((g,f)=>g.visible=cf<0||cf===f);for(const m of stat.all)m.visible=(cf<0||cf===m.userData.f)&&!(m.userData.up&&cf<0);")
 r("lo===grayM||","lo===grayM||lo.color.getHex()===0x7d8280||")
 r('ac.decodeAudioData(b,ok,ng)','{const p=ac.decodeAudioData(b,ok,ng);p&&p.catch&&p.catch(()=>{});}')
+r("if(net?role==='mihari':view==='cam')w.push({cam:camI,asp:camera.aspect});const rm","if(net?role==='mihari':view==='cam')w.push({cam:camI,asp:camera.aspect});if(fakeCam>=0)w.push({cam:fakeCam,asp:1.6});const rm")
+r('let camOff={i:-1,t:0};','let camOff={i:-1,t:0},fakeCam=-1;')
+r("mo.sm={};mo.bang=0;mo.hold=fx?","setDf(W.df||0);mo.sm={};mo.bang=0;mo.hold=fx?")
+r("$('begin').hidden=!net.host&&!late();","$('dfRow').hidden=!net.host||late();$('begin').hidden=!net.host&&!late();")
+r("setTimeout(()=>$('inv').textContent","setTimeout(()=>$('inv').textContent")
+r("$('begin').onclick=()=>","const dfUI=()=>{document.querySelectorAll('[data-df]').forEach(b=>{b.setAttribute('aria-pressed',+b.dataset.df===df);});document.querySelectorAll('.dfT').forEach(e=>e.textContent=DF[df].d);};document.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{df=+b.dataset.df;try{localStorage.setItem('mihari-df',df);}catch(e){}dfUI();});dfUI();\n$('begin').onclick=()=>")
+DFH='<div class="row" role="group" aria-label="難しさ"><button data-df="0">やさしい</button><button data-df="1">ふつう</button><button data-df="2">こわい</button></div><p class="dfT"></p>'
+r('<p id="wait"></p>','<div id="dfRow" hidden>'+DFH+'</div><p id="wait"></p>')
+r('<button id="go" hidden>','<div id="dfSolo">'+DFH+'</div><button id="go" hidden>')
+r("\n#lobby{","\n#dfRow,#dfSolo{display:flex;flex-direction:column;gap:6px}#dfRow button,#dfSolo button{flex:1 1 0}.dfT{font-size:13px}body.net #dfSolo{display:none}\n#lobby{")
+r("$('oT').textContent='ロビー';","document.body.classList.add('net');$('oT').textContent='ロビー';")
 # HTML
 r('<div id="fps"></div>','<div id="fps"></div><div id="hide" hidden></div>')
 r('amb.intensity=w?(enc?0.6:0.5)','amb.intensity=w?(enc?0.6:pl.hid?1.5:0.5)')
@@ -135,7 +146,7 @@ r("\n#ov{","""
 #kp{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(290px,86vw);padding:16px;border-radius:12px;background:#1a1d1b;border:1px solid #4a4f4a}#kpT{margin:0;font-size:14px;color:#cfcabf}#kpD{display:block;margin:6px 0 12px;padding:6px;border-radius:6px;background:#070907;color:#ffb648;font-size:34px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums}#kpB{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#kpB button{min-height:54px;font-size:20px;padding:0}#kpB button:nth-child(10),#kpB button:nth-child(12){font-size:14px}
 #ring{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(460px,calc(100vw - 24px));text-align:center}#ringT{margin:0 0 8px;font-size:14px;text-shadow:0 0 4px #000}#ring .row{justify-content:center}#ring button:disabled{opacity:.4}
 #ov{""")
-r("get cam(){return camOff},","get scene(){return scene},get stat(){return stat},info:()=>({calls:renderer.info.render.calls,tri:renderer.info.render.triangles,tex:renderer.info.memory.textures,prog:renderer.info.programs.length}),get cam(){return camOff},get F(){return F},get NUM(){return NUM},get ut(){return ut},get dec(){return dec},set time(v){time=v},get time(){return time},ROOMS,LINKS,HIDES,LAIR,route,flo,apply,kpKey,arukis,goal,roam,get noise(){return hearNoise},spookBy,solids,get enc(){return enc},")
+r("get cam(){return camOff},","get scene(){return scene},get stat(){return stat},gpath,clear,set fakeCam(v){fakeCam=v},info:()=>({calls:renderer.info.render.calls,tri:renderer.info.render.triangles,tex:renderer.info.memory.textures,prog:renderer.info.programs.length}),get cam(){return camOff},get F(){return F},get NUM(){return NUM},get ut(){return ut},get dec(){return dec},set time(v){time=v},get time(){return time},ROOMS,LINKS,HIDES,LAIR,route,flo,apply,kpKey,arukis,goal,roam,get noise(){return hearNoise},spookBy,solids,get enc(){return enc},")
 r("hasKey,power,caught:","hasKey:!!F.key,power:!!F.power,hid:pl.hid,fade,dark,kp:!!kp,caught:")
 r("lights:Object.keys(lights),shut,pw","lights:Object.keys(lights),shut:shut[0],shut2:shut[1],pw")
 r("setView,doUse","setView,findUse,doUse")

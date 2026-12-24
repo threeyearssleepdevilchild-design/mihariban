@@ -38,17 +38,17 @@ for(const d of DOORS){PAR=FL[flo(d.z)];d.open=false;d.a=0;d.g=new THREE.Group();
 PAR=FL[0];
 const chair=(x,z,y=0,r=0)=>{box(.45,.06,.45,x,.45+y,z,grayM,!r&&!y);box(.45,.5,.05,x,.72+y,z+.2,grayM);};
 const desk=(x,z)=>box(1.8,.75,.8,x,.375,z,grayM,true),shelfZ=(x,z)=>box(.5,1.9,3,x,.95,z,woodM,true),shelfX=(x,z)=>box(2,1.9,.5,x,.95,z,woodM,true);
+const closet=(w,d,x,z,ry)=>{const c=lam(0xb7a98a);box(w,2,d,x,1,z,c,true);const s=Math.abs(Math.sin(ry))>.5;for(const o of[-1,1])box(s?.03:w*.46,1.8,s?d*.46:.03,x+(s?Math.sign(Math.sin(ry))*(-w/2-.02):o*w*.24),.95,z+(s?o*d*.24:-d/2-.02),lam(0xcfc3a2));};
 box(6,0.5,1.6,4,0.25,-6.1,woodM,true);
 for(let i=0;i<3;i++)for(const x of[2.4,3.2,5.6,6.4])chair(x,-4.4+i*1.1);
 desk(9.6,-3.9);desk(12.4,-3.9);box(0.4,1.8,1.2,13.7,0.9,-1.6,grayM,true);
-shelfZ(14.45,-3.2);shelfX(17.4,-4.7);box(0.7,0.7,0.7,19.4,0.35,-0.8,woodM,true);
+shelfZ(14.45,-3.2);shelfX(17.4,-4.7);closet(.7,1.1,19.6,-.75,Math.PI/2);
 box(0.6,0.9,2.6,17.1,0.45,4.8,grayM,true);box(0.45,1.1,2.4,7.35,0.55,5,woodM,true);
 // 事務室の金庫と、音楽室の解錠スイッチ
 const safeM=box(.7,.8,.6,8.45,.4,-2.2,lam(0x3c443f),true);const dial=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.04,18),signM);dial.rotation.z=Math.PI/2;dial.position.set(8.82,.48,-2.2);PAR.add(dial);
 const swM=box(.05,.26,.18,13.9,1.35,-3.3,signM),swL=box(.03,.07,.07,13.86,1.4,-3.3,new THREE.MeshBasicMaterial({color:0x5a1512}));
 // 和室：座卓と押し入れ
 box(1.6,.32,.9,4.1,.16,5.2,woodM,true);for(const[x,z]of[[3,5.2],[5.2,5.2],[4.1,4.3],[4.1,6.1]])box(.5,.07,.5,x,.035,z,lam(0x6a3a3a));
-const closet=(w,d,x,z,ry)=>{const c=lam(0xb7a98a);box(w,2,d,x,1,z,c,true);const s=Math.abs(Math.sin(ry))>.5;for(const o of[-1,1])box(s?.03:w*.46,1.8,s?d*.46:.03,x+(s?Math.sign(Math.sin(ry))*(-w/2-.02):o*w*.24),.95,z+(s?o*d*.24:-d/2-.02),lam(0xcfc3a2));};
 closet(.8,1.9,1.05,5.2,-Math.PI/2);
 // トイレ：個室2つと洗面台
 for(const x of[18.95,20.05,21.15])box(.05,2,1.5,x,1,5.85,lam(0x8f9a94),true);for(const x of[19.5,20.6]){box(1.02,1.85,.04,x,1.03,5.12,lam(0x9fb0a8),true);box(.4,.42,.55,x,.21,6.2,lam(0xd6d8d2));box(.42,.4,.2,x,.6,6.45,lam(0xd6d8d2));}
@@ -66,6 +66,7 @@ paper(17,.91,5.2,.3);
 PAR=FL[1];
 shelfZ(8.45,ZO-3.2);shelfX(11.4,ZO-4.7);shelfX(12.6,ZO-2.6);desk(9.9,ZO-1.2);paper(9.9,.765,ZO-1.2,-.2);
 box(3.2,.74,1.1,17,.37,ZO-2.7,woodM,true);for(const x of[15.9,17,18.1]){chair(x,ZO-1.7);chair(x,ZO-3.6);}
+closet(.7,1.1,14.45,ZO-4.3,-Math.PI/2);
 const levB=box(.12,.4,.24,19.88,1.2,ZO-2.2,lam(0x3c443f)),levA=box(.3,.05,.05,19.75,1.3,ZO-2.2,lam(0xb03a2e));
 box(1.5,1.15,.6,3.5,.575,ZO+6.75,lam(0x15110f),true);box(1.4,.05,.28,3.5,.74,ZO+6.33,lam(0xd9d4c4));box(1.4,.5,.05,3.5,1.35,ZO+6.6,lam(0x15110f));box(.8,.45,.35,3.5,.225,ZO+5.75,lam(0x15110f),true);paper(3.5,1.17,ZO+6.6);
 for(const[x,z]of[[1.3,4],[2,4.6],[5.4,3.9]])chair(x,ZO+z);
@@ -75,7 +76,7 @@ steps(ZO,0);solids[1].push([20.1,ZO-5,21.9,ZO-1.75]);
 box(1,2.04,.05,14.6,1.02,Z2-.1,lam(0x3a2f2a));sign('屋上',14.6,2.28,Z2-.092,Math.PI);
 for(const x of[-.2,.2])box(.05,.9,.05,.12,.45,ZO-1.3+x,grayM);
 // 隠れ場所：x,z=前の床、ix,iz=中、yaw=外を見る向き
-const HIDES=[{n:'押し入れ',x:1.8,z:5.2,ix:1.1,iz:5.2,yaw:-Math.PI/2},{n:'個室',x:19.5,z:4.75,ix:19.5,iz:5.7,yaw:0},{n:'個室',x:20.6,z:4.75,ix:20.6,iz:5.7,yaw:0},{n:'ロッカー',x:19.25,z:ZO+5.2,ix:19.9,iz:ZO+5.2,yaw:Math.PI/2}];
+const HIDES=[{n:'押し入れ',x:1.8,z:5.2,ix:1.1,iz:5.2,yaw:-Math.PI/2},{n:'個室',x:19.5,z:4.75,ix:19.5,iz:5.7,yaw:0},{n:'個室',x:20.6,z:4.75,ix:20.6,iz:5.7,yaw:0},{n:'ロッカー',x:18.9,z:-.75,ix:19.55,iz:-.75,yaw:Math.PI/2},{n:'ロッカー',x:19.25,z:ZO+5.2,ix:19.9,iz:ZO+5.2,yaw:Math.PI/2},{n:'ロッカー',x:15.15,z:ZO-4.3,ix:14.5,iz:ZO-4.3,yaw:-Math.PI/2}];
 // 館内電話（脱落した人が鳴らせる）
 const PHONES=['office','entry','lib','ma'],PHP={office:[12.9,-3.9],entry:[7.4,4.2],lib:[10.5,ZO-1.2],ma:[12.7,ZO+3.2]};
 for(const k in PHP){const[x,z]=PHP[k];PAR=FL[flo(z)];box(.22,.12,.2,x,k==='entry'?1.16:k==='ma'?1.2:.81,z,lam(0x1d1f1e));}

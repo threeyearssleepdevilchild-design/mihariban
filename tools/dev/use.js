@@ -41,13 +41,13 @@ function apply(k,i,id,loud){if(!playing)return;const r0=id===ME()?role:(roster[i
   else{const f=i?1:0;if(shut[f]>0||pwLock||pw<TUNE.shutCost)return;const at=o=>flo(o.z)===f&&/^corr/.test(roomAt(o.x,o.z))&&Math.abs(o.x-SX)<.6;if(at(mo)&&!mo.tr||arukis().some(o=>at(o.p)))return;pw-=TUNE.shutCost;shut[f]=TUNE.shutTime;}
   return;}
  if(!W.crew.includes(id))return;
- if(k==='ring'){if(times(id)<2||ringH>0)return;const p=PHP[PHONES[i]];if(!p)return;ringH=8;ev('ring',p[0],p[1]);hearNoise(p[0],p[1],24);return;}
+ if(k==='ring'){if(times(id)<LV()||ringH>0)return;const p=PHP[PHONES[i]];if(!p)return;ringH=8;ev('ring',p[0],p[1]);hearNoise(p[0],p[1],24);return;}
  if(!active(id))return;
  if(k==='door'){const d=DOORS[i];if(!d)return;if(d.locked){if(d.lk!=='key'||!F.key)return;d.locked=false;}if(d.open&&arukis().some(o=>Math.abs(o.p.x-d.x)<0.75&&Math.abs(o.p.z-d.z)<0.38))return;d.open=!d.open;hearNoise(d.x,d.z,loud?TUNE.noiseDoorRun:TUNE.noiseDoor);}
  if(k==='see'&&['look','safe','card','fr'].includes(FK[i]))F[FK[i]]=1;
  if(k==='safe'&&!F.key){if(i===NUM[0]){F.key=1;F.safe=1;ev('safe',8.8,-2.2);}else{ev('ng',8.8,-2.2);hearNoise(8.8,-2.2,TUNE.noiseNg);}}
  if(k==='sw'&&!F.sw){F.sw=1;DR.mu.locked=false;ev('sw',13.8,-3.3);}
- if(k==='lev'&&!F.lev){F.lev=1;DR.kitchen.locked=false;DR.kitchen.open=true;ev('lev',15.7,2.6);hearNoise(15.7,2.6,TUNE.noiseNg);}
+ if(k==='lev'&&!F.lev){F.lev=1;DR.kitchen.locked=false;DR.kitchen.open=true;ev('lev',15.7,2.6);}
  if(k==='piano'){F.bk=1;ev('piano',3.5,ZO+6.4);hearNoise(3.5,ZO+6.4,TUNE.noisePiano);}
  if(k==='lad'&&!F.lad){F.lad=1;ev('lad',.75,-1.3);}
  if(k==='bat'&&!F.bat){F.bat=1;W.bt[id]=1;}
