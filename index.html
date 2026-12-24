@@ -239,7 +239,7 @@ function ui(){
  $('act').hidden=!playing||!!enc||!touch||(net?view!=='walk':view==='cam');$('top').hidden=!playing;$('bSens').hidden=view!=='walk';
  $('goal').textContent=view==='cam'?(net?'アルキの目的：'+goal():'アルキは立ち止まっています。映している間、怪異は動けません'):view==='god'?(net?'観戦中　アルキの目的：'+goal():'全体が見えます（このままアルキも動かせます）'):'目的：'+goal();
  $('guide').hidden=!playing||touch||(view==='cam'&&!net)||(net&&view==='god');
- $('guide').textContent=view==='cam'?'1〜4 カメラ / F 照明 / G シャッター':'WASD 移動 / マウス 見回す / Shift 走る / E 調べる / Q 振り向く'+(net?'':' / 1・2・3 視点');
+ $('guide').style.bottom=view==='cam'?'124px':'';$('guide').textContent=view==='cam'?'1〜4 カメラ / F 照明 / G シャッター':'WASD 移動 / マウス 見回す / Shift 走る / E 調べる / Q 振り向く'+(net?'':' / 1・2・3 視点');
  resize();
 }
 function opsUI(){if($('ops').hidden)return;const on=!!lights[CAMS[camI].room],p=Math.round(pw),q=Math.ceil(shut);
