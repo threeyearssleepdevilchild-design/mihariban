@@ -3,146 +3,233 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ミハリバン｜通話しながら遊ぶ協力ホラー</title>
-<meta name="description" content="見える人と、動ける人。通話しながら遊ぶ協力ホラー（試作版）。ブラウザだけで遊べます。">
+<title>ミハリバン｜目を離すと、近づいてくる</title>
+<meta name="description" content="見える人と、歩く人。声だけを頼りに、夜の建物から脱出する協力ホラー。2〜6人、ブラウザだけで遊べます。">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="ミハリバン｜通話しながら遊ぶ協力ホラー">
-<meta property="og:description" content="見える人と、動ける人。声だけを頼りに、夜の建物から脱出する。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="ミハリバン｜目を離すと、近づいてくる">
+<meta property="og:description" content="見える人と、歩く人。声だけを頼りに、夜の建物から脱出する。">
 <meta property="og:image" content="https://mihariban-blue.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Shippori+Mincho+B1:wght@500;800&family=Yomogi&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0c0b;--ink:#ece8dd;--dim:#b8b3a6;--lamp:#f0b84e;--cam:#7fe0b0;--line:#2b302c}
+:root{color-scheme:dark;--yami:#000;--hone:#dcd5c3;--usu:#a39c8b;--sabi:#a33a2a;--akari:#eab54d;--kami:#c2b591;--sumi:#1c1610;
+--mincho:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;--goth:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;--osd:"DotGothic16","MS Gothic",monospace}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;line-break:strict;word-break:auto-phrase}
-h1,h2,h3{font-family:"Dela Gothic One","Hiragino Sans",sans-serif;font-weight:400;line-height:1.3;margin:0;text-wrap:balance}
-h2{font-size:clamp(26px,5.4vw,40px)}
-p{margin:0;text-wrap:pretty}
+html{background:var(--yami)}
+body{margin:0;color:var(--hone);font:500 17px/2 var(--mincho);line-break:strict;word-break:auto-phrase;overflow-x:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--mincho);font-weight:800;line-height:1.35}
 img{display:block;width:100%;height:auto}
-.in{max-width:1080px;margin:0 auto;padding:0 20px}
-a.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:10px;background:var(--lamp);color:#17120a;font-weight:700;font-size:18px;text-decoration:none}
-a.go:hover{background:#ffd07a}a.go:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
-.hero{position:relative;min-height:min(92svh,820px);display:flex;align-items:flex-end;overflow:hidden}
-.hero img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:56% 100%}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(10,12,11,.1) 35%,rgba(10,12,11,.86) 78%,var(--bg))}
-.hero .in{position:relative;z-index:1;width:100%;padding-bottom:44px;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
-.hero h1{font-size:clamp(52px,13vw,120px);line-height:1.05}
-.hero p{font-size:clamp(18px,3.6vw,24px);font-weight:700}
-.hero small{font-size:15px;color:var(--dim)}
+/* 監視カメラ：読んでいる間（＝目を離している間）に近づいてくる */
+.feed{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#000;isolation:isolate}
+.feed img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 40%}
+.feed::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(rgba(0,0,0,.2) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(0,0,0,.62) 100%),linear-gradient(#000,transparent 16% 80%,#000)}
+.osd{position:absolute;z-index:2;top:max(18px,env(safe-area-inset-top));left:20px;right:20px;display:flex;justify-content:space-between;font:400 15px/1.5 var(--osd);color:#e6e3d6;text-shadow:0 0 6px rgba(0,0,0,.9)}
+.koe{position:absolute;z-index:2;right:clamp(22px,8vw,120px);bottom:14vh;writing-mode:vertical-rl;font:800 clamp(25px,4.4vw,44px)/1.6 var(--mincho);letter-spacing:.12em;text-shadow:0 0 14px #000,0 0 4px #000}
+.feed.on img{animation:chika .75s steps(1,end) 1}
+@keyframes chika{0%{filter:brightness(.08)}30%{filter:none}46%{filter:brightness(.3)}58%{filter:none}}
 
-section.in{padding-top:80px}
-.lead{margin-top:18px;max-width:40em;color:var(--dim)}
-.lead b{color:var(--ink)}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px 28px;margin-top:32px}
-.two{align-items:start}.two img,.watch img{border-radius:10px}
-.two h3{font-size:26px;margin:18px 0 6px}
-.a h3{color:var(--lamp)}.m h3{color:var(--cam)}
-.two p{color:var(--dim)}
-.watch{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;margin-top:56px}
-.watch h3{font-size:22px;margin-bottom:6px}.watch p{color:var(--dim)}
+.top h1{position:absolute;z-index:2;right:clamp(18px,7vw,110px);top:clamp(56px,10vh,96px);writing-mode:vertical-rl;font-size:clamp(60px,min(17vw,13vh),128px);line-height:1;letter-spacing:.02em;text-shadow:0 0 26px #000,0 0 6px #000}
+.top .in{position:absolute;z-index:2;left:clamp(20px,6vw,90px);bottom:max(28px,env(safe-area-inset-bottom));right:20px;display:flex;flex-direction:column;align-items:flex-start;gap:14px;text-shadow:0 0 10px #000,0 0 3px #000}
+.top .in p{font-size:clamp(20px,3vw,28px);font-weight:800;line-height:1.7}
+.top small{font:400 14px/1.7 var(--goth);max-width:24em}
+.go{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 38px;background:radial-gradient(ellipse at 50% 40%,#ffdf9a,var(--akari) 62%,#c98d2b);color:#1a1106;font:700 18px/1 var(--goth);text-decoration:none;text-shadow:none;box-shadow:0 0 44px rgba(234,181,77,.3)}
+.go:hover{box-shadow:0 0 70px rgba(234,181,77,.6)}.go:focus-visible{outline:3px solid #fff;outline-offset:4px}
 
-.talk{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:10px;max-width:620px}
-.talk li{padding:12px 18px;border-radius:14px;width:fit-content;max-width:88%}
-.talk .s{background:#3a2c12;border-bottom-left-radius:3px}
-.talk .t{background:#12352a;border-bottom-right-radius:3px;justify-self:end}
-.talk span{display:block;font-size:13px;line-height:1.4}.talk .s span{color:var(--lamp)}.talk .t span{color:var(--cam)}
+/* 本文：見出しは右端に縦書き */
+.yomi{max-width:1040px;margin:0 auto;padding:clamp(88px,15vh,150px) 22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 clamp(20px,6vw,80px);grid-template-rows:repeat(7,auto) 1fr}
+.yomi>h2{grid-column:2;grid-row:1/9;writing-mode:vertical-rl;font-size:clamp(32px,5.6vw,58px);letter-spacing:.1em;line-height:1.4;white-space:nowrap}
+.yomi>*:not(h2){grid-column:1}
+.yomi>p{max-width:33em}.yomi>p+p{margin-top:1.4em}
+#basho{padding-bottom:clamp(40px,6vh,60px)}
+.usu{color:var(--usu)}
 
-ol.how{margin:28px 0 0;padding:0;list-style:none;counter-reset:n;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px}
-.how li{counter-increment:n;border-top:2px solid var(--lamp);padding-top:14px;color:var(--dim)}
-.how b{display:block;color:var(--ink);font-size:18px}.how b::before{content:counter(n) ". "}
-dl{margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:8px 40px}
-dl div{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
-dt{flex:0 0 5.5em;font-weight:700}dd{margin:0;color:var(--dim)}
-.care{margin-top:72px;background:#3b1512;padding:32px 0}
-.care h2{font-size:24px}.care ul{margin:12px 0 0;padding-left:1.2em}
-.in.end{text-align:center;padding:72px 20px 88px}.end p{margin:12px 0 28px;color:var(--dim)}
-@media(max-width:640px){.watch{grid-template-columns:1fr}.hero a.go{width:100%}section.in{padding-top:64px}}
-.again h3+p{margin-bottom:24px}
-.maps{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 20px;margin-top:32px}.maps div{grid-column:span 2}.maps div:nth-child(-n+2){grid-column:span 3}.maps img{border-radius:10px}.maps h3{font-size:20px;margin:12px 0 4px}.maps p{color:var(--dim);font-size:15px}
-@media(max-width:640px){.maps{grid-template-columns:1fr}.maps div,.maps div:nth-child(-n+2){grid-column:auto}}
+.futari{max-width:1200px;margin:0 auto;padding:0 0 clamp(80px,14vh,140px);display:grid;gap:clamp(56px,9vh,90px)}
+.futari figure{position:relative}
+.futari figure:nth-child(1){margin-right:12%}.futari figure:nth-child(2){margin-left:12%}
+.futari q{display:block;quotes:none;font-weight:800;font-size:clamp(22px,3.7vw,36px);line-height:1.6;padding:18px 22px 6px}
+.futari figcaption{padding:0 22px;color:var(--usu);max-width:36em}
+.futari figcaption b{color:var(--hone);font-weight:800}
+
+.basho{max-width:1200px;margin:0 auto;padding:0 0 clamp(80px,14vh,140px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(44px,8vh,84px) 0}
+.basho li{grid-column:1/9}.basho li:nth-child(even){grid-column:5/13}
+.basho .e{position:relative;overflow:hidden;background:#000}.basho .e img{aspect-ratio:16/10;object-fit:cover}
+.basho .e::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 90px 30px #000}
+.basho h3{font-size:clamp(22px,3vw,30px);padding:14px 22px 0}.basho p{padding:0 22px;color:var(--usu);line-height:1.8}
+
+/* 壁の貼り紙 */
+.kabe{position:relative;padding:clamp(80px,13vh,140px) 18px;background:#000;overflow:hidden}
+.kabe::before{content:"";position:absolute;inset:0;background:url(img/tex/w_komin.jpg) 50% 30%/560px;filter:brightness(.42) sepia(.3);-webkit-mask:radial-gradient(ellipse at 50% 46%,#000 26%,transparent 76%);mask:radial-gradient(ellipse at 50% 46%,#000 26%,transparent 76%)}
+.hari{position:relative;width:fit-content;max-width:100%;margin:0 auto;padding:44px 34px 40px;color:var(--sumi);transform:rotate(-1.3deg);background:radial-gradient(ellipse at 12% 88%,rgba(92,52,20,.6),transparent 34%),radial-gradient(ellipse at 90% 8%,rgba(92,60,26,.45),transparent 40%),radial-gradient(circle at 64% 70%,rgba(110,74,34,.25),transparent 22%),linear-gradient(92deg,transparent 49.7%,rgba(60,40,20,.28) 50%,transparent 50.6%),var(--kami);box-shadow:0 14px 40px #000,inset 0 0 60px rgba(70,44,18,.5);clip-path:polygon(0 1%,7% 0,34% .8%,61% 0,100% 1.2%,99.4% 38%,100% 71%,98.8% 100%,72% 99.2%,41% 100%,9% 98.9%,0 100%,.7% 64%,0 30%)}
+.hari h2{font-size:clamp(25px,4vw,36px);letter-spacing:.12em}
+.hari li{font-size:18px;line-height:1.85}
+.hari li::before{content:"一、"}
+.kaki{font:400 21px/1.75 "Yomogi",var(--mincho);color:#7c1d14}
+@media(min-width:760px){.hari{writing-mode:vertical-rl;height:560px;padding:46px 52px}.hari li{font-size:20px;line-height:2.1}.hari ol{margin-right:26px}.kaki{margin-right:26px;font-size:24px;align-self:end}}
+@media(max-width:759px){.hari ol{margin-top:14px;display:grid;gap:8px}.hari li{padding-left:2em;text-indent:-2em}.kaki{margin-top:22px}}
+.ihen{position:relative;max-width:760px;margin:clamp(56px,9vh,90px) auto 0;padding:0 4px}
+.ihen p{max-width:34em;text-shadow:0 0 8px #000}
+
+.yomi figure{margin-top:36px}.yomi figure img{filter:sepia(.25) brightness(.92)}
+.yomi figcaption{color:var(--usu);font-size:15px;line-height:1.8;margin-top:10px}
+
+/* ここからは案内。読みやすさ優先 */
+.annai{background:#0f0d0a;font:400 17px/1.9 var(--goth);border-top:1px solid #3a3126}
+.annai .in{max-width:880px;margin:0 auto;padding:clamp(72px,11vh,110px) 22px}
+.annai h2{font-size:clamp(28px,4.4vw,40px)}.annai h3{font-size:22px;margin:52px 0 10px}
+.annai ol{counter-reset:n;margin-top:26px;display:grid;gap:18px}
+.annai ol li{counter-increment:n;display:grid;grid-template-columns:2.2em 1fr}
+.annai ol li::before{content:counter(n,cjk-decimal);font:800 24px/1.4 var(--mincho);color:var(--akari);grid-row:1/3}
+.annai b{font-size:18px}.annai li span,.annai dd{color:#c3bcab}
+.annai dl div{display:grid;grid-template-columns:5em 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #332b21}.annai dt{font-weight:700}
+.chui{margin-top:52px;padding:22px 24px;border-left:4px solid var(--sabi);background:#1f0e0a}
+.chui h3{margin:0 0 6px}.chui li+li{margin-top:6px}
+
+.owari .koe{bottom:auto;top:15vh}
+.owari .in{position:absolute;z-index:2;left:0;right:0;bottom:max(9vh,40px);padding:0 22px;display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;text-shadow:0 0 10px #000,0 0 3px #000}
+.owari .in p{font:400 16px/1.8 var(--goth)}
+
+@media(max-width:640px){.futari figure:nth-child(1){margin-right:0}.futari figure:nth-child(2){margin-left:0}.basho li,.basho li:nth-child(even){grid-column:1/13}.top .go{width:min(100%,270px)}}
+@media(prefers-reduced-motion:reduce){.feed.on img{animation:none}}
 </style>
 </head>
 <body>
-<header class="hero">
-<img src="img/walk.jpg" alt="懐中電灯で照らした廊下の奥に、腕で顔を隠した白い人影が立っている" width="960" height="600">
-<div class="in">
+<header class="feed top" data-n="0">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/in/feed0t.jpg"><img src="img/in/feed0w.jpg" alt="懐中電灯に照らされた、誰もいない夜の廊下。床に引きずったような跡がある" width="1600" height="1000" fetchpriority="high"></picture>
+<div class="osd"><span>カメラ3　1階廊下</span><time></time></div>
 <h1>ミハリバン</h1>
+<div class="in">
 <p>見えるのに、動けない。<br>動けるのに、見えない。</p>
 <a class="go" href="./">遊んでみる</a>
-<small>2〜6人／PC・スマホのブラウザ／無料・登録なし／試作版</small>
+<small>2〜6人で遊ぶ協力ホラー。無料、登録なし、スマホでもPCでも。<br>このページには怖い画像が出ます。音は鳴りません。</small>
 </div>
 </header>
 
 <main>
-<section class="in">
-<h2>しゃべらないと、出られない</h2>
-<p class="lead">夜の建物に閉じ込められた。館内を歩く人は、懐中電灯の先しか見えない。監視室の人は、カメラで館内が見えるけれど、そこから動けない。出口が完全に閉まるまで15分。<b>通話で伝え合って脱出するゲーム</b>です。館内には、何かがいます。</p>
-<div class="two">
-<div class="a"><img src="img/note.jpg" alt="アルキの画面。図書室の机で、3桁の番号が書かれた貸出カードを読んでいる" width="960" height="600" loading="lazy">
-<h3>アルキ（歩く人）</h3><p>1階と2階に分かれて始まる。見つけた番号は、読んだ人にしか見えない。声で伝えて、別の階の仲間に使ってもらう。走れば足音で「何か」が寄ってくる。追われたら、身を隠せる場所もある。どこにあるかは、探してみて。4人まで。</p></div>
-<div class="m"><img src="img/cam.jpg" alt="ミハリの画面。緑色の監視カメラ映像と、照明やシャッターのボタン" width="960" height="600" loading="lazy">
-<h3>ミハリ（見張る人）</h3><p>カメラを切り替えて、危険を声で知らせる。映すと「何か」は止まる。ただし映し続けると慣れられて、カメラを止められる。照明とシャッターも使えるけれど、電力には限りがある。場所によっては、謎の手がかりもカメラにだけ映る。館内図と残り時間が見えるのは、この人だけ。</p></div>
-</div>
-<div class="watch"><img src="img/god.jpg" alt="観戦の画面。1階と2階を真上から見た全体図" width="700" height="900" loading="lazy">
-<div><h3>怖いのが苦手なら、観戦もできます</h3><p>館内を真上から眺めたり、アルキひとりひとりの視点に切り替えたりできます。操作なしで参加できます。ゲーム内のボイスチャットなら、観戦と脱落した人の声はプレイ中の人に聞こえません。安心して笑ってください。</p></div></div>
+<section class="yomi">
+<h2>声だけが、頼り</h2>
+<p>夜の建物に、閉じ込められた。</p>
+<p>歩く人は、懐中電灯の先しか見えない。<br>見張る人は、カメラで全部見えるのに、監視室から動けない。</p>
+<p>出口が完全に閉まるまで、15分。<br>声で伝え合って、外へ出る。</p>
+<p class="usu">館内には、もうひとり、いる。</p>
 </section>
 
-<section class="in">
-<h2>たとえば、こんな感じ</h2>
-<ul class="talk">
-<li class="t"><span>ミハリ</span>次、右の扉。そこに鍵があるはず</li>
-<li class="s"><span>アルキ</span>あった！ ……ねえ、なんか足音しない？</li>
-<li class="t"><span>ミハリ</span>待って。さっきまでホールにいたのに、いない</li>
-<li class="s"><span>アルキ</span>いないって、何が？</li>
+<section class="futari" aria-label="ふたつの役割">
+<figure><img src="img/in/pa.jpg" alt="アルキの画面。照らした廊下には、誰もいない" width="1280" height="800" loading="lazy">
+<q>何もいないよ</q>
+<figcaption><b>アルキ</b>は、館内を歩いて謎を解く人。見つけた番号は、読んだ人にしか見えない。声に出して、離れた仲間に伝える。4人まで。</figcaption></figure>
+<figure><img src="img/in/pm.jpg" alt="ミハリの画面。緑色の監視カメラ映像。アルキのすぐ後ろに、腕の長い影が立っている" width="1280" height="800" loading="lazy">
+<q>……そのまま、振り返らないで</q>
+<figcaption><b>ミハリ</b>は、カメラで見張る人。危険を声で知らせ、照明とシャッターで助ける。館内図と残り時間が見えるのは、この人だけ。</figcaption></figure>
+</section>
+
+<section class="feed" data-n="1">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/in/feed1t.jpg"><img src="img/in/feed1w.jpg" alt="さっきと同じ廊下。奥の暗がりに、白い人影が立っている" width="1600" height="1000" loading="lazy"></picture>
+<div class="osd"><span>カメラ3　1階廊下</span><time></time></div>
+<p class="koe">さっきは、<br>いなかった。</p>
+</section>
+
+<section class="yomi" id="basho">
+<h2>五つの、夜の建物</h2>
+<p>どこに閉じ込められるかは、部屋を作った人が選ぶ。</p>
+<p>出る方法は、場所ごとに違う。謎の答えも、そこにいるものも、夜ごとに変わる。</p>
+</section>
+<ul class="basho">
+<li><div class="e"><img src="img/in/kominkan0.jpg" data-b="img/in/kominkan1.jpg" alt="雛人形が並ぶ、暗い和室" width="1000" height="625" loading="lazy"></div><h3>夜の公民館</h3><p>手分けして番号を集め、声で伝え合う。はじめての人は、ここから。</p></li>
+<li><div class="e"><img src="img/in/ryokan0.jpg" data-b="img/in/ryokan1.jpg" alt="壁一面に市松人形が並ぶ座敷" width="1000" height="625" loading="lazy"></div><h3>旅館「月影荘」</h3><p>人形が、ひとりでに出歩いている。見つけて、正しい順に並べ直す。</p></li>
+<li><div class="e"><img src="img/in/hospital0.jpg" data-b="img/in/hospital1.jpg" alt="手術台に、布をかけられた何かが横たわっている" width="1000" height="625" loading="lazy"></div><h3>廃病院</h3><p>まだ退院していない患者が、ひとりいる。手がかりを持ち寄って当てる。</p></li>
+<li><div class="e"><img src="img/in/school0.jpg" data-b="img/in/school1.jpg" alt="体育館の床に、白い布をかぶった影がいくつも座っている" width="1000" height="625" loading="lazy"></div><h3>夜の小学校</h3><p>2階にだけ、放送が流れる。聞いた順に、音を鳴らす。</p></li>
+<li><div class="e"><img src="img/in/aqua0.jpg" data-b="img/in/aqua1.jpg" alt="青く光る水槽を、クラゲが漂っている" width="1000" height="625" loading="lazy"></div><h3>夜の水族館</h3><p>鍵は、大水槽の底に沈んでいる。水を抜いて、取りに行く。</p></li>
 </ul>
+
+<section class="feed" data-n="2">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/in/feed2t.jpg"><img src="img/in/feed2w.jpg" alt="同じ廊下。何本もの腕で顔を覆った白い怪異が、さっきより近くに立っている" width="1600" height="1000" loading="lazy"></picture>
+<div class="osd"><span>カメラ3　1階廊下</span><time></time></div>
+<p class="koe">見ている間は、<br>動かない。</p>
 </section>
 
-<section class="in">
-<h2>場所は5つ</h2>
-<p class="lead">部屋を作った人が、始める前に選ぶ。脱出の手順は場所ごとに違い、答えも、その夜に現れる怪異も、毎回変わる。</p>
-<div class="maps">
-<div><img src="img/map/kominkan.jpg" alt="雛人形の並ぶ和室" width="960" height="540" loading="lazy"><h3>夜の公民館</h3><p>はじめての人向け。手分けして番号を集め、声で伝え合う</p></div>
-<div><img src="img/map/ryokan.jpg" alt="市松人形が並ぶ和室" width="960" height="540" loading="lazy"><h3>旅館「月影荘」</h3><p>ひとりでに出歩く人形を探して、正しい順に並べ直す</p></div>
-<div><img src="img/map/hospital.jpg" alt="布のかかった手術台" width="960" height="540" loading="lazy"><h3>廃病院</h3><p>手がかりを持ち寄って、まだ退院していない患者を当てる</p></div>
-<div><img src="img/map/school.jpg" alt="体育館に座る白い影" width="960" height="540" loading="lazy"><h3>夜の小学校</h3><p>2階にだけ流れる放送を聞いて、同じ順に音を鳴らす</p></div>
-<div><img src="img/map/aqua.jpg" alt="青く光るクラゲの水槽" width="960" height="540" loading="lazy"><h3>夜の水族館</h3><p>大水槽の水を抜いて、底に沈んだ鍵を取りに行く</p></div>
-</div>
-</section>
-
-<section class="in">
-<h2>もう1回、が毎回ちがう</h2>
-<div class="watch again"><img src="img/rep.jpg" alt="ふりかえり画面。館内を真上から見た図に、3人と怪異の動いた跡が線で描かれている" width="1100" height="619" loading="lazy">
-<div><h3>今夜の異変</h3><p>「ふつう」以上では、始まるたびにルールがひとつ変わる。怪異の耳がよすぎる夜。電話が鳴りやまない夜。開けた扉がひとりでに閉まる夜。</p>
-<h3>ふりかえり</h3><p>終わったあと、全員と怪異の動きを真上から早送りで見返せる。あのとき真後ろに何がいたのか、ここで分かる。</p></div></div>
-</section>
-
-<section class="in">
-<h2>遊び方</h2>
-<ol class="how">
-<li><b>招待リンクを開く</b>届いたリンクから「部屋に入る」を押す。</li>
-<li><b>声をつなぐ</b>「ボイスチャットに入る」を押して、マイクを許可する。いつもの通話アプリでも遊べる。</li>
-<li><b>名前と役割を選ぶ</b>アルキ、ミハリ、観戦の3つから。</li>
-<li><b>全員そろったら開始</b>謎の答えは毎回変わる。はじめは「やさしい」がおすすめ。捕まりすぎると脱落するけれど、館内の電話を鳴らして仲間を助けられる。</li>
+<section class="kabe">
+<div class="hari">
+<h2>夜間巡回の心得</h2>
+<ol>
+<li>カメラに映っている間、あれは動かない。</li>
+<li>ただし、長く映さないこと。見られることに慣れる。</li>
+<li>館内を走らないこと。足音を聞いている。</li>
+<li>追われたら、戸の少し開いた所へ隠れること。</li>
+<li>明かりのついた部屋には、入ってこない。</li>
 </ol>
+<p class="kaki">今夜だけ、決まりがひとつ変わる</p>
+</div>
+<div class="ihen"><p>「ふつう」以上の難しさでは、始まるたびに異変がひとつ起きる。電話が鳴りやまない夜。開けた扉が、ひとりでに閉まる夜。大きな声を出すと、寄ってくる夜。</p></div>
+</section>
+
+<section class="feed" data-n="3">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/in/feed3t.jpg"><img src="img/in/feed3w.jpg" alt="同じ廊下。怪異がすぐ目の前にいる。腕の隙間から、目がひとつのぞいている" width="1600" height="1000" loading="lazy"></picture>
+<div class="osd"><span>カメラ3　1階廊下</span><time></time></div>
+<p class="koe">目を離すと、<br>来る。</p>
+</section>
+
+<section class="yomi">
+<h2>捕まった人の声</h2>
+<p>何度も捕まると、脱落する。そこから先、ゲーム内のボイスチャットの声はもう、歩いている仲間には届かない。</p>
+<p>聞こえるのは、先に脱落した人と、観戦している人だけ。逃げまわる仲間を上から眺めながら、好きなだけ笑っていい。</p>
+<p class="usu">怖いのが苦手な人は、はじめから観戦でも入れます。</p>
+<figure><img src="img/rep.jpg" alt="ふりかえり画面。館内を真上から見た図に、3人と怪異の動いた跡が線で描かれている" width="1100" height="619" loading="lazy">
+<figcaption>終わったら、全員の足取りを早送りで見返せる。あのとき真後ろに何がいたのか、ここで分かる。</figcaption></figure>
+</section>
+
+<section class="feed" data-n="4">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/in/feed4t.jpg"><img src="img/in/feed4w.jpg" alt="怪異が腕を開き、いくつもの目がある顔をさらしている" width="1600" height="1000" loading="lazy"></picture>
+<div class="osd"><span>カメラ3　1階廊下</span><time></time></div>
+<p class="koe">見すぎた。</p>
+</section>
+
+<section class="annai"><div class="in">
+<h2>遊び方</h2>
+<ol>
+<li><b>招待リンクを開く</b><span>届いたリンクから「部屋に入る」を押す。</span></li>
+<li><b>声をつなぐ</b><span>「ボイスチャットに入る」を押して、マイクを許可する。いつもの通話アプリでも遊べる。</span></li>
+<li><b>名前と役割を選ぶ</b><span>アルキ、ミハリ、観戦の3つから。</span></li>
+<li><b>全員そろったら始める</b><span>はじめは「やさしい」がおすすめ。</span></li>
+</ol>
+<h3>操作</h3>
 <dl>
 <div><dt>スマホ</dt><dd>画面の左側で移動、右側で見回す。左を大きく倒すと走る。</dd></div>
-<div><dt>PC</dt><dd>WASDで移動、マウスで見回す、Eで調べる、Shiftで走る、Qで振り向く。</dd></div>
+<div><dt>PC</dt><dd>WASDで移動、マウスで見回す、Eで調べる、Shiftで走る、Qで振り向く、Oで設定。</dd></div>
 </dl>
-</section>
+<div class="chui"><h3>遊ぶ前に</h3>
+<ul><li>ゲームには、急に驚かす演出と大きな音があります。音量は設定で下げられます。</li><li>不気味な見た目の怪異と、血の表現が出ます。</li><li>作りかけの試作版です。変なところを見つけたら、教えてください。</li></ul></div>
+</div></section>
 
-<div class="care"><div class="in">
-<h2>遊ぶ前に</h2>
-<ul><li>急に驚かす演出と、大きな音があります。イヤホンの音量に気をつけてください。</li><li>不気味な見た目の怪異と、血の表現が出ます。苦手な人は観戦がおすすめです。</li><li>作りかけの試作版です。変なところを見つけたら、教えてもらえると助かります。</li></ul>
-</div></div>
-
-<div class="in end">
-<h2>誰が見張る？</h2>
-<p>招待リンクが届いている人は、そちらから入ってください。<br>自分で部屋を作るときは、こちらから。</p>
-<a class="go" href="./">部屋を作る</a>
+<section class="feed owari" data-n="0">
+<picture><source media="(max-aspect-ratio:1/1)" srcset="img/in/feed0t.jpg"><img src="img/in/feed0w.jpg" alt="同じ廊下。もう誰もいない" width="1600" height="1000" loading="lazy"></picture>
+<div class="osd"><span>カメラ3　1階廊下</span><time></time></div>
+<p class="koe">いなくなった。</p>
+<div class="in">
+<p>招待リンクが届いている人は、そちらから。<br>自分で部屋を作るときは、ここから。</p>
+<a class="go" href="./">遊んでみる</a>
+<p class="modoru">さっきの五つの部屋を、もう一度見に戻ってみて。</p>
 </div>
+</section>
 </main>
+<script>
+(()=>{
+const T=document.querySelectorAll('time'),p=n=>String(n).padStart(2,'0');
+const tick=()=>{const d=new Date(),s=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());T.forEach(t=>t.textContent=s);};tick();setInterval(tick,1000);
+if(!('IntersectionObserver'in window))return;
+// 映像に切り替わった瞬間、一度だけ明かりがちらつく
+const F=[...document.querySelectorAll('.feed')],seen=new Set();
+const io=new IntersectionObserver(l=>l.forEach(e=>{e.target.dataset.v=e.isIntersecting?'1':'';if(e.isIntersecting&&!e.target.classList.contains('top'))e.target.classList.add('on');}),{threshold:.35});F.forEach(f=>io.observe(f));
+// 別の画面を見ている間にも、近づいてくる
+document.addEventListener('visibilitychange',()=>{const f=F.find(f=>f.dataset.v);if(!f||f.dataset.n==='4')return;const n=+f.dataset.n+1;if(document.hidden){f.dataset.n=n;f.querySelector('source').srcset='img/in/feed'+n+'t.jpg';f.querySelector('img').src='img/in/feed'+n+'w.jpg';}});
+// 部屋の写真：一度見て、画面の外へ出たあとで入れ替わる
+const io2=new IntersectionObserver(l=>l.forEach(e=>{const i=e.target;if(e.intersectionRatio>.5)seen.add(i);else if(!e.isIntersecting&&seen.has(i)&&i.dataset.b){i.src=i.dataset.b;delete i.dataset.b;io2.unobserve(i);}}),{threshold:[0,.55]});
+document.querySelectorAll('[data-b]').forEach(i=>io2.observe(i));
+})();
+</script>
 </body>
 </html>
