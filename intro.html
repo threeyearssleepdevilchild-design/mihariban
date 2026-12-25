@@ -7,7 +7,7 @@
 <meta name="description" content="見える人と、動ける人。通話しながら遊ぶ協力ホラー（試作版）。ブラウザだけで遊べます。">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="ミハリバン｜通話しながら遊ぶ協力ホラー">
-<meta property="og:description" content="見える人と、動ける人。2階建ての公民館から、声だけを頼りに脱出する。">
+<meta property="og:description" content="見える人と、動ける人。声だけを頼りに、夜の建物から脱出する。">
 <meta property="og:image" content="https://mihariban-blue.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -60,6 +60,8 @@ dt{flex:0 0 5.5em;font-weight:700}dd{margin:0;color:var(--dim)}
 .care h2{font-size:24px}.care ul{margin:12px 0 0;padding-left:1.2em}
 .in.end{text-align:center;padding:72px 20px 88px}.end p{margin:12px 0 28px;color:var(--dim)}
 @media(max-width:640px){.watch{grid-template-columns:1fr}.hero a.go{width:100%}section.in{padding-top:64px}}
+.maps{display:grid;grid-template-columns:repeat(6,1fr);gap:28px 20px;margin-top:32px}.maps div{grid-column:span 2}.maps div:nth-child(-n+2){grid-column:span 3}.maps img{border-radius:10px}.maps h3{font-size:20px;margin:12px 0 4px}.maps p{color:var(--dim);font-size:15px}
+@media(max-width:640px){.maps{grid-template-columns:1fr}.maps div,.maps div:nth-child(-n+2){grid-column:auto}}
 </style>
 </head>
 <body>
@@ -76,7 +78,7 @@ dt{flex:0 0 5.5em;font-weight:700}dd{margin:0;color:var(--dim)}
 <main>
 <section class="in">
 <h2>しゃべらないと、出られない</h2>
-<p class="lead">閉館後の公民館に閉じ込められた。館内を歩く人は、懐中電灯の先しか見えない。監視室の人は、カメラで館内が見えるけれど、そこから動けない。出口が完全に閉まるまで15分。<b>通話で伝え合って脱出するゲーム</b>です。館内には、何かがいます。</p>
+<p class="lead">夜の建物に閉じ込められた。館内を歩く人は、懐中電灯の先しか見えない。監視室の人は、カメラで館内が見えるけれど、そこから動けない。出口が完全に閉まるまで15分。<b>通話で伝え合って脱出するゲーム</b>です。館内には、何かがいます。</p>
 <div class="two">
 <div class="a"><img src="img/note.jpg" alt="アルキの画面。図書室の机で、3桁の番号が書かれた貸出カードを読んでいる" width="960" height="600" loading="lazy">
 <h3>アルキ（歩く人）</h3><p>1階と2階に分かれて始まる。見つけた番号は、読んだ人にしか見えない。声で伝えて、別の階の仲間に使ってもらう。走れば足音で「何か」が寄ってくる。追われたら、身を隠せる場所もある。どこにあるかは、探してみて。4人まで。</p></div>
@@ -95,6 +97,18 @@ dt{flex:0 0 5.5em;font-weight:700}dd{margin:0;color:var(--dim)}
 <li class="t"><span>ミハリ</span>待って。さっきまでホールにいたのに、いない</li>
 <li class="s"><span>アルキ</span>いないって、何が？</li>
 </ul>
+</section>
+
+<section class="in">
+<h2>場所は5つ</h2>
+<p class="lead">部屋を作った人が、始める前に選ぶ。鍵や番号の置き場所は毎回変わる。</p>
+<div class="maps">
+<div><img src="img/map/kominkan.jpg" alt="雛人形の並ぶ和室" width="960" height="540" loading="lazy"><h3>夜の公民館</h3><p>はじめての人向け。まっすぐな廊下が上下に重なる</p></div>
+<div><img src="img/map/ryokan.jpg" alt="市松人形が並ぶ和室" width="960" height="540" loading="lazy"><h3>旅館「月影荘」</h3><p>中庭を囲む廊下は、ぐるりとつながっている</p></div>
+<div><img src="img/map/hospital.jpg" alt="布のかかった手術台" width="960" height="540" loading="lazy"><h3>廃病院</h3><p>三つに分かれた廊下と、地下の霊安室</p></div>
+<div><img src="img/map/school.jpg" alt="体育館に座る白い影" width="960" height="540" loading="lazy"><h3>夜の小学校</h3><p>長い廊下と広い体育館。走ればよく響く</p></div>
+<div><img src="img/map/aqua.jpg" alt="青く光るクラゲの水槽" width="960" height="540" loading="lazy"><h3>夜の水族館</h3><p>ガラスの向こう側まで、おたがいに見える</p></div>
+</div>
 </section>
 
 <section class="in">
