@@ -1,0 +1,21 @@
+// 病院の謎：骨折（レントゲン）と血液型（手術室）を合わせて、カルテから「本当の患者」を当てる
+// レントゲンの板は、ミハリがその部屋の照明を点けないと読めない
+export default E=>{const{THREE,ZO,R}=E,NM=['佐伯','三好','根岸','早瀬','久我','宇田'],BL=['A','B','O','AB'],BO=['左うで','右うで','左あし','右あし'],CH=[7.4,.765,ZO+6.15],XR=[16.3,-1.8],BG=[4.2,1.02,-7.2],DR=[6.3,ZO-5.2],HINT=[16.8,.765,5.45];
+ E.paper(CH);E.paper(HINT,-.2);const bag=E.mesh(0,new THREE.CapsuleGeometry(.06,.12,4,12),E.mat(0x7a1a16,{roughness:.15}),4.2,1.05,-7.2,Math.PI/2,0,.4);void bag;
+ const st=E.mat(0x9aa3a3,{metalness:.5,roughness:.45}),wh=E.mat(0x9da39b,{roughness:.3}),dr=new THREE.Group();E.FL[1].add(dr);E.mesh(dr,new THREE.BoxGeometry(1.2,.6,.05),wh,0,.3,.9);E.mesh(dr,new THREE.BoxGeometry(1.1,.05,1.7),st,0,.05,0);
+ const cl=E.mat(0xa9a598,{map:E.TX.cloth.map,bumpMap:E.TX.cloth.bump,roughness:.95}),b=(x,y,z,a,c,d)=>{const m=E.mesh(dr,new THREE.SphereGeometry(1,18,12),cl,x,y,z);m.scale.set(a,c,d);};b(0,.16,-.6,.13,.13,.17);b(0,.14,-.15,.24,.13,.4);b(0,.12,.45,.17,.1,.42);const arm=E.mesh(dr,new THREE.CapsuleGeometry(.035,.5,4,10),E.mat(0x8f8f84,{roughness:.5}),.34,.16,.1,1.4,0,-.5);void arm;const tag=E.mesh(dr,new THREE.BoxGeometry(.1,.005,.16),new THREE.MeshBasicMaterial({color:0xc9bb90}),.4,.2,.45);void tag;
+ const xb=E.board(0,1.1,.62,16.19,1.55,-1.8,Math.PI/2,(g,w,h,on)=>{g.fillStyle='#050a0d';g.fillRect(0,0,w,h);if(on<0)return;g.fillStyle='#0a2230';g.fillRect(6,6,w-12,h-12);g.strokeStyle='#bfe8fa';g.lineCap='round';g.lineWidth=16;const cx=w/2,L=(a,b,c,d,br)=>{g.beginPath();g.moveTo(a,b);if(br){const mx=(a+c)/2,my=(b+d)/2;g.lineTo(mx-3,my-3);g.moveTo(mx+13,my+16);}g.lineTo(c+(br?14:0),d+(br?4:0));g.stroke();};g.beginPath();g.arc(cx,34,20,0,7);g.stroke();L(cx,60,cx,170);L(cx-60,74,cx+60,74);L(cx-60,74,cx-110,176,on===1);L(cx+60,74,cx+110,176,on===0);L(cx,170,cx-46,272,on===3);L(cx,170,cx+46,272,on===2);g.fillStyle='#bfe8fa';g.font='900 44px sans-serif';g.textAlign='center';g.fillText('右',48,62);g.fillText('左',w-48,62);g.lineWidth=6;for(let i=0;i<5;i++)L(cx-34,92+i*13,cx+34,92+i*13);});
+ let op=0;return{evs:{ngd:{t:'違う棚だった。鉄の扉が、大きな音を立てて閉まった',s:'lever'},yes:{t:'安置棚が開いた。中に、配電室の鍵があった',s:'unlock'}},
+  init(){const t=R(6),b=R(4),o=R(4),bs=[],os=[];// 血液型だけ同じ人と、骨折だけ同じ人を必ず混ぜる
+   const rest=[0,1,2,3,4,5].filter(i=>i!==t).sort(()=>Math.random()-.5),oth=(v)=>{let x;do x=R(4);while(x===v);return x;};bs[t]=b;os[t]=o;rest.forEach((i,j)=>{if(j<2){bs[i]=b;os[i]=oth(o);}else if(j<4){os[i]=o;bs[i]=oth(b);}else{bs[i]=oth(b);os[i]=oth(o);}});const n=[];while(n.length<6){const v=101+R(398);if(!n.includes(v))n.push(v);}
+   return{q:{b:bs.join(''),o:os.join(''),n:n.join(),t},code:1000+R(9000)};},
+  targets(add){const Q=E.Q,F=E.F,nn=(Q.n||'').split(','),list=nn.map((v,i)=>NM[i]+'　'+BL[Q.b[i]]+'型　'+BO[Q.o[i]]+'　No.'+v).join('\n');
+   add(HINT[0],HINT[2],'引き継ぎ書を読む',()=>{E.act('q',1);E.note('受付の引き継ぎ書','ひとりだけ、\nまだ退院していない',(E.noMi()?'':'レントゲンは、部屋の照明を点けないと読めない。')+'骨折と血液型を調べて、霊安室の棚を開けること',1);});
+   add(CH[0],CH[2],'カルテの束を読む',()=>{E.act('q',2);E.note('入院患者の一覧',list,'安置棚の札番号も書いてある');});
+   add(XR[0],XR[1],'レントゲン写真を見る',()=>{E.act('q',3);if(E.lights('ray')||E.noMi())E.note('レントゲン写真',BO[Q.o[Q.t]],'骨が折れている',0);else E.say('暗くて読めない。この部屋の照明が点けば見えそうだ',4);},1.9);
+   add(BG[0],BG[2],'輸血パックを見る',()=>{E.act('q',4);E.note('手術室の輸血パック',BL[Q.b[Q.t]]+'型','名前の部分は、血で読めない');});
+   if(!F.key)add(DR[0],DR[1],'安置棚を開ける',()=>{E.act('q',1);E.openKp('qn',3,'安置棚　札の番号（3桁）');},1.9);else add(DR[0],DR[1],'手首の札を見る',()=>E.note('手首の札',String(E.code()),'退院番号。出口の番号と同じ4桁だ'),1.9);
+   if(!F.power)add(E.BK[0],E.BK[1],'電源を入れる',()=>E.act('power',0));},
+  act(k,i){const F=E.F,Q=E.Q;if(k==='q'){if(i===1)F.safe=1;if(i===2)F.card=1;if(i===3)F.fr=1;if(i===4)F.bk=1;return;}if(F.key)return;if(i===+Q.n.split(',')[Q.t]){F.key=1;E.ev('yes',...DR);}else{E.ev('ngd',...DR);E.hearNoise(DR[0],DR[1],18);}},
+  tick(){},goal(){const F=E.F;if(F.power)return'待合室の自動扉に、手首の札の4桁を入れる';if(F.key)return'配電室の配電盤で電源を入れる（出口の4桁は、手首の札にある）';if(F.safe||F.card||F.fr||F.bk)return'「本当の患者」を当てて、地下の霊安室の棚を開ける　骨折：'+(F.fr?'写真は見つけた':'レントゲン室')+'　血液型：'+(F.bk?'見つけた':'手術室')+'　名簿：'+(F.card?'見つけた':'地下のカルテ庫');return F.look?'電源を入れる方法を探す。受付に引き継ぎ書があるらしい':'待合室の自動扉を調べる';},
+  frame(T,dt){const on=E.playing();op+=((E.F.key&&on?1:0)-op)*Math.min(1,dt*2.5);dr.visible=op>.02;dr.position.set(6.3,.76,ZO-5.9+op*.8);if(on&&E.Q.o)xb.draw(E.lights('ray')||E.noMi()&&1?+E.Q.o[E.Q.t]:-1);}};};

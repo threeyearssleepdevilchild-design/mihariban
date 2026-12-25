@@ -1,7 +1,8 @@
+import quest from './q_hospital.js';
 // 廃病院：3つに分かれた廊下と、地下の霊安室
 const ZO=-26,PI=Math.PI;
 export default {
- ZO,fav:'hara',split:-16,under:1,wall:'hosp',closetK:'metal',ceil:'white',floor:'lino',wallLo:['#a3a898','#4f6f62','#26302a'],frame:0x59625c,doorSt:'slide',doorC2:0x7f8f84,doorC:0x6a746c,signBg:'#c9d2c8',signFg:'#1b2a24',exitC:0x44585a,books:['karte'],ambI:1.1,
+ quest, ZO,fav:'hara',split:-16,under:1,wall:'hosp',closetK:'metal',ceil:'white',floor:'lino',wallLo:['#a3a898','#4f6f62','#26302a'],frame:0x59625c,doorSt:'slide',doorC2:0x7f8f84,doorC:0x6a746c,signBg:'#c9d2c8',signFg:'#1b2a24',exitC:0x44585a,books:['karte'],ambI:1.1,
  rooms:{
   corr:{n:'1階廊下',hub:1,rs:[[0,0,9,2.6],[9,0,11.6,2.6],[11.6,0,24,2.6],[9,-9,11.6,0]]},
   entry:{n:'待合室',r:[6,2.6,14,8]},office:{n:'受付',r:[14,2.6,19,7],pp:22},sin1:{n:'診察室1',r:[0,-5,4.5,0]},sin2:{n:'診察室2',r:[4.5,-5,9,0]},yaku:{n:'薬局',r:[11.6,-4.5,16,0]},ray:{n:'レントゲン室',r:[16,-5,20,0],pp:2},wc:{n:'トイレ',r:[1,2.6,6,6.6],fl:'tile',pp:2},
@@ -14,8 +15,8 @@ export default {
  links:[{ax:10.4,az:-11.4,bx:.2,bz:ZO-5.6,t:2.6,oa:[10.2,-10.2,PI],ob:[1,ZO-4.8,-PI/2]},{ax:22,az:-2.6,bx:24.4,bz:ZO+1.2,t:3.4,oa:[22,-1.6,PI],ob:[23.4,ZO+1.2,PI/2],pa:[22,-3.4],pb:[25.4,ZO+1.2]}],
  exit:[10,7.9],breaker:[15.86,-7],memo:[4.2,1.02,-7.2],score:{p:[5.2,.96,ZO-4.0],at:[5.2,ZO-3.9]},
  nest:[7.6,ZO-3.2],start:[[10,6.6,0],[14.8,ZO-1.3,0],[10,5,0],[12.4,ZO-1.4,-PI/2]],hello:['病院の待合室。自動扉が動かない','地下の解剖室で目を覚ました。台の上にいた'],ut:[-2,ZO+.9],
- lit:['entry','corr','ward','corr2'],
- cams:[{n:'待合室',room:'entry',p:[6.4,2.4,3],l:[10.6,.7,6]},{n:'受付',room:'office',p:[18.6,2.4,3],l:[15.6,.7,5.6]},{n:'東の廊下',room:'corr',p:[23.6,2.4,1.3],l:[15,.5,1.3]},{n:'診察室1',room:'sin1',p:[4.1,2.4,-.4],l:[1.4,.6,-3]},{n:'病室',room:'ward',p:[19.4,2.4,3],l:[22,.5,6]},
+ lit:['ray','corr','ward','corr2'],
+ cams:[{n:'待合室',room:'entry',p:[6.4,2.4,3],l:[10.6,.7,6]},{n:'レントゲン室',room:'ray',p:[19.6,2.4,-.5],l:[17.2,.7,-3]},{n:'東の廊下',room:'corr',p:[23.6,2.4,1.3],l:[15,.5,1.3]},{n:'診察室1',room:'sin1',p:[4.1,2.4,-.4],l:[1.4,.6,-3]},{n:'病室',room:'ward',p:[19.4,2.4,3],l:[22,.5,6]},
   {n:'地下廊下',room:'corr2',p:[21.6,2.4,ZO+1.2],l:[12,.5,ZO+1.2]},{n:'解剖室',room:'kai',p:[15.6,2.4,ZO-.4],l:[12.8,.6,ZO-3.2]},{n:'隔離室',room:'kaku',p:[1.6,2.4,ZO+2],l:[-1.6,.5,ZO-1]}],
  lair:[['wc',2.2,3.6,PI],['kaku',-1.4,ZO+.9,-PI/2],['sen',18.6,ZO+3.4,PI/2],['ope',7.4,-9.8,PI]],
  spots:{safe:[[14.45,6.2,1],[.45,-4.2,1],[15.55,-3.4,-1],[23.55,3.6,-1]],sw:[[18.9,4.6,-1],[8.9,-3.6,-1],[1.1,5.6,1],[16.1,-3.2,1]],card:[[7.9,.765,ZO+6.2],[17.9,.93,ZO+5.9],[13.6,.96,ZO-3.6]],lev:[[21.88,ZO-3.2,-1],[-3.4,ZO+1.8,1],[12.1,ZO+5.6,1]],bat:[[7.6,.485,5.0],[21.6,.8,6.6],[17,.61,ZO-4.2],[1.9,.8,-3.9]]},
@@ -80,7 +81,7 @@ export default {
   const iv=(x,z)=>{put(cy(.012,.012,1.8,8),rust,x,.9,z);put(bx1,rust,x,1.8,z,0,.4,0,.3,.015,.015);put(new THREE.CapsuleGeometry(.05,.13,4,10),S({color:0x7a1a16,roughness:.15}),x+.12,1.66,z,0,0,0,1,1,.6);for(let k=0;k<4;k++)put(bx1,rust,x,.03,z,0,k*PI/4,0,.42,.02,.02);};iv(19.25,4.2+.2);iv(4.2,-3.1);iv(7.1,-8.9);iv(22.5,5.4);
   // レントゲン写真：骨が一人分多い
   const xr=tx(cv(256,(g,n)=>{g.fillStyle='#0a1a26';g.fillRect(0,0,n,n);g.strokeStyle='#a9d6ec';g.lineCap='round';g.globalAlpha=.85;g.lineWidth=13;g.beginPath();g.moveTo(128,30);g.lineTo(128,236);g.stroke();g.lineWidth=7;for(let i=0;i<8;i++)for(const s of[-1,1]){g.beginPath();g.moveTo(128,70+i*17);g.bezierCurveTo(128+s*60,58+i*17,128+s*92,86+i*18,128+s*62,112+i*17);g.stroke();}g.fillStyle='#d8f2ff';g.beginPath();g.ellipse(150,150,26,34,.3,0,7);g.fill();g.fillStyle='#0a1a26';for(const[x,y]of[[142,142],[160,146],[150,166]]){g.beginPath();g.ellipse(x,y,7,9,0,0,7);g.fill();}}),true,false),xM=basic({map:xr});
-  for(let k=0;k<2;k++)plane2(.52,.7,xM,16.175,1.55,-1.5-k*.6,PI/2);lamp(16.8,1.6,-1.8,0x8fd0ff,1.0);plane2(.5,.68,xM,.09,1.6,-1.6,PI/2);lamp(.8,1.6,-1.6,0x8fd0ff,.6);
+  lamp(16.8,1.6,-1.8,0x8fd0ff,1.0);plane2(.5,.68,xM,.09,1.6,-1.6,PI/2);lamp(.8,1.6,-1.6,0x8fd0ff,.6);
   // 手術中ランプ
   const red=basic({color:0xc81e14});put(bx1,black,9.13,2.38,-7.5,0,0,0,.1,.2,.8);put(bx1,red,9.185,2.38,-7.5,0,0,0,.01,.13,.68);lamp(9.8,2.3,-7.5,0xff2a1a,.95);lamp(6,1.6,-8,0xcfe8dc,.9);
   for(const[a,b]of[[-.3,-.3],[.3,-.3],[-.3,.3],[.3,.3],[0,0]])put(cy(.13,.13,.02,18),basic({color:0x9fb8b0}),6+a,1.775,-8+b);
@@ -88,6 +89,6 @@ export default {
   const pipe=(x1,x2,y,z,r=.06)=>put(cy(r,r,x2-x1,14),rust,(x1+x2)/2,y,z,0,0,PI/2);pipe(2,22,2.3,ZO+.45);pipe(2,22,2.42,ZO+.7,.04);pipe(2,22,2.36,ZO+2.1,.08);
   shroudAt(-.9,ZO+1.5,-2.2,1,1.05);candle(6.6,.95,ZO-4.9+.3,.1);
   tube(4,1.3);tube(17.4,1.3);tube(10.3,-4.6,1);tube(9,ZO+1.2);exitSign(10,7.9,PI,2.44);exitSign(10.3,-8.92,0);exitSign(3.92,ZO-6.2,-PI/2);
-  lamp(18.4,1.6,ZO+1.2,0xb9d8cf,.7);lamp(7.6,2.2,ZO-3.2,0x9fd0e8,.8);lamp(19.6,.8,ZO-2.6,0xff6a1a,1,'candle');lamp(-1.6,2.2,ZO-.4,0xc22418,.7);lamp(24,2.2,ZO+1,0xc22418,.6);lamp(22,2.2,-2,0xc22418,.6);
+  lamp(18.4,1.6,ZO+1.2,0xb9d8cf,.7);lamp(6.2,1.9,ZO-3.8,0x9fd0e8,.8);lamp(19.6,.8,ZO-2.6,0xff6a1a,1,'candle');lamp(-1.6,2.2,ZO-.4,0xc22418,.7);lamp(24,2.2,ZO+1,0xc22418,.6);lamp(22,2.2,-2,0xc22418,.6);
   for(const[x,z,ry]of[[7,7.91,PI],[12.8,7.91,PI],[21.8,7.91,PI],[2.4,-4.91,0],[6.6,-4.91,0]]){win(x,z,ry);lamp(x,1.7,z+(ry?-.7:.7),0x6fa4e0,.5);}}
 };

@@ -1,7 +1,8 @@
+import quest from './q_school.js';
 // 夜の小学校：長い廊下と、広い体育館
 const ZO=-21,PI=Math.PI;
 export default {
- ZO,split:-11,wall:'school',ceil:'white',floor:'plank',wallLo:['#b0ab94','#6e5230','#3e2c18'],frame:0x5a4326,doorSt:'slide',doorC2:0x8a7450,doorC:0x6d563a,signBg:'#ddd8c4',exitC:0x5a6a62,books:['lib'],ambI:1.1,closetK:'metal',
+ quest, ZO,split:-11,wall:'school',ceil:'white',floor:'plank',wallLo:['#b0ab94','#6e5230','#3e2c18'],frame:0x5a4326,doorSt:'slide',doorC2:0x8a7450,doorC:0x6d563a,signBg:'#ddd8c4',exitC:0x5a6a62,books:['lib'],ambI:1.1,closetK:'metal',
  rooms:{
   corr:{n:'1階廊下',hub:1,rs:[[0,0,14,3],[14,0,30,3],[-4,.4,0,2.6]]},gym:{n:'体育館',r:[-14,-5,-4,7],fl:'gym',pp:2},tai:{n:'体育倉庫',r:[-12,-9,-7,-5],fl:'conc',pp:2},
   entry:{n:'昇降口',r:[10,3,18,8.5],fl:'conc'},hoken:{n:'保健室',r:[4,3,10,7.5],fl:'lino',pp:3},office:{n:'職員室',r:[18,3,26,8],fl:'lino',pp:30},store:{n:'機械室',r:[26,3,30,7],fl:'conc'},

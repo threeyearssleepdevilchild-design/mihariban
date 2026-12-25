@@ -1,7 +1,8 @@
+import quest from './q_ryokan.js';
 // 旅館「月影荘」：中庭を囲む、ぐるりとつながった廊下
 const ZO=-24,PI=Math.PI;
 export default {
- ZO,fav:'hibi',split:-15,wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
+ quest, ZO,fav:'hibi',split:-15,wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
  rooms:{
   corr:{n:'回り廊下',hub:1,rs:[[6,-5,16,-3],[14,-3,16,1],[6,1,16,3],[6,-3,8,1]]},
   naka:{n:'中庭',r:[8,-3,14,1],fl:'conc',tint:0x6f7a5c,pp:0,bare:1},
@@ -60,7 +61,7 @@ export default {
   // 布団部屋
   for(const[x,z,n]of[[1,ZO-6.4,7],[2.4,ZO-6.4,5],[.7,ZO-2.6,4]]){for(let i=0;i<n;i++)box(1.1,.17,.85,x+Math.sin(i*3)*.05,.09+i*.18,z,lamK([0xb9b4a4,0x8a5a5c,0x6a7484][i%3],'cloth'));solid(x-.55,z-.43,x+.55,z+.43);}hideBox('布団の山',1.2,.8,3.2,ZO-2.55,0,0xa9a394,0xc4beae);
   // 人形の間
-  for(let k=0;k<3;k++)box(.4,.3+k*.35,4.2,-1.8+0-(k-2)*.38+0,.15+k*.175,ZO+.5,lamK(0x4a0d10,'cloth'),k===0);solid(-2,ZO-1.6,-.6,ZO+2.6);lowT(1.2,ZO+.6,1.1,.8);
+  for(let k=0;k<3;k++)box(.4,.3+k*.35,4.2,-1.8+0-(k-2)*.38+0,.15+k*.175,ZO+.5,lamK(0x4a0d10,'cloth'),k===0);solid(-2,ZO-1.6,-.6,ZO+2.6);lowT(1.2,ZO+.6,1.1,.8);box(3.4,.52,.42,1.13,.26,ZO+2.6,lamK(0x4a0d10,'cloth'),true);
   // 階段（下り口）・配膳室
   steps(22,ZO+.7,1.6,8,0,-1);solid(21.1,ZO-2,23,ZO+1);box(.06,.9,2.6,21.1,.45,ZO-.5,dk);
   box(.9,.5,1.6,19.9,.25,ZO+2,wood,true);shelfX(19.4,ZO+5.7);
