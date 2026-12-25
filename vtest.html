@@ -1,10 +1,10 @@
 <!DOCTYPE html><meta charset="utf-8"><title>接続テスト</title><pre id="o">開始</pre><script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
 import {getDatabase,ref,update,remove,onChildChanged} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js';
-const L=t=>o.textContent+='\n'+t,o=document.getElementById('o');
+addEventListener('unhandledrejection',e=>L('例外 '+e.reason));addEventListener('error',e=>L('例外 '+e.message));const L=t=>o.textContent+='\n'+t,o=document.getElementById('o');
 const src=await(await fetch('index.html',{cache:'no-store'})).text();L('公開版に音声の処理: '+src.includes('voiceTick'));
 const FB=(0,eval)('('+/const FB=(\{.*?\});/.exec(src)[1]+')'),db=getDatabase(initializeApp(FB)),r='rooms/mihari3_VTEST234',m=ref(db,r+'/TESTPEER22');
-const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pc.addTransceiver('audio');await pc.setLocalDescription(await pc.createOffer());await new Promise(k=>setTimeout(k,3000));const sdp=pc.localDescription.sdp;L('合図の長さ '+sdp.length+' / 外向き候補 '+/typ srflx/.test(sdp));
+let sdp='x\r\n'.repeat(1000);try{const pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});pc.addTransceiver('audio');await pc.setLocalDescription(await pc.createOffer());await new Promise(k=>setTimeout(k,3000));sdp=pc.localDescription.sdp;L('候補 '+/typ srflx/.test(sdp));}catch(e){L('この確認用ブラウザは音声接続なし: '+e.message);}
 onChildChanged(ref(db,r),x=>L('受信 '+(((x.val()||{}).vc||{}).s?.ABCDEFGH22?.o===sdp)));
 try{await update(m,{j:1,n:'test'});L('在室の書き込み OK');await update(m,{vc:{c:{n:'ABC',m:0},s:{ABCDEFGH22:{k:'AAA',o:sdp}}}});L('音声の合図の書き込み OK');}catch(e){L('NG '+e.message);}
 await new Promise(k=>setTimeout(k,1500));await remove(m);L('後片付け OK');
