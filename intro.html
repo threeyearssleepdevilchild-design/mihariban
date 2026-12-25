@@ -7,7 +7,7 @@
 <meta name="description" content="見える人と、動ける人。通話しながら遊ぶ協力ホラー（試作版）。ブラウザだけで遊べます。">
 <meta name="robots" content="noindex">
 <meta property="og:title" content="ミハリバン｜通話しながら遊ぶ協力ホラー">
-<meta property="og:description" content="見える人と、動ける人。ブラウザだけで遊べる試作版です。">
+<meta property="og:description" content="見える人と、動ける人。2階建ての公民館から、声だけを頼りに脱出する。">
 <meta property="og:image" content="https://mihariban-blue.vercel.app/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,14 +76,14 @@ dt{flex:0 0 5.5em;font-weight:700}dd{margin:0;color:var(--dim)}
 <main>
 <section class="in">
 <h2>しゃべらないと、出られない</h2>
-<p class="lead">夜の公民館に閉じ込められた。館内を歩く人は、懐中電灯の先しか見えない。監視室の人は、カメラで館内が見えるけれど、そこから動けない。<b>通話で伝え合って、全員で脱出するゲーム</b>です。館内には、何かがいます。</p>
+<p class="lead">閉館後の公民館に閉じ込められた。館内を歩く人は、懐中電灯の先しか見えない。監視室の人は、カメラで館内が見えるけれど、そこから動けない。出口が完全に閉まるまで15分。<b>通話で伝え合って脱出するゲーム</b>です。館内には、何かがいます。</p>
 <div class="two">
-<div class="a"><img src="img/door.jpg" alt="アルキの画面。懐中電灯で照らした、半開きの扉" width="960" height="600" loading="lazy">
-<h3>アルキ（歩く人）</h3><p>鍵を探し、電源を入れて、出口を目指す。走れば速いけれど、足音を聞きつけて「何か」が寄ってくる。4人まで。</p></div>
+<div class="a"><img src="img/note.jpg" alt="アルキの画面。図書室の机で、3桁の番号が書かれた貸出カードを読んでいる" width="960" height="600" loading="lazy">
+<h3>アルキ（歩く人）</h3><p>1階と2階に分かれて始まる。見つけた番号は、読んだ人にしか見えない。声で伝えて、別の階の仲間に使ってもらう。走れば足音で「何か」が寄ってくる。追われたら、身を隠せる場所もある。どこにあるかは、探してみて。4人まで。</p></div>
 <div class="m"><img src="img/cam.jpg" alt="ミハリの画面。緑色の監視カメラ映像と、照明やシャッターのボタン" width="960" height="600" loading="lazy">
-<h3>ミハリ（見張る人）</h3><p>カメラを切り替えて、危険を声で知らせる。映すと「何か」は止まる。ただし映し続けると慣れられて、カメラを止められる。照明とシャッターも使えるけれど、電力には限りがある。</p></div>
+<h3>ミハリ（見張る人）</h3><p>カメラを切り替えて、危険を声で知らせる。映すと「何か」は止まる。ただし映し続けると慣れられて、カメラを止められる。照明とシャッターも使えるけれど、電力には限りがある。館内図と残り時間が見えるのは、この人だけ。</p></div>
 </div>
-<div class="watch"><img src="img/god.jpg" alt="観戦の画面。館内を真上から見た全体図" width="820" height="540" loading="lazy">
+<div class="watch"><img src="img/god.jpg" alt="観戦の画面。1階と2階を真上から見た全体図" width="700" height="900" loading="lazy">
 <div><h3>怖いのが苦手なら、観戦もできます</h3><p>館内を真上から眺められるので、操作なしで参加できます。全部見えてしまうので、ネタバレはぐっとこらえてください。</p></div></div>
 </section>
 
@@ -100,10 +100,10 @@ dt{flex:0 0 5.5em;font-weight:700}dd{margin:0;color:var(--dim)}
 <section class="in">
 <h2>遊び方</h2>
 <ol class="how">
-<li><b>通話をつなぐ</b>DiscordやLINEなど、いつもの通話でOK。</li>
+<li><b>通話をつなぐ</b>DiscordやLINEなど、いつもの通話で。</li>
 <li><b>招待リンクを開く</b>届いたリンクから「部屋に入る」を押す。</li>
 <li><b>名前と役割を選ぶ</b>アルキ、ミハリ、観戦の3つから。</li>
-<li><b>全員そろったら開始</b>2回捕まると、そこからは観戦になる。</li>
+<li><b>全員そろったら開始</b>仕掛けの場所と番号は毎回変わる。はじめは「やさしい」がおすすめ。捕まりすぎると脱落するけれど、館内の電話を鳴らして仲間を助けられる。</li>
 </ol>
 <dl>
 <div><dt>スマホ</dt><dd>画面の左側で移動、右側で見回す。左を大きく倒すと走る。</dd></div>
@@ -113,7 +113,7 @@ dt{flex:0 0 5.5em;font-weight:700}dd{margin:0;color:var(--dim)}
 
 <div class="care"><div class="in">
 <h2>遊ぶ前に</h2>
-<ul><li>急に驚かす演出と、大きな音があります。イヤホンの音量に気をつけてください。</li><li>不気味な見た目の怪異が出ます。苦手な人は観戦がおすすめです。</li><li>作りかけの試作版です。変なところを見つけたら、教えてもらえると助かります。</li></ul>
+<ul><li>急に驚かす演出と、大きな音があります。イヤホンの音量に気をつけてください。</li><li>不気味な見た目の怪異と、血の表現が出ます。苦手な人は観戦がおすすめです。</li><li>作りかけの試作版です。変なところを見つけたら、教えてもらえると助かります。</li></ul>
 </div></div>
 
 <div class="in end">
