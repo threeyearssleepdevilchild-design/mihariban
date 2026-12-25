@@ -37,6 +37,13 @@ with sync_playwright() as p:
     for i in(1,2):
         P['B'].evaluate("Object.assign(proto.pl,{x:12,z:1.3})");W(900);A.evaluate("Object.assign(proto.pl,{x:10,z:5});proto.ut.t=999;Object.assign(proto.mo,{x:11.2,z:1.3,mode:'chase',tx:12,tz:1.3,hold:0,ct:1})");W(6500);print('捕獲',i,ALL("[proto.s.caught,proto.s.view,proto.roomAt(proto.pl.x,proto.pl.z)]")['B'],ALL("Object.values(proto.W.c).join()"));W(2500)
     print('B 電話UI',P['B'].evaluate("[document.getElementById('ring').hidden,document.getElementById('ringT').textContent]"));A.evaluate("Object.assign(proto.mo,{x:4,z:-4.6,mode:'roam',tx:4,tz:-3,t:0,look:0,hold:0});Object.assign(proto.pl,{x:21,z:5})");P['B'].evaluate("document.querySelectorAll('#ringB button')[1].click()");W(1500);print(' 鳴った',ALL("proto.W.V.k"),'怪異',A.evaluate("[proto.mo.mode,proto.roomAt(proto.mo.tx,proto.mo.tz)]"))
+    A.evaluate("Object.assign(proto.pl,{x:21,z:5});Object.assign(proto.mo,{x:4,z:-23,mode:'roam',tx:4,tz:-23});Object.assign(proto.TUNE,{ngFirst:0,ngWait:1,ngCome:5});proto.ng.cool=0;proto.ng.a={}");P['C'].evaluate("proto.s.hid&&proto.doUse()");W(1500)
+    seen=None
+    for k in range(40):
+        W(500);v=ALL('[proto.ng.w===proto.net.id,+proto.ng.p.toFixed(2)]')
+        if v['D'][1]>.4 and not seen:seen=v;print('ナガクビ接近',v)
+        if A.evaluate('!!proto.W.N'):break
+    W(4500);print('運ばれた',ALL("[proto.W.N&&proto.W.N.w===proto.net.id,proto.roomAt(proto.pl.x,proto.pl.z)]"));A.evaluate("proto.TUNE.ngFirst=1e9;proto.ng.w=''")
     # 進行役が抜ける
     P.pop('A').close();W=lambda ms:P['B'].wait_for_timeout(ms);W(9000);print('引き継ぎ',ALL("[proto.net.host,proto.s.playing,!!proto.F.power,Math.round(proto.time)]"))
     P['C'].evaluate("proto.doUse()");W(1200);g=P['C'];print('C 出口',use('C',10,5.9,10,7.1));g.evaluate("for(const q of String(proto.NUM[1])+String(proto.NUM[2]).padStart(2,'0'))proto.kpKey(q)");W(2000);print(' 開いた',ALL("!!proto.F.open"));print('C 脱出',use('C',10,5.9,10,7.1,4000));print({n:q.inner_text('#oT')+' '+q.inner_text('#oB') for n,q in P.items()})
