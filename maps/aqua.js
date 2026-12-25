@@ -33,10 +33,10 @@ export default {
   // エントランス：受付と発券機、アシカの看板
   box(2.6,1.05,.7,8.9,.52,5.8,wh,true);chair(8.6,6.5);for(const x of[13.6,14.4])box(.55,1.7,.5,x,.85,1.45,st,true);for(const z of[2.6,4.0])for(const x of[10,12])box(.07,.95,.07,x,.47,z,st,true);for(const x of[10,12])box(.03,.04,1.4,x,.9,3.3,red);
   // 売店：棚に並んだぬいぐるみ
-  shelfX(17.2,6.2);box(1.4,.85,1.0,17.6,.42,3.6,wood,true);box(.55,1,1.7,19.9,.5,5.0-.0,wh,true);hideBox('着ぐるみの中',.8,.8,20.0,1.6,PI/2,0x2f5a72,0x3f7a94);
+  shelfX(17.2,6.2);box(1.4,.85,1.0,17.6,.42,3.6,wood,true);box(.55,1,1.7,19.9,.5,5.0-.0,wh,true);hideBox('衣装ロッカー',.8,.8,20.0,1.6,PI/2,0x2f5a72,0x3f7a94);
   // クラゲ館：光る円柱の水槽
   const cyl=(x,z,r=.5)=>{P(new THREE.CylinderGeometry(r+.06,r+.1,.5,20),blk,x,.25,z);P(new THREE.CylinderGeometry(r+.06,r+.06,.35,20),blk,x,2.42,z);solid(x-r,z-r,x+r,z+r);const g=new THREE.CylinderGeometry(r,r,1.8,24,1,true),m=P(g,new THREE.MeshBasicMaterial({color:0x0d5288,transparent:true,opacity:.4,side:THREE.DoubleSide,depthWrite:false}),x,1.4,z);m.userData.keep=1;box(r*1.2,.02,r*1.2,x,.51,z,glow);};
-  cyl(1,-7.4);cyl(3,-7.8);cyl(1.4,-5.6,.45);cyl(3.6,-5.9,.42);hideBox('機材の裏',.7,1.1,-.55,-8.2,-PI/2,0x1c2a34,0x26394a);
+  cyl(1,-7.4);cyl(3,-7.8);cyl(1.4,-5.6,.45);cyl(3.6,-5.9,.42);hideBox('機材ロッカー',.7,1.1,-.55,-8.2,-PI/2,0x1c2a34,0x26394a);
   // ふれあい磯：浅い水槽
   box(2.6,.55,1.4,1.9,.27,-1.3,rock,true);box(2.4,.02,1.2,1.9,.56,-1.3,water);box(1.6,.7,.5,.4,.35,.6,wh,true);
   // 深海の部屋：壁に埋まった小窓の水槽、カニの標本
@@ -55,7 +55,7 @@ export default {
   // 標本室
   shelfX(1.4,ZO-5.7);shelfX(3.5,ZO-5.7);shelfZ(-.65,ZO-3.2);box(1.4,1,.7,1.6,.5,ZO-3.2,wood,true);
   // 繁殖室
-  for(const[x,z]of[[1.6,1.4],[.2,3.6]]){box(1.6,.8,.7,x,.4,ZO+z,wh,true);box(1.4,.02,.5,x,.81,ZO+z,water);}hideBox('水槽の下',1.2,.7,3.9,ZO-.55,PI,0x4a5a64,0x5c6e78);
+  for(const[x,z]of[[1.6,1.4],[.2,3.6]]){box(1.6,.8,.7,x,.4,ZO+z,wh,true);box(1.4,.02,.5,x,.81,ZO+z,water);}hideBox('用具入れ',1.2,.7,3.9,ZO-.55,PI,0x4a5a64,0x5c6e78);
   // 事務所・カフェ
   desk(6.6,ZO+5.4);desk(8.9,ZO+5.4);chair(6.6,ZO+6.2);chair(8.9,ZO+6.2);shelfZ(4.35,ZO+5.2);
   const ct=(x,z)=>{P(new THREE.CylinderGeometry(.45,.45,.04,20),wh,x,.72,z);P(new THREE.CylinderGeometry(.04,.04,.7,8),st,x,.36,z);solid(x-.32,z-.32,x+.32,z+.32);chair(x,z+.75);};ct(13,ZO+5.6);ct(16.2,ZO+5.6);box(1.6,1.1,.6,12.0,.55,ZO+3.0,wh,true);

@@ -59,7 +59,7 @@ export default {
   // 女将の部屋：鏡台と琴
   box(1,.5,.4,15.4,.25,ZO+5.7,dk,true);box(.6,.9,.04,15.4,1,ZO+5.86,lamK(0x39474c,'gloss'));box(2.2,.16,.36,13,.4,ZO+4.55,wood,true);for(const x of[12.1,13.9])box(.06,.34,.36,x,.17,ZO+4.55,dk);for(let i=0;i<7;i++)box(2.1,.008,.008,13,.5,ZO+4.42+i*.045,wash);zabu(13,ZO+5.2);hideBox('押し入れ',1.8,.75,11.2,ZO+5.55,0,0x8d8364,0xb8ab86);
   // 布団部屋
-  for(const[x,z,n]of[[1,ZO-6.4,7],[2.4,ZO-6.4,5],[.7,ZO-2.6,4]]){for(let i=0;i<n;i++)box(1.1,.17,.85,x+Math.sin(i*3)*.05,.09+i*.18,z,lamK([0xb9b4a4,0x8a5a5c,0x6a7484][i%3],'cloth'));solid(x-.55,z-.43,x+.55,z+.43);}hideBox('布団の山',1.2,.8,3.2,ZO-2.55,0,0xa9a394,0xc4beae);
+  for(const[x,z,n]of[[1,ZO-6.4,7],[2.4,ZO-6.4,5],[.7,ZO-2.6,4]]){for(let i=0;i<n;i++)box(1.1,.17,.85,x+Math.sin(i*3)*.05,.09+i*.18,z,lamK([0xb9b4a4,0x8a5a5c,0x6a7484][i%3],'cloth'));solid(x-.55,z-.43,x+.55,z+.43);}hideBox('布団棚',1.2,.8,3.2,ZO-2.55,0,0xa9a394,0xc4beae);
   // 人形の間
   for(let k=0;k<3;k++)box(.4,.3+k*.35,4.2,-1.8+0-(k-2)*.38+0,.15+k*.175,ZO+.5,lamK(0x4a0d10,'cloth'),k===0);solid(-2,ZO-1.6,-.6,ZO+2.6);lowT(1.2,ZO+.6,1.1,.8);box(3.4,.52,.42,1.13,.26,ZO+2.6,lamK(0x4a0d10,'cloth'),true);
   // 階段（下り口）・配膳室

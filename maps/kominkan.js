@@ -33,7 +33,7 @@ export default {
   box(.6,.9,2.6,17.1,.45,4.8,gray,true);box(.45,1.1,2.4,7.35,.55,5,wood,true);solids[0].push([3.45,6.05,5.75,7.1]);
   box(1.6,.32,.9,4.1,.16,5.2,wood,true);for(const[x,z]of[[3,5.2],[5.2,5.2],[4.1,4.3],[4.1,6.1]])box(.5,.07,.5,x,.035,z,lam(0x6a3a3a));
   hideBox('押し入れ',.8,1.9,1.05,5.2,-PI/2);
-  for(const x of[18.95,20.05,21.15])box(.05,2,1.5,x,1,5.85,lam(0x8f9a94),true);for(const x of[19.5,20.6]){box(1.02,1.85,.04,x,1.03,5.12,lam(0x9fb0a8),true);box(.4,.42,.55,x,.21,6.2,lam(0xd6d8d2));box(.42,.4,.2,x,.6,6.45,lam(0xd6d8d2));hide('個室',x,4.75,x,5.7,0);}
+  for(const x of[18.95,20.05,21.15])box(.05,2,1.5,x,1,5.85,lam(0x8f9a94),true);for(const x of[19.5,20.6]){box(1.02,1.85,.04,x,1.03,5.12,lam(0x9fb0a8),true);box(.4,.42,.55,x,.21,6.2,lam(0xd6d8d2));box(.42,.4,.2,x,.6,6.45,lam(0xd6d8d2));hide('個室',x,4.75,x,5.7,0);K.ajar&&K.ajar(x,5.098,0,1.02,0xb4c4bc);}
   box(.5,.12,1.5,22.1,.85,4.3,lam(0xd6d8d2),true);box(.02,.8,1.4,22.3,1.6,4.3,lam(0x4a5a60));hideBox('ロッカー',.7,1.1,19.6,-.75,PI/2);
   steps(21,-1.9,1.7,9,1);box(.06,.9,2.7,21.9,1.1,-3.3,gray);solids[0].push([20.1,-5,21.9,-1.75]);
   const ladder=new THREE.Group();for(const x of[-.2,.2])box(.05,H,.05,.12,H/2,-1.3+x,gray,false,ladder);for(let i=0;i<8;i++)box(.04,.04,.4,.12,.25+i*.32,-1.3,gray,false,ladder);K.P.add(ladder);K.hooks.push(F=>ladder.visible=!!F.lad);
