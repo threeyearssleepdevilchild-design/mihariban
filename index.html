@@ -31,6 +31,7 @@ body.cam #scan{display:block}body.cam #msg{top:44%}
 #top{position:fixed;left:0;right:0;top:0;padding:calc(8px + env(safe-area-inset-top)) 12px 0;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 #top>*{pointer-events:auto}
 .row{display:flex;flex-wrap:wrap;gap:6px}
+#spk{margin:0;font-size:13px;color:#8fd6b0;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}#vcT{margin:-6px 0 0;font-size:13px}
 #rule{margin:0;font-size:13px;color:#ff9d8a;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}
 #anB{position:fixed;left:50%;top:54%;transform:translate(-50%,-50%);width:min(88vw,440px);box-sizing:border-box;padding:16px 20px;text-align:center;background:rgba(8,9,9,.82);border-radius:10px;pointer-events:none;z-index:6;animation:anI .6s ease-out}#anB[hidden]{display:none}#anB span{font-size:13px;color:#cfcabf}#anB b{display:block;font-size:26px;color:#ff9d8a;margin:4px 0}#anB p{margin:0;font-size:15px;line-height:1.6}@keyframes anI{from{opacity:0}}
 #goal{margin:0;font-size:14px;text-shadow:0 0 4px #000,0 0 2px #000;pointer-events:none}
@@ -75,10 +76,10 @@ body.ld #card button,body.ld #card .row{display:none!important}
 <canvas id="crk"></canvas>
 <div id="tags"></div>
 <div id="top" hidden>
-<div class="row" role="group" aria-label="視点"><button data-v="walk">アルキ</button><button data-v="cam">ミハリ</button><button data-v="god">観戦</button><button id="bSens">感度：中</button><button data-q></button><button id="bPlan" aria-pressed="false" hidden>館内図</button></div>
+<div class="row" role="group" aria-label="視点"><button data-v="walk">アルキ</button><button data-v="cam">ミハリ</button><button data-v="god">観戦</button><button id="bMic" hidden></button><button id="bSens">感度：中</button><button data-q></button><button id="bPlan" aria-pressed="false" hidden>館内図</button></div>
 <div id="eyes" class="row" role="group" aria-label="だれの視点で見るか" hidden></div>
 <div id="cams" role="group" aria-label="カメラ" hidden><div class="row" id="cam1"></div><div class="row" id="cam2"></div></div>
-<p id="goal"></p><p id="rule" hidden></p>
+<p id="goal"></p><p id="rule" hidden></p><p id="spk" hidden></p>
 </div>
 <div id="anB" role="status" hidden><span>今夜の異変</span><b id="anN"></b><p id="anD"></p></div>
 <p id="hint" hidden></p><p id="msg" role="status" hidden></p>
@@ -94,7 +95,7 @@ body.ld #card button,body.ld #card .row{display:none!important}
 <div id="ov"><div id="card"><h1 id="oT">ミハリバン</h1><p id="oB">読み込み中…</p><p id="oC"></p><ul id="awd" hidden></ul><button id="repB" class="big" hidden>ふりかえりを見る</button><button data-q></button><button id="multi" class="big" hidden>部屋を作る</button><div id="dfSolo"><div class="mapRow"><p class="mapT"></p><div class="row mapB" role="group" aria-label="場所"></div></div><div class="row" role="group" aria-label="難しさ"><button data-df="0">やさしい</button><button data-df="1">ふつう</button><button data-df="2">こわい</button></div><p class="dfT"></p><button class="anS"></button></div><button id="go" hidden>一人で試す</button>
 <div id="lobby" hidden><label for="nm">名前<input id="nm" maxlength="10" autocomplete="off" placeholder="ねむい人"></label>
 <div class="row" role="group" aria-label="役割"><button data-r="aruki">アルキ</button><button data-r="mihari">ミハリ</button><button data-r="watch">観戦</button></div>
-<ul id="who"></ul><div class="row"><button id="inv" style="overflow-wrap:anywhere">招待リンクをコピー</button></div><div id="dfRow" hidden><div class="mapRow"><p class="mapT"></p><div class="row mapB" role="group" aria-label="場所"></div></div><div class="row" role="group" aria-label="難しさ"><button data-df="0">やさしい</button><button data-df="1">ふつう</button><button data-df="2">こわい</button></div><p class="dfT"></p><button class="anS"></button></div><p id="wait"></p><button id="begin" class="big" hidden>ゲームを始める</button></div></div></div>
+<button id="vcB"></button><p id="vcT">入ると、ここで話せます。プレイ中は、脱落した人と観戦の声はプレイ中の人に聞こえません。イヤホン推奨。ほかの通話アプリは切ってください。</p><ul id="who"></ul><div class="row"><button id="inv" style="overflow-wrap:anywhere">招待リンクをコピー</button></div><div id="dfRow" hidden><div class="mapRow"><p class="mapT"></p><div class="row mapB" role="group" aria-label="場所"></div></div><div class="row" role="group" aria-label="難しさ"><button data-df="0">やさしい</button><button data-df="1">ふつう</button><button data-df="2">こわい</button></div><p class="dfT"></p><button class="anS"></button></div><p id="wait"></p><button id="begin" class="big" hidden>ゲームを始める</button></div></div></div>
 <script>document.body.classList.add('ld');{const t=document.getElementById('oB'),f='3D表示を読み込めませんでした。最新のブラウザで開き直してみてください。',iv=setInterval(()=>{if(window.__ok){clearInterval(iv);document.body.classList.remove('ld');}},50);let e=0;const ng=()=>{e=1;if(!window.__ok)t.textContent=f;};addEventListener('error',ng);addEventListener('unhandledrejection',ng);setTimeout(()=>{if(!window.__ok&&!e)t.textContent='読み込みに時間がかかっています。初めて開く場所は、少し長くかかります…';},9000);setTimeout(ng,45000);}</script>
 <script type="module">
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js';
@@ -744,13 +745,13 @@ const askR=(new URLSearchParams(location.search).get('r')||'').toUpperCase();let
 const invited=!!code;
 function openRoom(){return new Promise((ok,ng)=>{
  if(!code)code=rnd(8);{const u=new URLSearchParams(location.search);u.delete('openExternalBrowser');u.set('r',code);u.set('m',MAPID);u.set('mv',MAPV);history.replaceState(null,'','?'+u);}
- const db=getDatabase(initializeApp(FB)),id=rnd(10),base='rooms/mihari3_'+code+'/'+id,me=ref(db,base),all=ref(db,'rooms/mihari3_'+code),others=new Map();let mine={},sent={},live=false,opened=false,lostCb=()=>{},readyT=0;
+ const db=getDatabase(initializeApp(FB)),id=rnd(10),base='rooms/mihari3_'+code+'/'+id,me=ref(db,base),all=ref(db,'rooms/mihari3_'+code),others=new Map();let vc=null,mine={},sent={},live=false,opened=false,lostCb=()=>{},readyT=0;
  const flat=o=>{const f={};for(const k in o)if(k==='w'&&o.w)for(const j in o.w)f['w/'+j]=o.w[j];else f[k]=o[k];return f;};
  // 変わった項目だけを送って、通信量を抑える
  const push=()=>{if(!live)return Promise.resolve();const f=flat(mine),d={};let n=0;for(const k in f){const j=JSON.stringify(f[k]);if(sent[k]!==j){d[k]=f[k];sent[k]=j;n++;}}for(const k in sent)if(!(k in f)){d[k]=null;delete sent[k];n++;}return n?dbUpdate(me,d):Promise.resolve();};
  const seen=x=>{if(x.key!==id)others.set(x.key,{peer:x.key,sameTab:false,kind:'viewer',presence:x.val()||{},updatedAt:Date.now()});};
- const api={peers:()=>[{peer:id,sameTab:true,kind:'viewer',presence:mine,updatedAt:Date.now()},...others.values()],onPeers(f,e){lostCb=e;},presence(p){for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k];}return push();}};
- onValue(ref(db,'.info/connected'),x=>{live=!!x.val();clearTimeout(readyT);if(live){sent={};onDisconnect(me).remove().then(()=>{push();if(!opened){opened=true;ok(api);}},ng);}});
+ const api={sig(q){vc=q;return live?dbUpdate(me,{vc}):Promise.resolve();},peers:()=>[{peer:id,sameTab:true,kind:'viewer',presence:mine,updatedAt:Date.now()},...others.values()],onPeers(f,e){lostCb=e;},presence(p){for(const k in p){if(p[k]===null)delete mine[k];else mine[k]=p[k];}return push();}};
+ onValue(ref(db,'.info/connected'),x=>{live=!!x.val();clearTimeout(readyT);if(live){sent={};onDisconnect(me).remove().then(()=>{push();if(vc)api.sig(vc).catch(()=>{});if(!opened){opened=true;ok(api);}},ng);}});
  onChildAdded(all,seen,ng);onChildChanged(all,seen);onChildRemoved(all,x=>others.delete(x.key));
  readyT=setTimeout(()=>ng(new Error('timeout')),15000);
 });}
@@ -770,7 +771,8 @@ async function joinRoom(rj){if(!rj||!rj.jt)rj=null;
  let nm='';try{nm=localStorage.getItem('mihari-name')||'';}catch(e){}if(rj&&rj.n&&rj.n!=='名無し')nm=String(rj.n).slice(0,10);
  net={room,id:'',name:nm||'名無し',jt:rj?rj.jt:Date.now(),t0:performance.now()+(rj?(rj.h?-1800:3500):0),host:false,e:0,maxE:0,a:[],an:0,done:{},acc:0,beat:0,lost:false,away:false,lastW:null,ui:''};
  room.onPeers(()=>{},()=>{net.lost=true;});
- $('nm').value=nm;document.body.classList.add('net');$('oT').textContent='ロビー';$('oB').textContent='招待リンクを開いた人が、ここに集まります。通話をつないで遊んでください。';$('oC').textContent='';$('go').hidden=$('multi').hidden=true;$('lobby').hidden=false;lobbyUI();
+ $('nm').value=nm;document.body.classList.add('net');$('oT').textContent='ロビー';$('oB').textContent='招待リンクを開いた人が、ここに集まります。下の「ボイスチャットに入る」か、いつもの通話アプリで話しながら遊んでください。';$('oC').textContent='';$('go').hidden=$('multi').hidden=true;$('lobby').hidden=false;lobbyUI();
+ let vb=0;try{vb=rj&&sessionStorage.getItem('mihari-vc')==='1';if(!rj)sessionStorage.removeItem('mihari-vc');}catch(e){}if(vb)voiceOn();
 }
 $('multi').onclick=()=>joinRoom();
 $('nm').oninput=()=>{net.name=$('nm').value.trim().slice(0,10)||'名無し';net.acc=9;try{localStorage.setItem('mihari-name',$('nm').value.trim().slice(0,10));}catch(e){}};
@@ -789,9 +791,9 @@ const dfUI=()=>{document.querySelectorAll('[data-df]').forEach(b=>{b.setAttribut
 $('begin').onclick=()=>{if(!net)return;if(late()){if(role==='aruki')return;net.skip=-1;mo.x=mo.nx;mo.z=mo.nz;begin();return;}if(!net.host)return;const l=members().filter(m=>m.r==='aruki').slice(0,4).map(m=>m.id);if(l.length)newWorld(l);};
 const late=()=>net&&!net.host&&W.play&&!playing; // ゲームの途中で来た人
 const members=()=>net&&net.id?[{id:net.id,n:net.name,r:role,jt:net.jt,me:1}].concat(Object.entries(roster).map(([id,q])=>({id,n:q.n,r:q.r,jt:q.jt}))).sort((a,b)=>a.jt-b.jt||(a.id<b.id?-1:1)):[];
-function lobbyUI(){if(!net||$('lobby').hidden)return;const l=members(),na=l.filter(m=>m.r==='aruki').length;const key=JSON.stringify([l,role,net.host,net.hostId,net.lost,W.play]);if(key===net.ui)return;net.ui=key;
+function lobbyUI(){if(!net||$('lobby').hidden)return;const l=members(),na=l.filter(m=>m.r==='aruki').length;const key=JSON.stringify([l,role,net.host,net.hostId,net.lost,W.play,l.map(m=>vState(m.id))]);if(key===net.ui)return;net.ui=key;
  document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===role));
- $('who').replaceChildren(...l.map(m=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=m.n+(m.me?'（自分）':'')+(m.id===net.hostId?'　進行役':'');b.textContent=ROLE[m.r];li.append(a,b);return li;}));
+ $('who').replaceChildren(...l.map(m=>{const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement('span');a.textContent=m.n+(m.me?'（自分）':'')+(m.id===net.hostId?'　進行役':'');b.textContent=(vState(m.id)?vState(m.id)+'　':'')+ROLE[m.r];li.append(a,b);return li;}));
  $('dfRow').hidden=!net.host||late();if(!goingMap)$('oT').textContent='ロビー　'+MAPN(MAPID);$('begin').hidden=!net.host&&!late();$('begin').disabled=late()?role==='aruki':!na;$('begin').textContent=late()?'途中から入る':'ゲームを始める';
  $('wait').textContent=net.lost?'接続が切れました。ページを開き直してください。':late()?'今ゲーム中です。ミハリか観戦なら途中から入れます。':!net.hostId?'ほかの人を探しています…':net.host?(na?na>4?'アルキは4人まで。5人目からは観戦になります。':l.some(m=>m.r==='mihari')?'全員そろったら始めてください。':'ミハリがいないと、怪異を止められません。':'アルキが1人は必要です。'):'進行役が始めるのを待っています。';}
 const pack=()=>({v:3,e:net.e,g:W.g,play:W.play,end:W.end,t:Math.round(time),m:[+mo.x.toFixed(2),+mo.z.toFixed(2),+mon.rotation.y.toFixed(2),MODES.indexOf(mo.mode),frozen?1:0,+mo.sus.toFixed(2),mo.bang>0?1:0,+(mo.st||0).toFixed(2),camOff.t>0?camOff.i:-1,Math.ceil(camOff.t),mo.tr>0?1:0,mo.slow<1?1:0],d:DOORS.reduce((v,d,i)=>v+((d.open?1:0)+(d.locked?2:0))*4**i,0),f:FK.reduce((v,k,i)=>v+(F[k]?1<<i:0),0),nu:NUM,u:[LITR.reduce((v,k,i)=>v+(lights[k]?1<<i:0),0),Math.ceil(shut[0]),Math.ceil(shut[1]),+pw.toFixed(1),pwLock?1:0],dc:dec.t>0?[dec.i,+dec.x.toFixed(1),+dec.z.toFixed(1)]:0,ut:ut.on?[+ut.x.toFixed(2),+ut.z.toFixed(2),+ut.yaw.toFixed(2),ut.t>0?0:1]:0,U:W.U,V:W.V,N:W.N||null,ng:ng.w?[W.crew.indexOf(ng.w),+ng.x.toFixed(2),+ng.z.toFixed(2),+ng.p.toFixed(2)]:0,ex:exPack(),Q,T:W.T||null,bt:W.bt,df:W.df||0,an:W.an||0,R:W.R||null,c:W.c,esc:W.esc,crew:W.crew,G:W.G});
@@ -818,9 +820,54 @@ function netTick(dt){
  else if(boss&&boss.w!==net.lastW){net.lastW=boss.w;try{unpack(boss.w);}catch(e){}}
  // 送信（ゲーム中は毎秒約15回）
  net.acc+=dt;if(net.acc>(playing?0.1:0.7)){net.acc=0;net.room.presence({j:1,n:net.name,r:role,jt:net.jt,b:Math.floor(Date.now()/2500),away:off?1:null,cam:camI,asp:+camera.aspect.toFixed(2),mp:[MAPV,MAPID],p:[+pl.x.toFixed(2),+pl.z.toFixed(2),+pl.yaw.toFixed(2),moving?1:0,running?1:0,pl.hid,+pl.pitch.toFixed(2)],a:net.a,w:net.host?pack():null}).catch(()=>{});}
+ try{voiceTick(all,dt);}catch(e){console.warn('voice',e&&e.message);}
  lobbyUI();
 }
 document.addEventListener('visibilitychange',()=>{if(net){net.acc=9;netTick(0);}});
+
+// ===== ボイスチャット =====
+// 端末同士を直接つなぐ（WebRTC）。つなぐための合図だけを部屋に書く。
+// 聞こえ方：プレイ中の人（アルキとミハリ）には、プレイ中の声だけ。脱落・脱出した人と観戦には全員の声。ロビーと結果画面では全員が話せる
+// 声は「送る側」で止める。脱落した人の声は、プレイ中の端末へは最初から届かない
+const VO={on:'',mic:null,mute:false,pc:{},sig:{},acc:0,grp:{},busy:false,spk:'',err:''};
+const vLive=id=>W.crew.includes(id)?active(id):(id===ME()?role:(roster[id]||{}).r)==='mihari';
+// 捕まった瞬間に声が切れると悲鳴が聞こえないので、3秒だけ残す
+function vOut(id){if(!W.play)return false;const l=vLive(id),g=VO.grp[id]||(VO.grp[id]={}),t=performance.now();if(g.g!==W.g){g.g=W.g;g.l=l;g.t=-1e9;}if(g.l&&!l)g.t=t;g.l=l;return !l&&t-g.t>3000;}
+const vHear=(to,from)=>!W.play||!vOut(from)||vOut(to);
+const vSend=()=>{if(net&&net.room.sig)net.room.sig({c:VO.on?{n:VO.on,m:VO.mic&&!VO.mute?0:1}:null,s:VO.sig}).catch(e=>console.warn('voice',e&&e.message));};
+function vDrop(id){const q=VO.pc[id];if(!q)return;delete VO.pc[id];if(VO.sig[id]){delete VO.sig[id];VO.dirty=1;}try{q.pc.close();}catch(e){}if(q.au){q.au.srcObject=null;q.au.remove();}}
+function vPeer(id,k,n){const old=VO.pc[id],tries=old&&old.n===n?old.tries:0;vDrop(id);
+ const pc=new RTCPeerConnection({iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]}),q=VO.pc[id]={pc,k,n,t0:performance.now(),bad:0,tries:tries+1,tx:null,snd:undefined,au:null,ok:false};
+ pc.ontrack=e=>{const a=q.au=document.createElement('audio');a.autoplay=true;a.setAttribute('playsinline','');a.srcObject=new MediaStream([e.track]);a.muted=true;document.body.append(a);q.rx=e.receiver;a.play().catch(()=>{});};
+ pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==='connected'){q.ok=true;q.bad=0;q.tries=0;}else if(s==='failed')q.bad=1;else if(s==='disconnected')q.bad=performance.now();};return q;}
+const vIce=pc=>new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2000);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r();}});});
+async function vCall(id,n){const k=rnd(6),q=vPeer(id,k,n);try{q.tx=q.pc.addTransceiver('audio',{direction:'sendrecv'}).sender;await q.pc.setLocalDescription(await q.pc.createOffer());await vIce(q.pc);if(VO.pc[id]!==q)return;VO.sig[id]={k,o:q.pc.localDescription.sdp};vSend();}catch(e){console.warn('voice',e&&e.message);q.bad=1;}}
+async function vAns(id,m,n){const q=vPeer(id,m.k,n);try{await q.pc.setRemoteDescription({type:'offer',sdp:m.o});const t=q.pc.getTransceivers()[0];t.direction='sendrecv';q.tx=t.sender;await q.pc.setLocalDescription(await q.pc.createAnswer());await vIce(q.pc);if(VO.pc[id]!==q)return;VO.sig[id]={k:m.k,a:q.pc.localDescription.sdp};vSend();}catch(e){console.warn('voice',e&&e.message);q.bad=1;}}
+function voiceTick(all,dt){if((VO.acc+=dt)<.2)return;VO.acc=0;const now=performance.now(),me=net.id,here={};
+ for(const p of all){if(p.sameTab||!p.presence)continue;const c=p.presence.vc;here[p.peer]=c&&typeof c==='object'&&c.c&&c.c.n?{n:String(c.c.n),m:!!c.c.m,s:c.s&&typeof c.s==='object'?c.s[me]:null}:null;}
+ VO.here=here;if(!VO.on){vUI();return;}
+ for(const id in VO.pc)if(!here[id]||here[id].n!==VO.pc[id].n)vDrop(id);
+ for(const id in here){const h=here[id];if(!h)continue;const q=VO.pc[id],m=h.s&&typeof h.s==='object'?h.s:null;
+  if(me<id){if(!q||(q.bad===1||q.bad>1&&now-q.bad>6000||!q.ok&&now-q.t0>14000)&&now-q.t0>Math.min(20000,2500*q.tries))vCall(id,h.n);
+   else if(m&&m.a&&m.k===q.k&&!q.got){q.got=1;q.pc.setRemoteDescription({type:'answer',sdp:String(m.a)}).catch(()=>{q.bad=1;});}}
+  else if(m&&m.o&&(!q||q.k!==m.k))vAns(id,{k:String(m.k),o:String(m.o)},h.n);
+  const r=VO.pc[id];if(r){const s=VO.mic&&vHear(id,me)?VO.mic:null;if(r.tx&&r.snd!==s){r.snd=s;r.tx.replaceTrack(s).catch(()=>{r.snd=undefined;});}if(r.au){const mu=!vHear(me,id);if(r.au.muted!==mu)r.au.muted=mu;if(r.au.paused)r.au.play().catch(()=>{});}}}
+ if(VO.dirty){VO.dirty=0;vSend();}vUI();}
+const vState=id=>{const h=VO.here&&VO.here[id];if(id===ME())return VO.on?(VO.mic?VO.mute?'消音中':'声あり':'聞くだけ'):'';if(!h)return'';if(!VO.on)return'声あり';const q=VO.pc[id];return q&&q.ok&&q.bad!==1?(h.m?'消音中':'声あり'):q&&q.tries>2?'声がつながらない':'声を接続中';};
+function vUI(){const t=VO.busy?'マイクを準備中…':!VO.on?'ボイスチャットに入る':!VO.mic?'聞くだけで参加中（マイクが使えません）':VO.mute?'マイク：消音中（押すと話せる）':'マイク：オン（押すと消音）';if($('vcB').textContent!==t)$('vcB').textContent=t;$('vcB').setAttribute('aria-pressed',!!(VO.mic&&!VO.mute));
+ const b=$('bMic');b.hidden=!VO.on||!VO.mic;const u='マイク：'+(VO.mute?'消音':'オン')+(touch?'':'（V）');if(b.textContent!==u)b.textContent=u;b.setAttribute('aria-pressed',!VO.mute);
+ let s='';if(VO.on&&playing){const l=[];for(const id in VO.pc){const q=VO.pc[id];if(!q.rx||!q.au||q.au.muted||!q.rx.getSynchronizationSources)continue;const a=q.rx.getSynchronizationSources()[0];if(a&&a.audioLevel>.02)q.tk=performance.now();if(performance.now()-(q.tk||-1e9)<500)l.push(nameOf(id));}
+  s=(W.play&&vOut(ME())?'この声は、プレイ中の人には聞こえません　':'')+(l.length?'話している：'+l.join('、'):'');}
+ if(VO.spk!==s){VO.spk=s;$('spk').textContent=s;$('spk').hidden=!s;}}
+async function voiceOn(){if(VO.busy||VO.on||!net)return;VO.busy=true;VO.err='';vUI();audio();
+ if(!window.RTCPeerConnection){VO.busy=false;$('vcT').textContent='このブラウザでは使えません。SafariかChromeで開き直してみてください。';vUI();return;}
+ try{if(navigator.audioSession)navigator.audioSession.type='play-and-record';}catch(e){}
+ try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});VO.mic=s.getAudioTracks()[0];VO.mic.enabled=!VO.mute;VO.mic.onended=()=>{VO.mic=null;vSend();vUI();};}catch(e){VO.mic=null;$('vcT').textContent='マイクを使えませんでした。聞くことはできます。話すには、ブラウザの設定でマイクを許可して、ページを開き直してください。';}
+ VO.busy=false;if(!net)return;VO.on=rnd(6);try{sessionStorage.setItem('mihari-vc','1');}catch(e){}vSend();vUI();}
+function vMute(){if(!VO.mic)return;VO.mute=!VO.mute;VO.mic.enabled=!VO.mute;vSend();vUI();}
+$('vcB').onclick=()=>VO.on?vMute():voiceOn();$('bMic').onclick=()=>{$('bMic').blur();vMute();};
+addEventListener('keydown',e=>{if(e.code==='KeyV'&&!e.repeat&&playing&&VO.on)vMute();});
+addEventListener('pointerdown',()=>{for(const id in VO.pc){const a=VO.pc[id].au;if(a&&a.paused)a.play().catch(()=>{});}},true);
 
 // ===== 表示 =====
 const tagEls={};function tag(k,t,x,y,z,col){let e=tagEls[k];if(!e){e=tagEls[k]=document.createElement('span');e.className='tag';$('tags').append(e);}e.hidden=false;e.textContent=t;e.style.color=col;const v=new THREE.Vector3(x,y,z).project(camera);e.style.transform=`translate(${(v.x+1)/2*innerWidth}px,${(1-v.y)/2*innerHeight}px) translate(-50%,-50%)`;}
@@ -1369,7 +1416,7 @@ function hdFrame(dt,raw){camNoise(raw);fixtures(raw);fT+=raw;fN++;if(fT>.6){cons
  amb.intensity*=eyeOn()?1.7:1.5;}
 const clock=new THREE.Clock();
 function tick(){const raw=clock.getDelta(),dt=Math.min(raw,0.05);netTick(dt);if(playing)update(dt);draw();hdFrame(dt,raw);present();requestAnimationFrame(tick);}
-window.__ok=true;if(new URLSearchParams(location.search).has('fps'))document.body.classList.add('dbg');window.proto={AN,get an(){return W.an},anTick,REC,awards,openRep,get rp(){return rp},setEye,get spec(){return spec},targets,get Q(){return Q},QU,ex,me,exG,KSPOT,SND,setQ,setEnc(t){if(enc){enc.t=t;fx={t};}},stepU(dt){update(dt)},get scene(){return scene},get stat(){return stat},gpath,clear,set fakeCam(v){fakeCam=v},info:()=>({calls:renderer.info.render.calls,tri:renderer.info.render.triangles,tex:renderer.info.memory.textures,prog:renderer.info.programs.length}),get cam(){return camOff},get F(){return F},get NUM(){return NUM},get ut(){return ut},ng,get nsc(){return nsc},get dec(){return dec},set time(v){time=v},get time(){return time},ROOMS,ZONES,PASS,SH,M,T_,LINKS,HIDES,LAIR,route,zoneAt,GRID,layMax,PHP,flo,apply,kpKey,arukis,goal,roam,get noise(){return hearNoise},spookBy,solids,get enc(){return enc},get pose(){return{st:mo.st,mode:mo.mode,sus:mo.sus}},hdFrame,render(){hdFrame(.01,.01);present()},setL,LAY,setLay,get lvl(){return lvl},present,pl,mo,DOORS,TUNE,setView,findUse,doUse,hearNoise,get net(){return net},get W(){return W},get roster(){return roster},get u(){return{lights:Object.keys(lights),shut:shut[0],shut2:shut[1],pw,pwLock}},set pw(v){pw=v},act,roomAt,get s(){return{running,view,role,frozen,hasKey:!!F.key,power:!!F.power,hid:pl.hid,fade,dark,kp:!!kp,caught:times(ME()),playing,time,enc:!!enc,fx:!!fx,use:use&&use.t}},step(n,dt=0.033){for(let i=0;i<n;i++){if(playing)update(dt);draw();}}};
+window.__ok=true;if(new URLSearchParams(location.search).has('fps'))document.body.classList.add('dbg');window.proto={VO,vHear,vOut,AN,get an(){return W.an},anTick,REC,awards,openRep,get rp(){return rp},setEye,get spec(){return spec},targets,get Q(){return Q},QU,ex,me,exG,KSPOT,SND,setQ,setEnc(t){if(enc){enc.t=t;fx={t};}},stepU(dt){update(dt)},get scene(){return scene},get stat(){return stat},gpath,clear,set fakeCam(v){fakeCam=v},info:()=>({calls:renderer.info.render.calls,tri:renderer.info.render.triangles,tex:renderer.info.memory.textures,prog:renderer.info.programs.length}),get cam(){return camOff},get F(){return F},get NUM(){return NUM},get ut(){return ut},ng,get nsc(){return nsc},get dec(){return dec},set time(v){time=v},get time(){return time},ROOMS,ZONES,PASS,SH,M,T_,LINKS,HIDES,LAIR,route,zoneAt,GRID,layMax,PHP,flo,apply,kpKey,arukis,goal,roam,get noise(){return hearNoise},spookBy,solids,get enc(){return enc},get pose(){return{st:mo.st,mode:mo.mode,sus:mo.sus}},hdFrame,render(){hdFrame(.01,.01);present()},setL,LAY,setLay,get lvl(){return lvl},present,pl,mo,DOORS,TUNE,setView,findUse,doUse,hearNoise,get net(){return net},get W(){return W},get roster(){return roster},get u(){return{lights:Object.keys(lights),shut:shut[0],shut2:shut[1],pw,pwLock}},set pw(v){pw=v},act,roomAt,get s(){return{running,view,role,frozen,hasKey:!!F.key,power:!!F.power,hid:pl.hid,fade,dark,kp:!!kp,caught:times(ME()),playing,time,enc:!!enc,fx:!!fx,use:use&&use.t}},step(n,dt=0.033){for(let i=0;i<n;i++){if(playing)update(dt);draw();}}};
 $('oB').textContent=MAPN(MAPID)+'から脱出する協力ホラーの試作です。アルキは館内を歩き、ミハリは監視カメラで見守り、照明とシャッターで助けます。カメラに映ると怪異は止まります。ただし映し続けると慣れられ、カメラを止められます。明るい部屋には入ってきません。音が出て、急に驚かす演出があります。';
 $('oC').textContent=touch?'アルキの操作：画面の左側で移動、右側で見回す。左のスティックを大きく倒すと走ります。走る音は遠くまで聞こえます。':'アルキの操作：WASDで移動、マウスで見回す、Eで調べる、Shiftで走る、Qで振り向く。走る音は遠くまで聞こえます。';
 $('multi').textContent=invited?'部屋に入る':'部屋を作る';$('go').hidden=$('multi').hidden=false;ui();pose(0.01);setL(savedQ());tick();rejoin();
