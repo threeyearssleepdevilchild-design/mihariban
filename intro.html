@@ -63,13 +63,13 @@ img{display:block;width:100%;height:auto}
 
 /* 壁の貼り紙 */
 .kabe{position:relative;padding:clamp(80px,13vh,140px) 18px;background:#000;overflow:hidden}
-.kabe::before{content:"";position:absolute;inset:0;background:url(img/tex/w_komin.jpg) 50% 30%/560px;filter:brightness(.42) sepia(.3);-webkit-mask:radial-gradient(ellipse at 50% 46%,#000 26%,transparent 76%);mask:radial-gradient(ellipse at 50% 46%,#000 26%,transparent 76%)}
+.kabe::before{content:"";position:absolute;inset:0;background:url(img/tex/w_komin.jpg) 50% 0/auto 100%;filter:brightness(.42) sepia(.3);-webkit-mask:radial-gradient(ellipse at 50% 46%,#000 26%,transparent 76%);mask:radial-gradient(ellipse at 50% 46%,#000 26%,transparent 76%)}
 .hari{position:relative;width:fit-content;max-width:100%;margin:0 auto;padding:44px 34px 40px;color:var(--sumi);transform:rotate(-1.3deg);background:radial-gradient(ellipse at 12% 88%,rgba(92,52,20,.6),transparent 34%),radial-gradient(ellipse at 90% 8%,rgba(92,60,26,.45),transparent 40%),radial-gradient(circle at 64% 70%,rgba(110,74,34,.25),transparent 22%),linear-gradient(92deg,transparent 49.7%,rgba(60,40,20,.28) 50%,transparent 50.6%),var(--kami);box-shadow:0 14px 40px #000,inset 0 0 60px rgba(70,44,18,.5);clip-path:polygon(0 1%,7% 0,34% .8%,61% 0,100% 1.2%,99.4% 38%,100% 71%,98.8% 100%,72% 99.2%,41% 100%,9% 98.9%,0 100%,.7% 64%,0 30%)}
 .hari h2{font-size:clamp(25px,4vw,36px);letter-spacing:.12em}
 .hari li{font-size:18px;line-height:1.85}
 .hari li::before{content:"一、"}
 .kaki{font:400 21px/1.75 "Yomogi",var(--mincho);color:#7c1d14}
-@media(min-width:760px){.hari{writing-mode:vertical-rl;height:560px;padding:46px 52px}.hari li{font-size:20px;line-height:2.1}.hari ol{margin-right:26px}.kaki{margin-right:26px;font-size:24px;align-self:end}}
+@media(min-width:760px){.hari{writing-mode:vertical-rl;height:640px;padding:46px 52px}.hari li{font-size:20px;line-height:2.1}.hari ol{margin-right:26px}.kaki{margin-right:26px;font-size:24px;align-self:end}}
 @media(max-width:759px){.hari ol{margin-top:14px;display:grid;gap:8px}.hari li{padding-left:2em;text-indent:-2em}.kaki{margin-top:22px}}
 .ihen{position:relative;max-width:760px;margin:clamp(56px,9vh,90px) auto 0;padding:0 4px}
 .ihen p{max-width:34em;text-shadow:0 0 8px #000}
