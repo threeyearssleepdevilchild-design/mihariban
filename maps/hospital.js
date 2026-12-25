@@ -2,6 +2,7 @@ import quest from './q_hospital.js';
 // 廃病院：3つに分かれた廊下と、地下の霊安室
 const ZO=-26,PI=Math.PI;
 export default {
+ props:[['plant',6.38,3,3.1416],['plant2',18.57,2.19,0],['stool',0.32,-1.03,-1.5708],['stool',8.69,-1,1.5708],['stool',11.91,-4.19,-1.5708],['bench',3.67,-30.55,1.5708],['crate',10.08,-19.28,0],['crate',21.72,-26.53,1.5708],['cratel',21.69,-27.68,1.5708],['tside',19.35,2.91,3.1416],['stool',-3.19,-26.48,-1.5708],['stool',12.48,-31.69,3.1416],['plant',14.39,2.98,-1.5708],['lampi',19,-28.5,0.7,0.9,'c'],['lampi',10,5.3,0.7,0.7,'c']],
  quest, ZO,fav:'hara',split:-16,under:1,look:{wall:'w_hosp',ceil:'c_hosp',wall2:'w_conc',ceil2:'c_aqua',rail:2,trim:0x4a6a5e},wall:'hosp',closetK:'metal',ceil:'white',floor:'lino',wallLo:['#a3a898','#4f6f62','#26302a'],frame:0x59625c,doorSt:'slide',doorC2:0x7f8f84,doorC:0x6a746c,signBg:'#c9d2c8',signFg:'#1b2a24',exitC:0x44585a,books:['karte'],ambI:1.1,
  rooms:{
   corr:{n:'1階廊下',hub:1,rs:[[0,0,9,2.6],[9,0,11.6,2.6],[11.6,0,24,2.6],[9,-9,11.6,0]]},

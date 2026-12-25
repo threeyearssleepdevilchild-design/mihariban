@@ -3,6 +3,7 @@ import quest from './q_aqua.js';
 const ZO=-27,PI=Math.PI;
 const tankFx={fish:[],fig:[],ray:[]};
 export default {
+ props:[['tround',17.44,-24.12,3.1416],['dine',17.71,-20.36,0],['dine',16.05,-24.24,3.1416],['plant',11.39,-23.36,-1.5708],['crate',19.93,-13.21,3.1416],['stool',20.19,-12.05,1.5708],['crate',21.72,-31.53,1.5708],['stool',-0.69,-32.69,-1.5708],['bench',4.34,-8.67,3.1416],['bench',21.37,-4.33,0],['cratel',9.31,-11.28,-1.5708],['crate',-0.46,-27.72,3.1416],['bench',6.67,-4.12,1.5708],['cratel',9.88,-32.69,3.1416],['lampi',11,4,0.7,0.9,'c'],['lampi',11,-8,0.7,0.9,'c'],['lampi',16,-4,1.4,0.9,'c']],
  tankFx,
  quest, ZO,split:-16.5,look:{wall:'w_aqua',ceil:'c_aqua',strip:0x1c6f9c,beams:2,trim:0x10181e},wall:'aqua',ceil:'dark',floor:'navy',wallLo:['#1f3347','#122230','#0a141d'],frame:0x22303a,doorSt:'steel',signBg:'#0f3a55',signFg:'#d6f1ff',exitC:0x2a4552,closetK:'metal',ambC:0x7fb0dc,ambI:1.35,
  rooms:{

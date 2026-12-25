@@ -2,6 +2,7 @@ import quest from './q_school.js';
 // 夜の小学校：長い廊下と、広い体育館
 const ZO=-21,PI=Math.PI;
 export default {
+ props:[['armc',14.46,-0.51,-1.5708],['tround',18.02,-0.53,1.5708],['plant',14.39,-1.3,-1.5708],['plant2',17.6,3.43,1.5708],['bench',-13.67,3.38,-1.5708],['bench',-11.36,-4.67,3.1416],['cratel',-11.69,-7.01,-1.5708],['plant',18.39,4.1,-1.5708],['tround',0.48,-25.29,-1.5708],['lounge',7.33,-22.33,1.5708],['stool',11.82,-26.69,3.1416],['stool',10.5,-26.69,3.1416],['stool',11.65,-13.31,0],['stool',13.33,-13.31,0],['stool',5.46,7.18,0],['bench',19.12,-20.67,3.1416],['crate',27.88,6.71,0],['lampi',-10.67,1,0.7,1.3,'c'],['lampi',-7.33,1,1.4,1.3,'c'],['lampi',14,5.75,0.7,0.6,'c']],
  quest, ZO,split:-11,look:{wall:'w_school',ceil:'c_school',transom:1,beams:2,trim:0x5a6058},wall:'school',ceil:'white',floor:'parq',wallLo:['#b0ab94','#6e5230','#3e2c18'],frame:0x5a4326,doorSt:'slide',doorC2:0x8a7450,doorC:0x6d563a,signBg:'#ddd8c4',exitC:0x5a6a62,books:['lib'],ambI:1.1,closetK:'metal',
  rooms:{
   corr:{n:'1階廊下',hub:1,rs:[[0,0,14,3],[14,0,30,3],[-4,.4,0,2.6]]},gym:{n:'体育館',h:6,r:[-14,-5,-4,7],fl:'gym',pp:2},tai:{n:'体育倉庫',r:[-12,-9,-7,-5],fl:'conc',pp:2},
