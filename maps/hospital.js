@@ -1,7 +1,7 @@
 // 廃病院：3つに分かれた廊下と、地下の霊安室
 const ZO=-26,PI=Math.PI;
 export default {
- ZO,split:-16,under:1,wall:'hosp',closetK:'metal',ceil:'white',floor:'lino',wallLo:['#a3a898','#4f6f62','#26302a'],frame:0x59625c,doorSt:'slide',doorC2:0x7f8f84,doorC:0x6a746c,signBg:'#c9d2c8',signFg:'#1b2a24',exitC:0x44585a,books:['karte'],ambI:1.1,
+ ZO,fav:'hara',split:-16,under:1,wall:'hosp',closetK:'metal',ceil:'white',floor:'lino',wallLo:['#a3a898','#4f6f62','#26302a'],frame:0x59625c,doorSt:'slide',doorC2:0x7f8f84,doorC:0x6a746c,signBg:'#c9d2c8',signFg:'#1b2a24',exitC:0x44585a,books:['karte'],ambI:1.1,
  rooms:{
   corr:{n:'1階廊下',hub:1,rs:[[0,0,9,2.6],[9,0,11.6,2.6],[11.6,0,24,2.6],[9,-9,11.6,0]]},
   entry:{n:'待合室',r:[6,2.6,14,8]},office:{n:'受付',r:[14,2.6,19,7],pp:22},sin1:{n:'診察室1',r:[0,-5,4.5,0]},sin2:{n:'診察室2',r:[4.5,-5,9,0]},yaku:{n:'薬局',r:[11.6,-4.5,16,0]},ray:{n:'レントゲン室',r:[16,-5,20,0],pp:2},wc:{n:'トイレ',r:[1,2.6,6,6.6],fl:'tile',pp:2},

@@ -1,7 +1,7 @@
 // 夜の公民館：まっすぐな廊下が2本
 const ZO=-18,Z2=ZO+2.6,PI=Math.PI;
 export default {
- ZO,split:-9,wall:'board',ceil:'board',floor:'check',books:['lib'],
+ ZO,fav:'kabe',split:-9,wall:'board',ceil:'board',floor:'check',books:['lib'],
  rooms:{
   corr:{n:'1階廊下',hub:1,rs:[[0,0,13,2.6],[13,0,24,2.6]]},hall:{n:'大ホール',r:[0,-7,8,0],tint:0xe6d2ac},office:{n:'事務室',r:[8,-5,14,0],pp:20},store:{n:'倉庫',r:[14,-5,20,0]},st1:{n:'階段',st:1,r:[20,-5,24,0]},
   wa:{n:'和室',r:[.6,2.6,6.4,7.2],fl:'tat'},entry:{n:'玄関ホール',r:[7,2.6,13,7.2]},kitchen:{n:'給湯室',r:[14,2.6,17.5,6.6],tint:0xd8d8d0},wc:{n:'トイレ',r:[18.4,2.6,22.4,6.6],tint:0xc9d6d6},

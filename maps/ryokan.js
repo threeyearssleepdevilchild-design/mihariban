@@ -1,7 +1,7 @@
 // 旅館「月影荘」：中庭を囲む、ぐるりとつながった廊下
 const ZO=-24,PI=Math.PI;
 export default {
- ZO,split:-15,wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
+ ZO,fav:'hibi',split:-15,wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
  rooms:{
   corr:{n:'回り廊下',hub:1,rs:[[6,-5,16,-3],[14,-3,16,1],[6,1,16,3],[6,-3,8,1]]},
   naka:{n:'中庭',r:[8,-3,14,1],fl:'conc',tint:0x6f7a5c,pp:0,bare:1},
