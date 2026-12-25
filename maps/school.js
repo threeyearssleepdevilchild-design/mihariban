@@ -2,10 +2,10 @@ import quest from './q_school.js';
 // 夜の小学校：長い廊下と、広い体育館
 const ZO=-21,PI=Math.PI;
 export default {
- quest, ZO,split:-11,wall:'school',ceil:'white',floor:'plank',wallLo:['#b0ab94','#6e5230','#3e2c18'],frame:0x5a4326,doorSt:'slide',doorC2:0x8a7450,doorC:0x6d563a,signBg:'#ddd8c4',exitC:0x5a6a62,books:['lib'],ambI:1.1,closetK:'metal',
+ quest, ZO,split:-11,look:{wall:'w_school',ceil:'c_school',transom:1,beams:2,trim:0x5a6058},wall:'school',ceil:'white',floor:'parq',wallLo:['#b0ab94','#6e5230','#3e2c18'],frame:0x5a4326,doorSt:'slide',doorC2:0x8a7450,doorC:0x6d563a,signBg:'#ddd8c4',exitC:0x5a6a62,books:['lib'],ambI:1.1,closetK:'metal',
  rooms:{
-  corr:{n:'1階廊下',hub:1,rs:[[0,0,14,3],[14,0,30,3],[-4,.4,0,2.6]]},gym:{n:'体育館',r:[-14,-5,-4,7],fl:'gym',pp:2},tai:{n:'体育倉庫',r:[-12,-9,-7,-5],fl:'conc',pp:2},
-  entry:{n:'昇降口',r:[10,3,18,8.5],fl:'conc'},hoken:{n:'保健室',r:[4,3,10,7.5],fl:'lino',pp:3},office:{n:'職員室',r:[18,3,26,8],fl:'lino',pp:30},store:{n:'機械室',r:[26,3,30,7],fl:'conc'},
+  corr:{n:'1階廊下',hub:1,rs:[[0,0,14,3],[14,0,30,3],[-4,.4,0,2.6]]},gym:{n:'体育館',h:6,r:[-14,-5,-4,7],fl:'gym',pp:2},tai:{n:'体育倉庫',r:[-12,-9,-7,-5],fl:'conc',pp:2},
+  entry:{n:'昇降口',h:3.4,r:[10,3,18,8.5],fl:'conc'},hoken:{n:'保健室',r:[4,3,10,7.5],fl:'lino',pp:3},office:{n:'職員室',r:[18,3,26,8],fl:'lino',pp:30},store:{n:'機械室',r:[26,3,30,7],fl:'conc'},
   c11:{n:'1年1組',r:[0,-6,7,0],pp:14},c12:{n:'1年2組',r:[7,-6,14,0],pp:12},kou:{n:'校長室',r:[14,-5,18.5,0],fl:'carpet'},st1:{n:'階段',st:1,r:[18.5,-5,22.5,0],fl:'lino'},wc:{n:'トイレ',r:[22.5,-5,27,0],fl:'tile',pp:2},
   corr2:{n:'2階廊下',hub:1,rs:[[0,ZO,15,ZO+3],[15,ZO,30,ZO+3]]},lib:{n:'図書室',r:[0,ZO-6,8,ZO],pp:20},rika:{n:'理科室',r:[8,ZO-6,15,ZO],fl:'lino'},jun:{n:'準備室',r:[15,ZO-5,18.5,ZO],fl:'lino'},st2:{n:'階段',st:1,r:[18.5,ZO-5,22.5,ZO],fl:'lino'},c61:{n:'6年1組',r:[22.5,ZO-6,30,ZO],pp:14},
   mu:{n:'音楽室',r:[2,ZO+3,9,ZO+8],fl:'carpet',tint:0x9a9aa0},zu:{n:'図工室',r:[9,ZO+3,16,ZO+8],fl:'conc'},kasei:{n:'家庭科室',r:[16,ZO+3,23,ZO+8],fl:'lino'},kyo:{n:'教材室',r:[24,ZO+3,29,ZO+7]}},

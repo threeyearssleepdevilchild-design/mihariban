@@ -2,12 +2,12 @@ import quest from './q_ryokan.js';
 // 旅館「月影荘」：中庭を囲む、ぐるりとつながった廊下
 const ZO=-24,PI=Math.PI;
 export default {
- quest, ZO,fav:'hibi',split:-15,wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
+ quest, ZO,fav:'hibi',split:-15,look:{wall:'w_ryokan',ceil:'c_ryokan',battens:.45,ranma:1},wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
  rooms:{
   corr:{n:'回り廊下',hub:1,rs:[[6,-5,16,-3],[14,-3,16,1],[6,1,16,3],[6,-3,8,1]]},
-  naka:{n:'中庭',r:[8,-3,14,1],fl:'conc',tint:0x6f7a5c,pp:0,bare:1},
-  entry:{n:'玄関',r:[7,3,13,8]},office:{n:'帳場',r:[13,3,18,7.5],fl:'tat',pp:16},hall:{n:'宴会場',r:[-2,-5,6,3],fl:'tat'},kitchen:{n:'板場',r:[16,-5,21,0],fl:'tile'},
-  bath:{n:'大浴場',r:[14,-11,21,-5],fl:'tile',pp:0},store:{n:'配電室',r:[9,-9,14,-5],fl:'conc'},wc:{n:'厠',r:[4.5,-9,9,-5],fl:'tile'},st1:{n:'階段',st:1,r:[16,0,21,3]},
+  naka:{n:'中庭',h:5,r:[8,-3,14,1],fl:'conc',tint:0x6f7a5c,pp:0,bare:1},
+  entry:{n:'玄関',h:3.6,r:[7,3,13,8]},office:{n:'帳場',r:[13,3,18,7.5],fl:'tat',pp:16},hall:{n:'宴会場',h:3.5,r:[-2,-5,6,3],fl:'tat'},kitchen:{n:'板場',r:[16,-5,21,0],fl:'tile'},
+  bath:{n:'大浴場',h:4.2,r:[14,-11,21,-5],fl:'tile',pp:0},store:{n:'配電室',r:[9,-9,14,-5],fl:'conc'},wc:{n:'厠',r:[4.5,-9,9,-5],fl:'tile'},st1:{n:'階段',st:1,r:[16,0,21,3]},
   corr2:{n:'2階廊下',hub:1,rs:[[4,ZO-1,11,ZO+1],[11,ZO-1,18,ZO+1],[4,ZO-7,6,ZO-1],[16,ZO+1,18,ZO+6]]},
   matsu:{n:'松の間',r:[6,ZO-6,11,ZO-1],fl:'tat'},take:{n:'竹の間',r:[11,ZO-6,16,ZO-1],fl:'tat'},ume:{n:'梅の間',r:[4,ZO+1,10,ZO+6],fl:'tat'},okami:{n:'女将の部屋',r:[10,ZO+1,16,ZO+6],fl:'tat'},
   futon:{n:'布団部屋',r:[0,ZO-7,4,ZO-2]},doll:{n:'人形の間',r:[-2,ZO-2,4,ZO+3],fl:'tat'},st2:{n:'階段',st:1,r:[18,ZO-2,23,ZO+1]},hai:{n:'配膳室',r:[18,ZO+1,22,ZO+6]}},

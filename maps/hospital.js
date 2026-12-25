@@ -2,13 +2,13 @@ import quest from './q_hospital.js';
 // 廃病院：3つに分かれた廊下と、地下の霊安室
 const ZO=-26,PI=Math.PI;
 export default {
- quest, ZO,fav:'hara',split:-16,under:1,wall:'hosp',closetK:'metal',ceil:'white',floor:'lino',wallLo:['#a3a898','#4f6f62','#26302a'],frame:0x59625c,doorSt:'slide',doorC2:0x7f8f84,doorC:0x6a746c,signBg:'#c9d2c8',signFg:'#1b2a24',exitC:0x44585a,books:['karte'],ambI:1.1,
+ quest, ZO,fav:'hara',split:-16,under:1,look:{wall:'w_hosp',ceil:'c_hosp',wall2:'w_conc',ceil2:'c_aqua',rail:2,trim:0x4a6a5e},wall:'hosp',closetK:'metal',ceil:'white',floor:'lino',wallLo:['#a3a898','#4f6f62','#26302a'],frame:0x59625c,doorSt:'slide',doorC2:0x7f8f84,doorC:0x6a746c,signBg:'#c9d2c8',signFg:'#1b2a24',exitC:0x44585a,books:['karte'],ambI:1.1,
  rooms:{
   corr:{n:'1階廊下',hub:1,rs:[[0,0,9,2.6],[9,0,11.6,2.6],[11.6,0,24,2.6],[9,-9,11.6,0]]},
-  entry:{n:'待合室',r:[6,2.6,14,8]},office:{n:'受付',r:[14,2.6,19,7],pp:22},sin1:{n:'診察室1',r:[0,-5,4.5,0]},sin2:{n:'診察室2',r:[4.5,-5,9,0]},yaku:{n:'薬局',r:[11.6,-4.5,16,0]},ray:{n:'レントゲン室',r:[16,-5,20,0],pp:2},wc:{n:'トイレ',r:[1,2.6,6,6.6],fl:'tile',pp:2},
+  entry:{n:'待合室',h:3.8,r:[6,2.6,14,8]},office:{n:'受付',r:[14,2.6,19,7],pp:22},sin1:{n:'診察室1',r:[0,-5,4.5,0]},sin2:{n:'診察室2',r:[4.5,-5,9,0]},yaku:{n:'薬局',r:[11.6,-4.5,16,0]},ray:{n:'レントゲン室',r:[16,-5,20,0],pp:2},wc:{n:'トイレ',r:[1,2.6,6,6.6],fl:'tile',pp:2},
   ope:{n:'手術室',r:[3,-11,9,-5],fl:'tile',pp:0},store:{n:'配電室',r:[11.6,-9,16,-4.5],fl:'conc'},ward:{n:'病室',r:[19,2.6,24,8]},ev1:{n:'エレベーター',st:1,r:[20,-4,24,0],fl:'conc',pp:0},st1:{n:'階段',st:1,r:[9,-13,13,-9],fl:'conc'},
   corr2:{n:'地下廊下',hub:1,rs:[[2,ZO,12,ZO+2.4],[12,ZO,22,ZO+2.4],[2,ZO-7,4,ZO]],fl:'conc'},
-  rei:{n:'霊安室',r:[4,ZO-6,11,ZO],fl:'tile',pp:0},kai:{n:'解剖室',r:[11,ZO-6,16,ZO],fl:'tile',pp:4},boi:{n:'ボイラー室',r:[16,ZO-5,22,ZO],fl:'conc'},karte:{n:'カルテ庫',r:[5,ZO+2.4,12,ZO+7],pp:26},sen:{n:'洗濯室',r:[12,ZO+2.4,20,ZO+6.5]},kaku:{n:'隔離室',r:[-3.5,ZO-3,2,ZO+2.4]},ev2:{n:'エレベーター',st:1,r:[22,ZO-1,26,ZO+3],fl:'conc',pp:0},st2:{n:'階段',st:1,r:[-2,ZO-7,2,ZO-3],fl:'conc'}},
+  rei:{n:'霊安室',r:[4,ZO-6,11,ZO],fl:'tile',pp:0},kai:{n:'解剖室',r:[11,ZO-6,16,ZO],fl:'tile',pp:4},boi:{n:'ボイラー室',h:4.2,r:[16,ZO-5,22,ZO],fl:'conc'},karte:{n:'カルテ庫',r:[5,ZO+2.4,12,ZO+7],pp:26},sen:{n:'洗濯室',r:[12,ZO+2.4,20,ZO+6.5]},kaku:{n:'隔離室',r:[-3.5,ZO-3,2,ZO+2.4]},ev2:{n:'エレベーター',st:1,r:[22,ZO-1,26,ZO+3],fl:'conc',pp:0},st2:{n:'階段',st:1,r:[-2,ZO-7,2,ZO-3],fl:'conc'}},
  doors:[{x:10,z:2.6},{x:16.5,z:2.6},{x:14,z:5,ax:'x'},{x:2.3,z:0},{x:6.8,z:0},{x:4.5,z:-2.6,ax:'x'},{x:13.8,z:0},{x:18,z:0},{x:3.5,z:2.6},{x:9,z:-7.5,ax:'x',lk:'lev'},{x:11.6,z:-6.8,ax:'x',lk:'key',st:'steel'},{x:21.5,z:2.6},{x:22,z:0,st:'steel'},{x:10.3,z:-9,st:'steel'},
   {x:8,z:ZO,lk:'sw',st:'steel'},{x:13.5,z:ZO},{x:19,z:ZO,st:'steel'},{x:8.5,z:ZO+2.4},{x:16,z:ZO+2.4},{x:2,z:ZO+1.2,ax:'x',st:'steel'},{x:22,z:ZO+1.2,ax:'x',st:'steel'},{x:2,z:ZO-4.8,ax:'x',st:'steel'}],
  shut:[[11.6,1.3],[12,ZO+1.2]],

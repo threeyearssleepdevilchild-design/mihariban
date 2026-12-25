@@ -4,10 +4,10 @@ const ZO=-27,PI=Math.PI;
 const tankFx={fish:[],fig:[],ray:[]};
 export default {
  tankFx,
- quest, ZO,split:-16.5,wall:'aqua',ceil:'dark',floor:'navy',wallLo:['#1f3347','#122230','#0a141d'],frame:0x22303a,doorSt:'steel',signBg:'#0f3a55',signFg:'#d6f1ff',exitC:0x2a4552,closetK:'metal',ambC:0x7fb0dc,ambI:1.35,
+ quest, ZO,split:-16.5,look:{wall:'w_aqua',ceil:'c_aqua',strip:0x1c6f9c,beams:2,trim:0x10181e},wall:'aqua',ceil:'dark',floor:'navy',wallLo:['#1f3347','#122230','#0a141d'],frame:0x22303a,doorSt:'steel',signBg:'#0f3a55',signFg:'#d6f1ff',exitC:0x2a4552,closetK:'metal',ambC:0x7fb0dc,ambI:1.35,
  rooms:{
-  corr:{n:'順路',hub:1,rs:[[5,-9,17,-7],[15,-7,17,-1],[5,-1,17,1],[5,-7,7,-1]],pp:4},tank:{n:'大水槽',r:[7,-7,15,-1],glass:1,fl:'conc',tint:0x7f9aa0,pp:0},
-  entry:{n:'エントランス',r:[7,1,15,7],pp:10},shop:{n:'売店',r:[15,1,20.5,6.5],pp:8},kura:{n:'クラゲ館',r:[-1,-9,5,-4],pp:0},touch:{n:'ふれあい磯',r:[-1,-4,5,1],fl:'tile',pp:2},deep:{n:'深海の部屋',r:[17,-9,23,-4],pp:0},st1:{n:'階段',st:1,r:[17,-4,22,0],fl:'conc'},wc:{n:'トイレ',r:[2,1,7,5.4],fl:'tile',pp:2},
+  corr:{n:'順路',h:4.2,hub:1,rs:[[5,-9,17,-7],[15,-7,17,-1],[5,-1,17,1],[5,-7,7,-1]],pp:4},tank:{n:'大水槽',h:4.2,r:[7,-7,15,-1],glass:1,fl:'conc',tint:0x7f9aa0,pp:0},
+  entry:{n:'エントランス',h:4.2,r:[7,1,15,7],pp:10},shop:{n:'売店',r:[15,1,20.5,6.5],pp:8},kura:{n:'クラゲ館',r:[-1,-9,5,-4],pp:0},touch:{n:'ふれあい磯',r:[-1,-4,5,1],fl:'tile',pp:2},deep:{n:'深海の部屋',r:[17,-9,23,-4],pp:0},st1:{n:'階段',st:1,r:[17,-4,22,0],fl:'conc'},wc:{n:'トイレ',r:[2,1,7,5.4],fl:'tile',pp:2},
   store:{n:'機械室',r:[9,-13.5,15,-9],fl:'conc'},shiiku:{n:'飼育員室',r:[15,-13.5,20.5,-9],fl:'lino',pp:14},
   corr2:{n:'2階通路',hub:1,rs:[[5,ZO,11,ZO+2.4],[11,ZO,17,ZO+2.4],[5,ZO-6,7,ZO],[15,ZO-6,17,ZO]],pp:4},pool:{n:'水槽の上',r:[7,ZO-6,15,ZO],fl:'conc',nofloor:1},
   hyo:{n:'標本室',r:[-1,ZO-6,5,ZO-1],pp:4},ike:{n:'繁殖室',r:[-1,ZO-1,5,ZO+4],fl:'tile',pp:2},jimu:{n:'事務所',r:[4,ZO+2.4,11,ZO+7],fl:'lino',pp:22},cafe:{n:'カフェ',r:[11,ZO+2.4,18,ZO+7]},st2:{n:'階段',st:1,r:[17,ZO-4,22,ZO],fl:'conc'},esa:{n:'調餌室',r:[17,ZO-9,22,ZO-4],fl:'tile',pp:2}},
@@ -29,7 +29,7 @@ export default {
   const P=(g,m,x,y,z,s=[1,1,1])=>{const q=new THREE.Mesh(g,m);q.position.set(x,y,z);q.scale.set(...s);K.P.add(q);return q;};
   on(0);
   // 大水槽の底：岩と沈んだもの
-  const ico=new THREE.IcosahedronGeometry(1,1);for(const[x,z,a,b,c]of[[9,-5.4,1.2,.7,.9],[10.1,-4.9,.7,.45,.6],[13.2,-2.6,1.1,.85,.8],[12.4,-2.1,.6,.4,.5],[13.6,-5.8,.8,.5,.6],[8.6,-2.2,.6,.35,.5]])P(ico,rock,x,.1,z,[a,b,c]);for(const[x,z]of[[8.2,-6.8],[11,-6.85],[13.8,-6.8],[8.2,-1.2],[11,-1.15],[13.8,-1.2]])box(1.6,.05,.12,x,2.5,z,glow);
+  const ico=new THREE.IcosahedronGeometry(1,1);for(const[x,z,a,b,c]of[[9,-5.4,1.2,.7,.9],[10.1,-4.9,.7,.45,.6],[13.2,-2.6,1.1,.85,.8],[12.4,-2.1,.6,.4,.5],[13.6,-5.8,.8,.5,.6],[8.6,-2.2,.6,.35,.5]])P(ico,rock,x,.1,z,[a,b,c]);for(const[x,z]of[[8.2,-6.8],[11,-6.85],[13.8,-6.8],[8.2,-1.2],[11,-1.15],[13.8,-1.2]])box(1.6,.05,.12,x,4.0,z,glow);
   // エントランス：受付と発券機、アシカの看板
   box(2.6,1.05,.7,8.9,.52,5.8,wh,true);chair(8.6,6.5);for(const x of[13.6,14.4])box(.55,1.7,.5,x,.85,1.45,st,true);for(const z of[2.6,4.0])for(const x of[10,12])box(.07,.95,.07,x,.47,z,st,true);for(const x of[10,12])box(.03,.04,1.4,x,.9,3.3,red);
   // 売店：棚に並んだぬいぐるみ
@@ -72,12 +72,12 @@ export default {
   plane2(.7,.7,palmM,9.4,1.4,-1.05,0);plane2(.7,.7,palmM,12.6,1.55,-6.95,PI);plane2(.7,.7,palmM,7.05,1.3,-4,-PI/2);
   // 水の中の光の筋と泡
   const shT=tx(cv(128,(g,n)=>{const q=g.createLinearGradient(0,0,0,n);q.addColorStop(0,'rgba(120,215,255,.55)');q.addColorStop(1,'rgba(40,120,190,0)');g.fillStyle=q;g.beginPath();g.moveTo(n*.38,0);g.lineTo(n*.62,0);g.lineTo(n,n);g.lineTo(0,n);g.fill();}),true,false),shM=new THREE.MeshBasicMaterial({map:shT,transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending});
-  for(const[x,z]of[[8.6,-5.6],[10.2,-3.2],[11.4,-5.0],[12.8,-3.6],[14,-5.2],[9.2,-1.9]])for(const r of[0,PI/2])tankFx.ray.push(plane2(1.6,2.5,shM,x,1.3,z,r+.3));
+  for(const[x,z]of[[8.6,-5.6],[10.2,-3.2],[11.4,-5.0],[12.8,-3.6],[14,-5.2],[9.2,-1.9]])for(const r of[0,PI/2])tankFx.ray.push(plane2(2.0,4,shM,x,2.05,z,r+.3));
   // 海藻
   const wd=[S({color:0x1f4a34}),S({color:0x31552a})];for(let i=0;i<34;i++){const x=7.6+((i*37)%70)/10,z=-6.6+((i*53)%50)/10,h=.7+((i*29)%10)/9,q=[];for(let k=0;k<6;k++)q.push(new THREE.Vector3(Math.sin(k*1.1+i)*.08*k/2,h*k/5,Math.cos(k*1.3+i*2)*.08*k/2));put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q),10,.018,4),wd[i%2],x,0,z,0,0,0,1.6,1,.5);}
   // 魚（腹を見せて浮いているものもいる）
   const fishG=(()=>{const g=new THREE.SphereGeometry(1,14,10),v=g.attributes.position;for(let i=0;i<v.count;i++){let x=v.getX(i),y=v.getY(i),z=v.getZ(i);if(x>.45){const t=(x-.45)/.55;y*=mix(1,1.5,t*t);z*=1-t*.9;}v.setXYZ(i,x,y,z);}g.computeVertexNormals();return g;})(),fm=[S({color:0x6f8792,roughness:.25,metalness:.4}),S({color:0x8a5a3a,roughness:.3}),S({color:0x4a5f6c,roughness:.25,metalness:.5})];
-  for(let i=0;i<22;i++){const x=8+((i*41)%64)/10,z=-6.3+((i*23)%48)/10,d=i%5===0,y=d?2.42:.9+((i*17)%13)/10,s=.13+((i*7)%6)/30;{const f=put(fishG,fm[i%3],x,y,z,d?PI:0,i*1.3,0,s,s*.42,s*.18);Object.assign(f.userData,{keep:1,y0:y,r0:d?PI:0});f.material=fm[i%3];tankFx.fish.push(f);}}
+  for(let i=0;i<22;i++){const x=8+((i*41)%64)/10,z=-6.3+((i*23)%48)/10,d=i%5===0,y=d?3.9:.9+((i*17)%13)/5,s=.13+((i*7)%6)/30;{const f=put(fishG,fm[i%3],x,y,z,d?PI:0,i*1.3,0,s,s*.42,s*.18);Object.assign(f.userData,{keep:1,y0:y,r0:d?PI:0});f.material=fm[i%3];tankFx.fish.push(f);}}
   // 大水槽の底に立っている、髪の長い影
   {const P0=put0=>(...a)=>{const m=put0(...a);m.userData.keep=1;tankFx.fig.push(m);return m;};((put)=>{const x=11.6,z=-4.1,hm=S({color:0x07090b,roughness:.5});const g=new THREE.CylinderGeometry(.13,.34,1.35,36,10,true),v=g.attributes.position;for(let i=0;i<v.count;i++){const a=Math.atan2(v.getZ(i),v.getX(i)),t=.5-v.getY(i)/1.35;v.setX(i,v.getX(i)*(1+.16*t*Math.sin(a*6+t*5)));v.setZ(i,v.getZ(i)*(1+.16*t*Math.sin(a*6+t*5)));}g.computeVertexNormals();put(g,S({color:0x8fa3a6,roughness:.9,side:THREE.DoubleSide}),x,.72,z);put(new THREE.SphereGeometry(.13,20,16),S({color:0x9fb0ae,roughness:.4}),x,1.52,z,0,0,0,.9,1.2,.95);for(let k=0;k<30;k++){const a=k/30*6.283,q=[new THREE.Vector3(Math.cos(a)*.04,1.66,Math.sin(a)*.04)];for(let j=1;j<7;j++)q.push(new THREE.Vector3(Math.cos(a)*(.12+.045*j+.05*Math.sin(j+k)),1.62+.1*Math.sin(j*.9+k)+.055*j,Math.sin(a)*(.12+.045*j+.05*Math.cos(j*1.3+k))));put(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q),12,.012,4),hm,x,0,z);}for(const s of[-1,1])put(new THREE.SphereGeometry(.022,10,8),black,x+s*.045,1.53,z+.115);for(const s of[-1,1])put(new THREE.CapsuleGeometry(.025,.6,4,8),S({color:0x9fb0ae,roughness:.5}),x+s*.23,1.05,z+.05,-.15,0,s*.2);})(P0(put));}
   // クラゲ
