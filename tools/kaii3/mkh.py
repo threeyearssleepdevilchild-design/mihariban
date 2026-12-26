@@ -30,6 +30,8 @@ def build(name,sp):
     if 'pre' in sp:V=sp['pre'](V)
     V=repose(V,sp.get('st',{}),sp.get('rt',{}))
     if 'post' in sp:V=sp['post'](V)
+    # 口の内側が、こけた頬を突き抜けないように細くする
+    cT=BS['T'][TB].mean(1);im_=np.setdiff1d(np.unique(FB[(cT[:,0]>.74)&(cT[:,1]<.14)]),np.unique(FB[~((cT[:,0]>.74)&(cT[:,1]<.14))]));V[im_,0]*=1-.45*ss(.16,.4,abs(V[im_,0]))
     if sp.get('big'):
         H0=joint(V,'head','head');V=V+(V-H0)*((sp['big']-1)*np.clip(W1[:,1]+W1[:,2],0,1)**1.5)[:,None]
     V[:,1]-=V[FB.max() and np.unique(FB)][:,1].min();sc=sp.get('scale',1.)*.1
@@ -75,7 +77,7 @@ def build(name,sp):
     # --- 皮膚 ---
     hide=sp.get('hide');keep=np.ones(len(FB),bool)
     Tn=BS['T'].copy();cen=Tn[TB].mean(1);hd=(cen[:,0]>.63)&(cen[:,1]>.139)
-    A=ao(V,N,V,tri(FB),sp.get('aon',64));A=np.clip(A*1.12,0,1)
+    A=ao(V,N,V,tri(FB[~((cT[:,0]>.74)&(cT[:,1]<.14))]),sp.get('aon',64));A=np.clip(A*1.12,0,1)
     # 口の中は暗く
     mesh=[]
     jw=dict(eye=[J['eye.L'][0],J['eye.R'][0]],mouth=(J['oris05'][1]+J['oris01'][1])/2 if 'oris05' in J else J['jaw'][1])
