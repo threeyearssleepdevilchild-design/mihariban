@@ -16,3 +16,5 @@
 - Creaking pier / morosopher / http://www.freesound.org/people/morosopher/sounds/191497/
 
 roar / drag / bone / chase は tools/mkrage.py で、上の CC0 音源と合成音から作成。
+
+dread は tools/mkdread.py で、合成音と上の piano から作成（ふだんの曲）。
