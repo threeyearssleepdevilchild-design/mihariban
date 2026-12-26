@@ -1,0 +1,12 @@
+// 人体の骨組みつきモデルを読む
+function hmLoad(k,base,THREE,std,onload){const G={g:new THREE.Group(),ok:false,p:{},b:{},mats:[],mv:0,hm:1,m:{}};G.g.visible=false;G.g.userData.rig=1;
+ fetch(base+k+'.hb').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).then(async buf=>{const hl=new DataView(buf).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),o0=4+hl;
+  const tl=new THREE.TextureLoader(),tex=(n,c)=>tl.loadAsync(base+k+'_'+n+'.webp').then(t=>{if(c)t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;});const[hc,hn,bc,bn]=await Promise.all([tex('head_c',1),tex('head_n'),tex('body_c',1),tex('body_n')]);
+  const V=a=>new THREE.Vector3(...a),Q=a=>new THREE.Quaternion(...a),bones=[],inv=[];H.b.forEach(([n,p,lp,lq,wp,wq])=>{const b=new THREE.Bone();b.position.copy(V(lp));b.quaternion.copy(Q(lq));b.userData.q=b.quaternion.clone();b.userData.p=b.position.clone();(p<0?G.g:bones[p]).add(b);bones.push(b);inv.push(new THREE.Matrix4().compose(V(wp),Q(wq),V([1,1,1])).invert());G.b[n]=b;if(p<0)G.p[n]=b;});
+  const sk=new THREE.Skeleton(bones,inv);G.sk=sk;
+  for(const h of H.p){const g=new THREE.BufferGeometry(),n=h.n,at=(T,o,c)=>new T(buf,o0+o,c),p=at(Int16Array,h.p,n*3),f=new Float32Array(n*3);for(let i=0;i<n*3;i++)f[i]=p[i]/1e4;
+   g.setAttribute('position',new THREE.BufferAttribute(f,3));g.setAttribute('normal',new THREE.BufferAttribute(at(Int8Array,h.N,n*4),4,true));g.setAttribute('skinIndex',new THREE.BufferAttribute(at(Uint8Array,h.j,n*4),4));g.setAttribute('skinWeight',new THREE.BufferAttribute(at(Uint8Array,h.w,n*4),4,true));
+   if(h.u!==undefined)g.setAttribute('uv',new THREE.BufferAttribute(at(Uint16Array,h.u,n*2),2,true));if(h.c!==undefined){const c=at(Uint8Array,h.c,n*4),cf=new Float32Array(n*3);for(let i=0;i<n;i++)for(let j=0;j<3;j++)cf[i*3+j]=(c[i*4+j]/255)**2;g.setAttribute('color',new THREE.BufferAttribute(cf,3));}
+   g.setIndex(new THREE.BufferAttribute(at(Uint16Array,h.f,h.i),1));const m=h.m,hd=m==='head',mt=std(m==='head'||m==='body'?{map:hd?hc:bc,normalMap:hd?hn:bn,skin:1}:m==='cloth'?{cloth:1,vertexColors:true}:m==='hair'?{hair:1,vertexColors:true}:{vertexColors:true,roughness:.16,bits:1});
+   mt.userData.c=mt.color.clone();G.mats.push(mt);const q=new THREE.SkinnedMesh(g,mt);q.bind(sk,new THREE.Matrix4());q.bindMode='attached';q.frustumCulled=false;q.castShadow=m!=='bits';q.receiveShadow=true;q.userData.keep=1;G.m[m]=q;G.g.add(q);}
+  G.D=H.d;G.jw=H.j;G.ok=true;onload&&onload(G);}).catch(e=>console.warn('hm',k,e&&(e.message||e)));return G;}

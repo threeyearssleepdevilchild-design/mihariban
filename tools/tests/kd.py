@@ -5,7 +5,7 @@ with sync_playwright() as p:
     b=launch(p)
     for K in ks:
         fs=[];g=page(b,800,520,q=f'?k=0&m=hospital&o={K}');start(g);J=g.evaluate;g.wait_for_timeout(2500)
-        J("proto.setL(2);proto.TUNE.firstMove=1e9;proto.jp.t=1e9;for(const i of ['msg','top','guide','hint','act','goal'])document.getElementById(i).style.display='none'")
+        J("proto.setL(2);proto.TUNE.firstMove=1e9;proto.jp.t=1e9;proto.rigLoad(proto.KD[%d].k);for(const i of ['msg','top','guide','hint','act','goal'])document.getElementById(i).style.display='none'"%K);g.wait_for_function(f'proto.rigs[proto.KD[{K}].k].ok')
         def snap(n):
             f=f'/tmp/h/k{K}_{len(fs)}.png';g.screenshot(path=f);fs.append(f)
         for md,rg,roar,d,xx,sp in(('roam',0,0,3,0,.03),('search',0,0,2.6,0,.02),('chase',0,0,2.6,0,.07),('roam',0,0,2.6,1,.001),('chase',20,0,2.8,0,.12),('search',9,9,2.8,0,0)):

@@ -29,3 +29,5 @@ jump / laugh / laugh2 / giggle / click / whisper / slam / clack / roll / wheel /
 - Between two wagons on a train in Argentina / felix.blume / http://www.freesound.org/people/felix.blume/sounds/165791/
 - Drink Pouring.wav / antwash / http://www.freesound.org/people/antwash/sounds/118559/
 - Bassdrum_Shell_Ticks.aif / RutgerMuller / http://www.freesound.org/people/RutgerMuller/sounds/103995/
+
+- jump2〜4・knock・breath・thud・sob・riser は tools/mkfear.py で作成（素材は上と同じ CC0 録音と合成音）
