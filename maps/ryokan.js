@@ -3,15 +3,15 @@ import quest from './q_ryokan.js';
 const ZO=-24,PI=Math.PI;
 export default {
  props:[['ttall',7.27,7.73,0],['vaseb',7.27,7.73,0.4,1,0.76],['bench',13.32,-4.67,3.1416],['bench',5.67,-29.42,1.5708],['ttall',16.24,-24.73,3.1416],['vasec',16.24,-24.73,0.4,1,0.76],['ttall',13.23,-18.27,0],['vasec',13.23,-18.27,0.4,1,0.76],['crate',3.46,-30.72,3.1416],['crate',21.72,-22.47,1.5708],['crate',11.86,-8.71,3.1416],['stool',19.83,-0.32,0],['stool',20.69,-7.73,1.5708],['ttall',-1.73,-1.13,-1.5708],['vaseb',-1.73,-1.13,0.4,1,0.76],['lampi',17.5,-8,0.7,0.8,'c'],['lampi',2,-1,0.7,0.62,'c'],['lampi',10,5.5,0.7,0.62,'c'],['lampi',11,-1,0.7,0.9,'c']],
- quest, ZO,fav:'hibi',split:-15,look:{wall:'w_ryokan',ceil:'c_ryokan',battens:.45,ranma:1},wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
+ quest, ZO,fav:'hibi',split:-15,look:{wall3:'w_conc',wall:'w_ryokan',ceil:'c_ryokan',battens:.45,ranma:1},wall:'ryokan',ceil:'wood',floor:'plank',wallLo:['#8d7d58','#3a2516','#24170c'],frame:0x2c1b10,posts:1,ambI:1.3,noPipe:1,doorSt:'shoji',signBg:'#2a1c10',signFg:'#d8c48e',signFont:'"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif',exitC:0x3a2a1c,
  rooms:{
   corr:{n:'回り廊下',hub:1,rs:[[6,-5,16,-3],[14,-3,16,1],[6,1,16,3],[6,-3,8,1]]},
-  naka:{n:'中庭',h:5,r:[8,-3,14,1],fl:'conc',tint:0x6f7a5c,pp:0,bare:1},
-  entry:{n:'玄関',h:3.6,r:[7,3,13,8]},office:{n:'帳場',r:[13,3,18,7.5],fl:'tat',pp:16},hall:{n:'宴会場',h:3.5,r:[-2,-5,6,3],fl:'tat'},kitchen:{n:'板場',r:[16,-5,21,0],fl:'tile'},
-  bath:{n:'大浴場',h:4.2,r:[14,-11,21,-5],fl:'tile',pp:0},store:{n:'配電室',r:[9,-9,14,-5],fl:'conc'},wc:{n:'厠',r:[4.5,-9,9,-5],fl:'tile'},st1:{n:'階段',st:1,r:[16,0,21,3]},
+  naka:{n:'中庭',h:5,r:[8,-3,14,1],fl:'conc',tint:0x6f7a5c,pp:0,bare:1,w:[1,0x8b8f7b,0x6a705a,0]},
+  entry:{n:'玄関',h:3.6,r:[7,3,13,8],w:[0,0xa6977f,0x5a3a24,0]},office:{n:'帳場',r:[13,3,18,7.5],fl:'tat',pp:16,w:[0,0xa0a088,0x4a3420,0]},hall:{n:'宴会場',h:3.5,r:[-2,-5,6,3],fl:'tat',w:[0,0xa88969,0x5a2a20,2]},kitchen:{n:'板場',r:[16,-5,21,0],fl:'tile',w:[1,0xb4b7b0,0xa4aca8,3]},
+  bath:{n:'大浴場',h:4.2,r:[14,-11,21,-5],fl:'tile',pp:0,w:[1,0x829996,0x6a8a88,3]},store:{n:'配電室',r:[9,-9,14,-5],fl:'conc',w:[1,0x938f8b,0x8a867e,0]},wc:{n:'厠',r:[4.5,-9,9,-5],fl:'tile',w:[1,0xa5b2ad,0x90a29c,3]},st1:{n:'階段',st:1,r:[16,0,21,3],w:[0,0x9d9585,0x4a3420,0]},
   corr2:{n:'2階廊下',hub:1,rs:[[4,ZO-1,11,ZO+1],[11,ZO-1,18,ZO+1],[4,ZO-7,6,ZO-1],[16,ZO+1,18,ZO+6]]},
-  matsu:{n:'松の間',r:[6,ZO-6,11,ZO-1],fl:'tat'},take:{n:'竹の間',r:[11,ZO-6,16,ZO-1],fl:'tat'},ume:{n:'梅の間',r:[4,ZO+1,10,ZO+6],fl:'tat'},okami:{n:'女将の部屋',r:[10,ZO+1,16,ZO+6],fl:'tat'},
-  futon:{n:'布団部屋',r:[0,ZO-7,4,ZO-2]},doll:{n:'人形の間',r:[-2,ZO-2,4,ZO+3],fl:'tat'},st2:{n:'階段',st:1,r:[18,ZO-2,23,ZO+1]},hai:{n:'配膳室',r:[18,ZO+1,22,ZO+6]}},
+  matsu:{n:'松の間',r:[6,ZO-6,11,ZO-1],fl:'tat',w:[0,0x89947c,0x4a3420,2]},take:{n:'竹の間',r:[11,ZO-6,16,ZO-1],fl:'tat',w:[0,0x969e72,0x4a3420,1]},ume:{n:'梅の間',r:[4,ZO+1,10,ZO+6],fl:'tat',w:[0,0xac8c90,0x4a2a24,4]},okami:{n:'女将の部屋',r:[10,ZO+1,16,ZO+6],fl:'tat',tint:0xd8c8c8,w:[0,0x90788b,0x3a2430,2]},
+  futon:{n:'布団部屋',r:[0,ZO-7,4,ZO-2],w:[1,0xa49987,0x8a7c68,0]},doll:{n:'人形の間',r:[-2,ZO-2,4,ZO+3],fl:'tat',tint:0xd0b8a8,w:[0,0x8b5851,0x3a1410,4]},st2:{n:'階段',st:1,r:[18,ZO-2,23,ZO+1],w:[0,0x9d9585,0x4a3420,0]},hai:{n:'配膳室',r:[18,ZO+1,22,ZO+6],w:[0,0x9aa09b,0x4a4a3c,0]}},
  doors:[{x:10,z:3},{x:15,z:3},{x:13,z:5.4,ax:'x'},{x:6,z:-4,ax:'x'},{x:6,z:2,ax:'x'},{x:16,z:-1,ax:'x',lk:'lev'},{x:15,z:-5},{x:11.5,z:-5,lk:'key',st:'wood'},{x:7.5,z:-5,st:'wood'},{x:16,z:2,ax:'x',st:'wood'},{x:11,z:1},{x:11,z:-3},
   {x:8.5,z:ZO-1},{x:13.5,z:ZO-1},{x:11,z:ZO-3.5,ax:'x'},{x:6,z:ZO+1},{x:13,z:ZO+1,lk:'sw'},{x:4,z:ZO-4.5,ax:'x',st:'wood'},{x:4,z:ZO,ax:'x'},{x:18,z:ZO,ax:'x',st:'wood'},{x:18,z:ZO+4,ax:'x',st:'wood'}],
  shut:[[15,1],[11,ZO]],

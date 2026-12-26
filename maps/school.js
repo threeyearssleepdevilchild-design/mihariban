@@ -3,13 +3,13 @@ import quest from './q_school.js';
 const ZO=-21,PI=Math.PI;
 export default {
  props:[['armc',14.46,-0.51,-1.5708],['tround',18.02,-0.53,1.5708],['plant',14.39,-1.3,-1.5708],['plant2',17.6,3.43,1.5708],['bench',-13.67,3.38,-1.5708],['bench',-11.36,-4.67,3.1416],['cratel',-11.69,-7.01,-1.5708],['plant',18.39,4.1,-1.5708],['tround',0.48,-25.29,-1.5708],['lounge',7.33,-22.33,1.5708],['stool',11.82,-26.69,3.1416],['stool',10.5,-26.69,3.1416],['stool',11.65,-13.31,0],['stool',13.33,-13.31,0],['stool',5.46,7.18,0],['bench',19.12,-20.67,3.1416],['crate',27.88,6.71,0],['lampi',-10.67,1,0.7,1.3,'c'],['lampi',-7.33,1,1.4,1.3,'c'],['lampi',14,5.75,0.7,0.6,'c']],
- quest, ZO,split:-11,look:{wall:'w_school',ceil:'c_school',transom:1,beams:2,trim:0x5a6058},wall:'school',ceil:'white',floor:'parq',wallLo:['#b0ab94','#6e5230','#3e2c18'],frame:0x5a4326,doorSt:'slide',doorC2:0x8a7450,doorC:0x6d563a,signBg:'#ddd8c4',exitC:0x5a6a62,books:['lib'],ambI:1.1,closetK:'metal',
+ quest, ZO,split:-11,look:{wall3:'w_conc',wall:'w_school',ceil:'c_school',transom:1,beams:2,trim:0x5a6058},wall:'school',ceil:'white',floor:'parq',wallLo:['#b0ab94','#6e5230','#3e2c18'],frame:0x5a4326,doorSt:'slide',doorC2:0x8a7450,doorC:0x6d563a,signBg:'#ddd8c4',exitC:0x5a6a62,books:['lib'],ambI:1.1,closetK:'metal',
  rooms:{
-  corr:{n:'1階廊下',hub:1,rs:[[0,0,14,3],[14,0,30,3],[-4,.4,0,2.6]]},gym:{n:'体育館',h:6,r:[-14,-5,-4,7],fl:'gym',pp:2},tai:{n:'体育倉庫',r:[-12,-9,-7,-5],fl:'conc',pp:2},
-  entry:{n:'昇降口',h:3.4,r:[10,3,18,8.5],fl:'conc'},hoken:{n:'保健室',r:[4,3,10,7.5],fl:'lino',pp:3},office:{n:'職員室',r:[18,3,26,8],fl:'lino',pp:30},store:{n:'機械室',r:[26,3,30,7],fl:'conc'},
-  c11:{n:'1年1組',r:[0,-6,7,0],pp:14},c12:{n:'1年2組',r:[7,-6,14,0],pp:12},kou:{n:'校長室',r:[14,-5,18.5,0],fl:'carpet'},st1:{n:'階段',st:1,r:[18.5,-5,22.5,0],fl:'lino'},wc:{n:'トイレ',r:[22.5,-5,27,0],fl:'tile',pp:2},
-  corr2:{n:'2階廊下',hub:1,rs:[[0,ZO,15,ZO+3],[15,ZO,30,ZO+3]]},lib:{n:'図書室',r:[0,ZO-6,8,ZO],pp:20},rika:{n:'理科室',r:[8,ZO-6,15,ZO],fl:'lino'},jun:{n:'準備室',r:[15,ZO-5,18.5,ZO],fl:'lino'},st2:{n:'階段',st:1,r:[18.5,ZO-5,22.5,ZO],fl:'lino'},c61:{n:'6年1組',r:[22.5,ZO-6,30,ZO],pp:14},
-  mu:{n:'音楽室',r:[2,ZO+3,9,ZO+8],fl:'carpet',tint:0x9a9aa0},zu:{n:'図工室',r:[9,ZO+3,16,ZO+8],fl:'conc'},kasei:{n:'家庭科室',r:[16,ZO+3,23,ZO+8],fl:'lino'},kyo:{n:'教材室',r:[24,ZO+3,29,ZO+7]}},
+  corr:{n:'1階廊下',hub:1,rs:[[0,0,14,3],[14,0,30,3],[-4,.4,0,2.6]]},gym:{n:'体育館',h:6,r:[-14,-5,-4,7],fl:'gym',pp:2,w:[0,0xab9e81,0xa88858,6]},tai:{n:'体育倉庫',r:[-12,-9,-7,-5],fl:'conc',pp:2,w:[1,0x9f9f99,0x8a8a80,0]},
+  entry:{n:'昇降口',h:3.4,r:[10,3,18,8.5],fl:'conc',w:[0,0xa8b2a8,0xa08c6c,0]},hoken:{n:'保健室',r:[4,3,10,7.5],fl:'lino',pp:3,tint:0xe0d8d0,w:[0,0xbdb0ad,0xb0a8a0,4]},office:{n:'職員室',r:[18,3,26,8],fl:'lino',pp:30,w:[0,0xa4aaa1,0x98886c,0]},store:{n:'機械室',r:[26,3,30,7],fl:'conc',w:[1,0x979791,0x848478,5]},
+  c11:{n:'1年1組',r:[0,-6,7,0],pp:14,w:[0,0xb4ae91,0xa88c60,0]},c12:{n:'1年2組',r:[7,-6,14,0],pp:12,w:[0,0x9baeb1,0x9c8a6c,0]},kou:{n:'校長室',r:[14,-5,18.5,0],fl:'carpet',w:[0,0x987a5f,0x6c4830,2]},st1:{n:'階段',st:1,r:[18.5,-5,22.5,0],fl:'lino',w:[0,0xa8aea1,0x8c9080,0]},wc:{n:'トイレ',r:[22.5,-5,27,0],fl:'tile',pp:2,w:[0,0xa8bec1,0xa8c4c4,3]},
+  corr2:{n:'2階廊下',hub:1,rs:[[0,ZO,15,ZO+3],[15,ZO,30,ZO+3]]},lib:{n:'図書室',r:[0,ZO-6,8,ZO],pp:20,tint:0xc8b090,w:[0,0x9e926e,0x8c6c44,1]},rika:{n:'理科室',r:[8,ZO-6,15,ZO],fl:'lino',tint:0xb8c8b0,w:[0,0x9db096,0x7c8468,0]},jun:{n:'準備室',r:[15,ZO-5,18.5,ZO],fl:'lino',w:[0,0xa3a39d,0x84786c,0]},st2:{n:'階段',st:1,r:[18.5,ZO-5,22.5,ZO],fl:'lino',w:[0,0xa8aea1,0x8c9080,0]},c61:{n:'6年1組',r:[22.5,ZO-6,30,ZO],pp:14,tint:0xb89c90,w:[0,0xa08d8d,0x7c5c50,0]},
+  mu:{n:'音楽室',r:[2,ZO+3,9,ZO+8],fl:'carpet',tint:0x9a9aa0,w:[0,0x86735d,0x6c5038,6]},zu:{n:'図工室',r:[9,ZO+3,16,ZO+8],fl:'conc',w:[0,0xb3a38d,0x988468,0]},kasei:{n:'家庭科室',r:[16,ZO+3,23,ZO+8],fl:'lino',tint:0xe0d0b0,w:[0,0xc1baa4,0xb4a890,1]},kyo:{n:'教材室',r:[24,ZO+3,29,ZO+7],w:[1,0x9e9b91,0x8c8474,0]}},
  doors:[{x:-4,z:1.5,ax:'x',room:'gym',st:'steel'},{x:-9.5,z:-5,lk:'lev'},{x:14,z:3},{x:7,z:3},{x:19.8,z:3},{x:24.2,z:3},{x:28,z:3,lk:'key',st:'steel'},{x:1.5,z:0},{x:5.5,z:0},{x:8.5,z:0},{x:12.5,z:0},{x:16.3,z:0,st:'wood'},{x:21.2,z:0,st:'steel'},{x:24.7,z:0},
   {x:2,z:ZO},{x:6,z:ZO},{x:11.5,z:ZO},{x:15,z:ZO-2.6,ax:'x',room:'jun',st:'wood'},{x:16.8,z:ZO,st:'wood'},{x:21.2,z:ZO,st:'steel'},{x:24,z:ZO},{x:28.5,z:ZO},{x:5.5,z:ZO+3,lk:'sw'},{x:12.5,z:ZO+3},{x:19.5,z:ZO+3},{x:26.5,z:ZO+3,st:'wood'}],
  shut:[[14,1.5],[15,ZO+1.5]],
@@ -75,7 +75,7 @@ export default {
   for(let k=0;k<7;k++)D(14,'s',1+k*.62,1.5+.12*Math.sin(k*3),-i,.42,.46,.1*Math.sin(k*5));D(9,'n',3.5,1.55,-5.86,.5,.95);D(7,'n',11.2,1.55,-5.86,.5,.95);D(12,'n',26.2,1.55,ZO-5.86,1.05);D(12,'n',27.2,1.6,ZO-5.86,.8);D(8,'w',30-i,1.4,ZO-3.4,.7,1.5);
   D(4,'f',-9,0,1,2);D(2,'f',-9,0,-1.2,1.0,2.4);D(2,'f',-9.2,0,-3.4,1.0,2.4,.1);D(3,'s',-9,1.4,-5-i-.0,1.2);D(0,'e',-14+i,1.4,-2.6,.4);D(11,'n',25.0,1.5,ZO+3+i,1.1);D(4,'f',11.3,0,ZO-1.1,1.1);D(3,'f',19.6,0,ZO+4.3,1.1);D(9,'s',19.5,1.5,ZO+8-i,.6,1.2);
   for(let k=0;k<4;k++)D(14,'s',9.6+k*1.55,1.62,ZO+8-i,.44,.48,.06*(k-2));D(12,'w',9-i,1.5,ZO+5,1.5);D(8,'n',24.2,1.5,-5+i,.6,1.3);},
- deco(K){const{THREE,put,S,bx1,cy,shroudAt,kimono,drape,doll,portrait,candle,litter,win,tube,exitSign,lamp,black,rust,clothM,redC,porc,gold,woodO,wax,basic,TX,mix,tx,cv,plane2}=K;
+ deco(K){const{THREE,put,S,bx1,cy,shroudAt,kimono,drape,doll,stPut,portrait,candle,litter,win,tube,exitSign,lamp,black,rust,clothM,redC,porc,gold,woodO,wax,basic,TX,mix,tx,cv,plane2}=K;
   litter(23,.03,.03);
   // 体育館の舞台幕と、整列した白い影
   drape(8.2,1.8,-9,1.7,5.42);for(let i=0;i<5;i++)for(let j=0;j<2;j++)if((i+j*2)%4!==1)shroudAt(-11.4+i*1.2,3.55-j*1.15-(j?0:0)+.6,PI,.72,.74);
@@ -86,7 +86,7 @@ export default {
   // ホルマリン漬けの瓶
   const gl=S({color:0xa8b46a,transparent:true,opacity:.35,roughness:.08}),fl=S({color:0xc9b79a,roughness:.4});for(let i=0;i<4;i++)for(let j=0;j<5;j++){if((i*3+j)%4===3)continue;const z=ZO-4.4+j*.58,y=.14+i*.56,a=put(cy(.1,.1,.3,18),gl,18.15,y+.15,z);a.userData.keep=1;put(cy(.103,.103,.03,18),black,18.15,y+.31,z);put(new THREE.SphereGeometry(.05,10,8),fl,18.15,y+.13,z,0,j,0,1,1.3,.8);put(new THREE.SphereGeometry(.03,10,8),fl,18.12,y+.2,z+.01);put(new THREE.SphereGeometry(.006,6,5),black,18.09,y+.205,z+.018);}
   // 石膏像：1つだけ、こちらを向いている
-  const bust=(x,z,r,c=0xb5b0a4)=>{const m=S({color:c,roughness:.7});put(new THREE.SphereGeometry(.11,24,18),m,x,1.36,z,0,r,0,1,1.3,1.1);put(cy(.055,.07,.14,14),m,x,1.2,z);put(new THREE.SphereGeometry(.2,20,12,0,7,0,PI/2),m,x,.96,z,0,r,0,1.15,.95,.75);put(new THREE.ConeGeometry(.02,.06,8),m,x-Math.sin(r)*-.12,1.36,z+Math.cos(r)*.12,-PI/2+.3,r,0);for(const s of[-1,1])put(new THREE.SphereGeometry(.017,8,6),black,x+Math.sin(r)*.108+Math.cos(r)*s*.04,1.4,z+Math.cos(r)*.108-Math.sin(r)*s*.04);};bust(9.6,ZO+7.4,2.4);bust(10.5,ZO+7.5,PI);
+  const bust=(x,z,r,c=0xb5b0a4)=>{const m=S({color:c,roughness:.7});put(bx1,m,x,.975,z,0,r,0,.2,.05,.2);put(cy(.05,.075,.07,20),m,x,1.03,z);stPut('hd',x,1.17,z,r+PI*0,1.45,0xd8d4c8);};bust(9.6,ZO+7.4,2.4);bust(10.5,ZO+7.5,PI);
   // 教室：机の上の花瓶、席に座る影
   put(cy(.035,.05,.16,14),porc,28.15,.78,ZO-4.62);for(let k=0;k<4;k++){put(cy(.004,.004,.24,5),S({color:0x3a4a24}),28.15+Math.sin(k*2)*.03,.95,ZO-4.62+Math.cos(k*2)*.03,Math.cos(k*2)*.25,0,-Math.sin(k*2)*.25);put(new THREE.SphereGeometry(.03,10,8),S({color:0xb9b3a0}),28.15+Math.sin(k*2)*.07,1.06,ZO-4.62+Math.cos(k*2)*.07);}lamp(28.1,1.4,ZO-4.3,0x9fb8e0,.7);
   shroudAt(5.7,-1.15,0,.78,.8);shroudAt(8.8,-1.7,0,.78,.8);

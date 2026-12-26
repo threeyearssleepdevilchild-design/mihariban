@@ -2,12 +2,12 @@
 const ZO=-18,Z2=ZO+2.6,PI=Math.PI;
 export default {
  props:[['plant',20.37,-17.61,3.1416],['armc',0.47,-21.59,-1.5708],['plant',8.39,-1.14,-1.5708],['crate',20.12,-14.87,1.5708],['crate',15.88,-4.71,3.1416],['cratel',7.69,-4.35,1.5708],['tside',10.07,-22.7,3.1416],['stool',14.31,2.92,3.1416]],
- ZO,fav:'kabe',split:-9,look:{wall:'w_komin',ceil:'c_komin'},wall:'board',ceil:'board',floor:'check',books:['lib'],
+ ZO,fav:'kabe',split:-9,look:{wall3:'w_conc',wall:'w_komin',ceil:'c_komin'},wall:'board',ceil:'board',floor:'check',books:['lib'],
  rooms:{
-  corr:{n:'1階廊下',hub:1,rs:[[0,0,13,2.6],[13,0,24,2.6]]},hall:{n:'大ホール',r:[0,-7,8,0],tint:0xe6d2ac},office:{n:'事務室',r:[8,-5,14,0],pp:20},store:{n:'倉庫',r:[14,-5,20,0]},st1:{n:'階段',st:1,r:[20,-5,24,0]},
-  wa:{n:'和室',r:[.6,2.6,6.4,7.2],fl:'tat'},entry:{n:'玄関ホール',r:[7,2.6,13,7.2]},kitchen:{n:'給湯室',r:[14,2.6,17.5,6.6],tint:0xd8d8d0},wc:{n:'トイレ',r:[18.4,2.6,22.4,6.6],tint:0xc9d6d6},
-  corr2:{n:'2階廊下',hub:1,rs:[[0,ZO,13,Z2],[13,ZO,24,Z2]]},gal:{n:'ギャラリー',r:[0,ZO-7,8,ZO],nofloor:1},lib:{n:'図書室',r:[8,ZO-5,14,ZO],tint:0xe0c9a8,pp:20},mb:{n:'会議室B',r:[14,ZO-5,20,ZO]},st2:{n:'階段',st:1,r:[20,ZO-5,24,ZO]},
-  mu:{n:'音楽室',r:[.6,Z2,6.4,ZO+7.2],tint:0xc9b08c},ma:{n:'会議室A',r:[7,Z2,13,ZO+7.2]},sto:{n:'物置',r:[16.4,Z2,20.4,ZO+6.4]}},
+  corr:{n:'1階廊下',hub:1,rs:[[0,0,13,2.6],[13,0,24,2.6]]},hall:{n:'大ホール',r:[0,-7,8,0],fl:'gym',tint:0xc8b090,w:[0,0xb1997e,0x7c4a3a,2]},office:{n:'事務室',r:[8,-5,14,0],pp:20,fl:'lino',w:[0,0xa0ada1,0x8f8a72,0]},store:{n:'倉庫',r:[14,-5,20,0],fl:'conc',w:[1,0xa6a196,0x8a8272,0]},st1:{n:'階段',st:1,r:[20,-5,24,0],w:[0,0xb5ae98,0x8a7a60,5]},
+  wa:{n:'和室',r:[.6,2.6,6.4,7.2],fl:'tat',w:[0,0xbaa577,0x6a5238,0]},entry:{n:'玄関ホール',r:[7,2.6,13,7.2],fl:'check',w:[0,0xb2a68d,0x9a7a58,1]},kitchen:{n:'給湯室',r:[14,2.6,17.5,6.6],tint:0xd8d8d0,fl:'lino',w:[0,0xc7cac1,0xc8d0cc,3]},wc:{n:'トイレ',r:[18.4,2.6,22.4,6.6],tint:0xc9d6d6,fl:'tile',w:[0,0xa2bdba,0xa6c4c0,3]},
+  corr2:{n:'2階廊下',hub:1,rs:[[0,ZO,13,Z2],[13,ZO,24,Z2]]},gal:{n:'ギャラリー',r:[0,ZO-7,8,ZO],nofloor:1,w:[0,0x855d59,0x4a3230,2]},lib:{n:'図書室',r:[8,ZO-5,14,ZO],pp:20,fl:'carpet',tint:0x9ab08c,w:[0,0x89967b,0x6a5a44,1]},mb:{n:'会議室B',r:[14,ZO-5,20,ZO],fl:'lino',tint:0xc8b898,w:[0,0xa19b8b,0x8c7c68,0]},st2:{n:'階段',st:1,r:[20,ZO-5,24,ZO],w:[0,0xb5ae98,0x8a7a60,5]},
+  mu:{n:'音楽室',r:[.6,Z2,6.4,ZO+7.2],fl:'gym',tint:0xb89878,w:[0,0x998660,0x8a6a48,6]},ma:{n:'会議室A',r:[7,Z2,13,ZO+7.2],fl:'carpet',tint:0xa8a0b8,w:[0,0xa69b9c,0x74666a,4]},sto:{n:'物置',r:[16.4,Z2,20.4,ZO+6.4],fl:'conc',w:[1,0x998f82,0x7a7060,0]}},
  doors:[{x:4,z:0},{x:11,z:0},{x:17,z:0,lk:'key'},{x:10,z:2.6},{x:15.7,z:2.6,lk:'lev'},{x:22,z:0},{x:3.5,z:2.6},{x:20.4,z:2.6},
   {x:4,z:ZO},{x:11,z:ZO},{x:17,z:ZO},{x:22,z:ZO},{x:3.5,z:Z2,lk:'sw'},{x:10,z:Z2},{x:18.4,z:Z2}],
  shut:[[13,1.3],[13,ZO+1.3]],
