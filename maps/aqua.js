@@ -15,7 +15,7 @@ export default {
  doors:[{x:11,z:1},{x:15,z:4.6,ax:'x'},{x:16.2,z:1},{x:5,z:-6.4,ax:'x'},{x:5,z:-1.9,ax:'x'},{x:2,z:-4},{x:17,z:-6.2,ax:'x'},{x:17,z:-2,ax:'x'},{x:12,z:-9,lk:'key'},{x:16,z:-9,lk:'lev'},{x:6,z:1},
   {x:7,z:ZO-3,ax:'x',room:'pool'},{x:15,z:ZO-3,ax:'x',room:'pool'},{x:5,z:ZO-3.4,ax:'x',lk:'sw'},{x:5,z:ZO+1.2,ax:'x'},{x:8,z:ZO+2.4},{x:14.5,z:ZO+2.4},{x:17,z:ZO-2,ax:'x'},{x:17,z:ZO-5,ax:'x'}],
  shut:[[6,-1],[11,ZO+1.2]],
- links:[{ax:19.0,az:-2,bx:19.0,bz:ZO-2,t:2.6,oa:[18,-2,PI/2],ob:[18,ZO-2,PI/2]},{ax:22.1,az:-8.3,bx:12.6,bz:ZO-5.0,t:3.4,oa:[21.4,-7.7,PI*.75],ob:[12,ZO-4.9,PI/2],pa:[22.55,-8.55],pb:[12.6,ZO-5.6]}],
+ links:[{sa:[18.9,-2.98,1,0,3,1.8],sb:[18.9,ZO-2.98,1,0,3,1.8],ax:19.0,az:-2,bx:19.0,bz:ZO-2,t:2.6,oa:[18,-2,PI/2],ob:[18,ZO-2,PI/2]},{ax:22.1,az:-8.3,bx:12.6,bz:ZO-5.0,t:3.4,oa:[21.4,-7.7,PI*.75],ob:[12,ZO-4.9,PI/2],pa:[22.55,-8.55],pb:[12.6,ZO-5.6]}],
  exit:[11,6.9],breaker:[14.86,-11.4],memo:[18.2,.81,-12.0],score:{p:[1.6,1.02,ZO-3.2],at:[1.6,ZO-3.2]},
  nest:[20,-6.6],start:[[11,5.4,0],[13.4,ZO+3.9,PI*.75],[9.4,5.2,0],[14.6,ZO+4,PI*.75]],hello:['水族館のエントランス。自動扉が開かない','2階のカフェで目を覚ました。水の音がする'],ut:[2,ZO+.4],
  lit:['entry','shop','touch','corr2'],
@@ -43,7 +43,7 @@ export default {
   // 深海の部屋：壁に埋まった小窓の水槽、カニの標本
   for(const z of[-8.2,-6.6])box(.1,.8,1.1,17.08,1.4,z-.3,blk);box(1.5,.6,1.0,20.6,.3,-7.0,blk,true);for(const x of[18.6,20.4]){box(1.3,1,.12,x,1.4,-8.88,blk);box(1.1,.8,.02,x,1.4,-8.8,water);}hideBox('ロッカー',.7,1.0,22.6,-7.2,PI/2,0x32444e,0x40545f);
   const ladder=new THREE.Group();for(const s of[-.2,.2])box(.05,2.6,.05,22.6,1.3,-8.55+s,st,false,ladder);for(let i=0;i<8;i++)box(.04,.04,.4,22.6,.25+i*.32,-8.55,st,false,ladder);K.P.add(ladder);K.hooks.push(F=>ladder.visible=!!F.lad);
-  steps(20.9,-.3,1.9,9,1);solid(19.9,-4,22,0);box(.06,.9,2.7,19.9,1.1,-1.9,st);stall(2.75,4.65);stall(3.85,4.65);box(1.2,.12,.5,6.2,.85,5.1,wh,true);
+  stall(2.75,4.65);stall(3.85,4.65);box(1.2,.12,.5,6.2,.85,5.1,wh,true);
   // 機械室：ろ過タンク
   for(const x of[10,11.6]){P(new THREE.CylinderGeometry(.6,.6,2,20),st,x,1,-12.6);solid(x-.6,-13.2,x+.6,-12);}for(const x of[10,11.6,13.4])box(.12,.12,3.4,x,2.3,-11.4,st);box(.8,1.5,.5,13.4,.75,-13.2,st,true);
   // 飼育員室
@@ -61,7 +61,7 @@ export default {
   desk(6.6,ZO+5.4);desk(8.9,ZO+5.4);chair(6.6,ZO+6.2);chair(8.9,ZO+6.2);shelfZ(4.35,ZO+5.2);
   const ct=(x,z)=>{P(new THREE.CylinderGeometry(.45,.45,.04,20),wh,x,.72,z);P(new THREE.CylinderGeometry(.04,.04,.7,8),st,x,.36,z);solid(x-.32,z-.32,x+.32,z+.32);chair(x,z+.75);};ct(13,ZO+5.6);ct(16.2,ZO+5.6);box(1.6,1.1,.6,12.0,.55,ZO+3.0,wh,true);
   // 階段・調餌室
-  steps(20.9,ZO-.3,1.9,9,0);solid(19.9,ZO-4,22,ZO);box(.06,.9,2.7,19.9,.45,ZO-1.9,st);box(2.2,.9,.7,20.4,.45,ZO-8.6,st,true);box(1.0,.85,1.8,19.8,.42,ZO-6.2,wh,true);hideBox('冷凍庫',.9,.7,18,ZO-8.6,PI,0x7f8c92,0x95a2a8);
+  box(2.2,.9,.7,20.4,.45,ZO-8.6,st,true);box(1.0,.85,1.8,19.8,.42,ZO-6.2,wh,true);hideBox('冷凍庫',.9,.7,18,ZO-8.6,PI,0x7f8c92,0x95a2a8);
   phone('entry',8.2,1.11,5.8);phone('shop',19.9,1.06,4.6);phone('jimu',9.3,.81,ZO+5.3);phone('cafe',12.3,1.16,ZO+3.0);},
  decals({D,i,auto}){auto(29,[13,5,13,5,3,0,1,13],[5,5,3],.2);
   D(4,'f',19.6,0,ZO-4.8,1.0);D(3,'f',18.7,0,ZO-6.6,1.2);D(2,'f',18.0,0,ZO-5.4,1.9,.9,PI/4);D(3,'n',20.4,1.5,ZO-9+i,1.4);D(1,'s',12.3,1.3,7-i,1.1,1.5);D(0,'s',10.5,1.4,6.84,.3);D(7,'n',10,1.45,-9+i,.6,1.3);D(9,'w',5-i,1.4,-7.7,.6,1.3);D(8,'e',5+i,1.4,ZO-5,.6,1.3);

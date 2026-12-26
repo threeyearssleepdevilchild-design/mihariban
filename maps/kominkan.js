@@ -11,7 +11,7 @@ export default {
  doors:[{x:4,z:0},{x:11,z:0},{x:17,z:0,lk:'key'},{x:10,z:2.6},{x:15.7,z:2.6,lk:'lev'},{x:22,z:0},{x:3.5,z:2.6},{x:20.4,z:2.6},
   {x:4,z:ZO},{x:11,z:ZO},{x:17,z:ZO},{x:22,z:ZO},{x:3.5,z:Z2,lk:'sw'},{x:10,z:Z2},{x:18.4,z:Z2}],
  shut:[[13,1.3],[13,ZO+1.3]],
- links:[{ax:22,az:-3.1,bx:22,bz:ZO-3.1,t:2.6},{ax:.75,az:-1.3,bx:.75,bz:ZO-1.3,t:3.2}],
+ stairWood:1,links:[{sa:[21,-1.9,0,-1,3,1.7],sb:[21,ZO-1.9,0,-1,3,1.7],ax:22,az:-3.1,bx:22,bz:ZO-3.1,t:2.6},{ax:.75,az:-1.3,bx:.75,bz:ZO-1.3,t:3.2}],
  exit:[10,7.1],breaker:[19.86,-3],memo:[17,.91,5.2],score:{p:[3.5,1.17,ZO+6.6],at:[3.5,ZO+6.45]},
  nest:[4,-4.6],start:[[10,5.6,0],[10.6,ZO-1.9,PI*.55],[8.8,5.6,0],[11.8,ZO-1.9,PI*.55]],hello:['1階の玄関ホール。扉が開かない','2階の図書室で目を覚ました。もう閉館している'],ut:[10,ZO+5.2],
  lit:['hall','corr','wa','corr2'],
@@ -36,14 +36,14 @@ export default {
   hideBox('押し入れ',.8,1.9,1.05,5.2,-PI/2);
   for(const x of[18.95,20.05,21.15])box(.05,2,1.5,x,1,5.85,lam(0x8f9a94),true);for(const x of[19.5,20.6]){box(1.02,1.85,.04,x,1.03,5.12,lam(0x9fb0a8),true);box(.4,.42,.55,x,.21,6.2,lam(0xd6d8d2));box(.42,.4,.2,x,.6,6.45,lam(0xd6d8d2));hide('個室',x,4.75,x,5.7,0);K.ajar&&K.ajar(x,5.098,0,1.02,0xb4c4bc);}
   box(.5,.12,1.5,22.1,.85,4.3,lam(0xd6d8d2),true);box(.02,.8,1.4,22.3,1.6,4.3,lam(0x4a5a60));hideBox('ロッカー',.7,1.1,19.6,-.75,PI/2);
-  steps(21,-1.9,1.7,9,1);box(.06,.9,2.7,21.9,1.1,-3.3,gray);solids[0].push([20.1,-5,21.9,-1.75]);
+  
   const ladder=new THREE.Group();for(const x of[-.2,.2])box(.05,H,.05,.12,H/2,-1.3+x,gray,false,ladder);for(let i=0;i<8;i++)box(.04,.04,.4,.12,.25+i*.32,-1.3,gray,false,ladder);K.P.add(ladder);K.hooks.push(F=>ladder.visible=!!F.lad);
   on(1);shelfZ(8.45,ZO-3.2);shelfX(11.4,ZO-4.7);shelfX(12.6,ZO-2.6);desk(9.9,ZO-1.2);
   box(3.2,.74,1.1,17,.37,ZO-2.7,wood,true);for(const x of[15.9,17,18.1]){chair(x,ZO-1.7);chair(x,ZO-3.6);}
   box(1.5,1.15,.6,3.5,.575,ZO+6.75,lam(0x15110f),true);box(1.4,.05,.28,3.5,.74,ZO+6.33,lam(0xd9d4c4));box(1.4,.5,.05,3.5,1.35,ZO+6.6,lam(0x15110f));box(.8,.45,.35,3.5,.225,ZO+5.75,lam(0x15110f),true);
   for(const[x,z]of[[1.3,4],[2,4.6],[5.4,3.9]])chair(x,ZO+z);chair(10,ZO+5.6);// 会議室A：椅子が1つだけ、壁を向いている
   shelfZ(16.85,ZO+4.7);box(.6,.6,.6,17.8,.3,ZO+5.9,wood,true);hideBox('ロッカー',.7,1.1,19.95,ZO+5.2,PI/2);hideBox('ロッカー',.7,1.1,14.45,ZO-4.3,-PI/2);
-  steps(21,ZO-1.9,1.7,9,0);box(.06,.9,2.7,21.9,.45,ZO-3.3,gray);solids[1].push([20.1,ZO-5,21.9,ZO-1.75]);
+  
   box(1,2.04,.05,14.6,1.02,Z2-.1,lam(0x3a2f2a));sign('屋上',14.6,2.28,Z2-.092,PI);for(const x of[-.2,.2])box(.05,.9,.05,.12,.45,ZO-1.3+x,gray);
   phone('office',12.9,.81,-3.9);phone('entry',7.4,1.16,4.2);phone('lib',10.5,.81,ZO-1.2);phone('ma',12.7,1.2,ZO+3.2);},
  decals({D,i}){const Zn=i,Zs=2.6-i;
