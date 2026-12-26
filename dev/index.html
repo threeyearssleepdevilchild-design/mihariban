@@ -476,6 +476,7 @@ function goal(){const up=view==='walk'&&flo(pl.z),A=T_.fl[0],B=T_.fl[1],lf=T_.fl
  if(F.safe)return T_.safe+'の3桁を探す。'+B+'のどこかにあるはず';if(F.card)return up?'3桁の番号を'+A+'の仲間に伝える':B+'で見つかった3桁を使う場所（'+T_.safe+'）を'+A+'で探す';
  return up?B+'の部屋で手がかりを探す':F.look?'電源を入れる方法を探す。'+A+'に'+T_.safe+'があるらしい':T_.exit+'を調べる';}
 function ui(){
+ if(!enc&&!eyeOn()){document.body.classList.remove('enc');$('red').style.opacity=$('blk').style.opacity=0;}
  document.querySelectorAll('[data-v]').forEach(b=>{b.hidden=!!net;b.setAttribute('aria-pressed',b.dataset.v===view);});
  CAMS.forEach((c,i)=>{c.b.setAttribute('aria-pressed',i===camI);c.b.textContent=c.n+(lights[c.room]?'（灯）':'');});$('ops').hidden=!playing||view!=='cam';opsUI();
  $('cams').hidden=view!=='cam';$('bPlan').hidden=view!=='cam';planUI();document.body.classList.toggle('cam',view==='cam');
@@ -807,7 +808,7 @@ function caughtBy(G){if(TWO)useMo(HF(G.z));mo.x=mo.nx=G.x+Math.sin(G.d)*2.5;mo.z
  if(G.w!==ME()){if(view==='walk'){const o=Math.hypot(G.x-pl.x,G.z-pl.z)+(flo(G.z)!==flo(pl.z)?9:0);setTimeout(()=>{if(playing){playS('attack_b',.75/(1+o*o*.02),o);}},1100);setTimeout(()=>{if(playing)playS('drag',.6/(1+o*o*.03),o);},3600);}say(nameOf(G.w)+'が捕まった');return;}
  closeKp();note();if(pl.hid){pl.hid=0;pl.br=false;run=false;runUI();$('hide').hidden=true;}fade=0;fadeF=null;spook=null;
  if(view!=='walk')view='walk';spin=0;$('hint').hidden=true;pl.x=G.x;pl.z=G.z;if(!calm&&navigator.vibrate)try{navigator.vibrate([30,1500,420,90,300,1100,160,440,160,440,160,440,160]);}catch(e){}const q=G.d+Math.PI-pl.yaw;enc={t:0,from:pl.yaw,turn:Math.atan2(Math.sin(q),Math.cos(q)),pf:pl.pitch,hit:false,q:G.q,d:G.d,n:0};stick=look=null;$('pad').hidden=true;ui();}
-let lvT=0;let wake=0;function encEnd(){const L=LAIR[enc.q]||LAIR[0];enc=null;resize();$('blk').style.opacity=0;if(times(ME())>=LV()){if(net){view='god';if(document.pointerLockElement)document.exitPointerLock();say('もう動けない。ここからは、上から仲間を見守る',6);}ui();return;}pl.x=L[1];pl.z=L[2];pl.yaw=L[3];pl.pitch=0;pl.still=0;wake=1.7;say(ROOMS[L[0]].n+'に引きずり込まれた……ライトが弱くなっている',5);{const n=LV()-times(ME());$('lv').textContent=n<=1?'次は、もうない':'あと '+n+' 回';$('lv').hidden=false;clearTimeout(lvT);lvT=setTimeout(()=>$('lv').hidden=true,3600);}ui();}
+let lvT=0;let wake=0;function encEnd(){const L=LAIR[enc.q]||LAIR[0];enc=null;resize();$('blk').style.opacity=0;if(times(ME())>=LV()){if(net){view='god';if(document.pointerLockElement)document.exitPointerLock();{const l=arukis().filter(o=>o.id!==ME());if(l.length)setEye(l[0].id);say(l.length?'もう動けない。ここからは、'+nameOf(l[0].id)+'の視点で見守る。上のボタンで、ほかの人や全体にも切り替えられる':'もう動けない。ここからは、上から見守る',7);}}ui();return;}pl.x=L[1];pl.z=L[2];pl.yaw=L[3];pl.pitch=0;pl.still=0;wake=1.7;say(ROOMS[L[0]].n+'に引きずり込まれた……ライトが弱くなっている',5);{const n=LV()-times(ME());$('lv').textContent=n<=1?'次は、もうない':'あと '+n+' 回';$('lv').hidden=false;clearTimeout(lvT);lvT=setTimeout(()=>$('lv').hidden=true,3600);}ui();}
 
 // ===== 怪異のポーズ =====
 // 考え方：①動く直前に止まる ②緩急をつける ③頭・胴・腕を別々のタイミングで動かす ④手は床をつかんだら離すまで動かさない
@@ -1809,7 +1810,7 @@ function kdShow(){if(kdL!==mo.kd){kdL=mo.kd;snap=true;kS={};}const G=rigLoad(moD
 // その怪異だけの声。遠いほど小さく、こもって聞こえる
 function voiceAt(n,x,z,v){if(!ac||view==='cam')return;const d=view==='god'&&net?7:Math.hypot(x-pl.x,z-pl.z)+(flo(z)!==flo(pl.z)?9:0),g=v/(1+d*d*.045);if(g>.015)playS(n,g,d);}
 let kvT=12;function kdVoice(dt){if(mo.mode==='wait'||mo.hold>0||enc)return;const k=mo.kd;kvT-=dt;if(k===3){if(mo.xx&&!kdVoice.x&&(kdVoice.c||0)<=0){voiceAt('laugh',mo.x,mo.z,1.1);kdVoice.c=9;}kdVoice.x=mo.xx;kdVoice.c=Math.max(0,(kdVoice.c||0)-dt);}if(kvT<=0){if(k===1){kvT=20+Math.random()*12;voiceAt('click',mo.x,mo.z,.8);}else if(k===2){const d=flo(mo.z)===flo(pl.z)?Math.hypot(mo.x-pl.x,mo.z-pl.z):99;kvT=d<6.5?15+Math.random()*8:1;if(d<6.5)playS('whisper',.75/(1+d*d*.05),d*.5);}else kvT=5;}}
-const kdSay=()=>{const k=mo.kd||0;if(me.kt[k])return;me.kt[k]=1;const D=KD[k];setTimeout(()=>{if(playing)say('あれは「'+D.n+'」。'+D.h,9);},(ENC+4.6)*1000);};
+const kdSay=()=>{const k=mo.kd||0;if(me.kt[k])return;me.kt[k]=1;const D=KD[k];setTimeout(()=>{if(playing&&active(ME()))say('あれは「'+D.n+'」。'+D.h,9);},(ENC+4.6)*1000);};
 // 進行役：種類ごとの頭の使い方
 const isMv=o=>o.id===ME()?moving:!!o.p.mv,isRn=o=>o.id===ME()?running:!!(o.p.mv&&o.p.rn);
 const hears=(o,p,d)=>p.hid?d<9:isMv(o)?d<(isRn(o)?10:4.8)*(clear(mo.x,mo.z,p.x,p.z)?1:.6):d<.62;
