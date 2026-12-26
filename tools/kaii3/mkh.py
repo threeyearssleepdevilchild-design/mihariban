@@ -4,6 +4,8 @@ IDX=lambda pat:[bi[b] for b in bones if re.fullmatch(pat,b)]
 wsum=lambda pat:W0[:,IDX(pat)].sum(1)
 def tri(F):return np.concatenate([F[:,[0,1,2]],F[:,[0,2,3]]])
 SK=[None]
+# 口の内側の面（手の指の UV と近いので、骨の重みでも分ける）
+INM=(BS['T'][TB].mean(1)[:,0]>.74)&(BS['T'][TB].mean(1)[:,1]<.14)&((W1[:,1]+W1[:,2])[FB].mean(1)>.5)
 def pack(V,N,UV,W,C,F,mat):
     k=np.argsort(-W,1)[:,:4];w=np.take_along_axis(W,k,1);w/=np.maximum(w.sum(1,keepdims=True),1e-6)
     wi=np.round(w*255).astype(int);wi[:,0]+=255-wi.sum(1)
@@ -31,7 +33,7 @@ def build(name,sp):
     V=repose(V,sp.get('st',{}),sp.get('rt',{}))
     if 'post' in sp:V=sp['post'](V)
     # 口の内側が、こけた頬を突き抜けないように細くする
-    cT=BS['T'][TB].mean(1);im_=np.setdiff1d(np.unique(FB[(cT[:,0]>.74)&(cT[:,1]<.14)]),np.unique(FB[~((cT[:,0]>.74)&(cT[:,1]<.14))]));V[im_,0]*=1-.45*ss(.16,.4,abs(V[im_,0]))
+    im_=np.setdiff1d(np.unique(FB[INM]),np.unique(FB[~INM]));V[im_,0]*=1-.45*ss(.16,.4,abs(V[im_,0]))
     if sp.get('big'):
         H0=joint(V,'head','head');V=V+(V-H0)*((sp['big']-1)*np.clip(W1[:,1]+W1[:,2],0,1)**1.5)[:,None]
     V[:,1]-=V[FB.max() and np.unique(FB)][:,1].min();sc=sp.get('scale',1.)*.1
@@ -77,12 +79,12 @@ def build(name,sp):
     # --- 皮膚 ---
     hide=sp.get('hide');keep=np.ones(len(FB),bool)
     Tn=BS['T'].copy();cen=Tn[TB].mean(1);hd=(cen[:,0]>.63)&(cen[:,1]>.139)
-    A=ao(V,N,V,tri(FB[~((cT[:,0]>.74)&(cT[:,1]<.14))]),sp.get('aon',64));A=np.clip(A*1.12,0,1)
+    A=ao(V,N,V,tri(FB[~INM]),sp.get('aon',64));A=np.clip(A*1.12,0,1)
     # 口の中は暗く
     mesh=[]
     jw=dict(eye=[J['eye.L'][0],J['eye.R'][0]],mouth=(J['oris05'][1]+J['oris01'][1])/2 if 'oris05' in J else J['jaw'][1])
     U=np.unique(FB);mz=V[BS['f_helper-upper-teeth']].reshape(-1,3);lz=V[BS['f_helper-lower-teeth']].reshape(-1,3);mth=np.array([0,(mz[:,1].min()+lz[:,1].max())/2,max(mz[:,2].max(),lz[:,2].max())+.1])
-    inm=((cen[:,0]>.74)&(cen[:,1]<.14))
+    inm=INM
     aoc=A
     for part,sel,(u0,u1,v0,v1),(Wt,Ht)in(('head',hd,UVH,sp.get('hres',(896,1664))),('body',~hd,(0,1,0,1),(1024,1024))):
         Tt=(Tn-[u0,v0])/[u1-u0,v1-v0]
