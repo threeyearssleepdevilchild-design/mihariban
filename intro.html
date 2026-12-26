@@ -55,6 +55,15 @@ img{display:block;width:100%;height:auto}
 .futari figcaption{padding:0 22px;color:var(--usu);max-width:36em}
 .futari figcaption b{color:var(--hone);font-weight:800}
 
+.yokoku{max-width:1200px;margin:0 auto;padding:0 0 clamp(80px,14vh,140px)}
+.yokoku .e{position:relative;background:#000}.yokoku video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.yokoku button{position:absolute;inset:0;width:100%;border:0;padding:0;background:rgba(0,0,0,.18);cursor:pointer;display:grid;place-items:center}
+.yokoku button[hidden]{display:none}
+.yokoku button span{width:clamp(72px,11vw,112px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#ffdf9a,var(--akari) 60%,#c98d2b);box-shadow:0 0 60px rgba(234,181,77,.45)}
+.yokoku button span::before{content:"";margin-left:9%;border:solid transparent;border-width:clamp(13px,2vw,20px) 0 clamp(13px,2vw,20px) clamp(22px,3.4vw,34px);border-left-color:#1a1106}
+.yokoku button:hover span{box-shadow:0 0 90px rgba(234,181,77,.75)}.yokoku button:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+.yokoku>p{padding:14px 22px 0;color:var(--usu);font:400 15px/1.8 var(--goth)}
+
 .basho{max-width:1200px;margin:0 auto;padding:0 0 clamp(80px,14vh,140px);display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(44px,8vh,84px) 0}
 .basho li{grid-column:1/9}.basho li:nth-child(even){grid-column:5/13}
 .basho .e{position:relative;overflow:hidden;background:#000}.basho .e img{aspect-ratio:16/10;object-fit:cover}
@@ -116,6 +125,12 @@ img{display:block;width:100%;height:auto}
 <p>歩く人は、懐中電灯の先しか見えない。<br>見張る人は、カメラで全部見えるのに、監視室から動けない。</p>
 <p>出口が完全に閉まるまで、15分。<br>声で伝え合って、外へ出る。</p>
 <p class="usu">館内には、もうひとり、いる。</p>
+</section>
+
+<section class="yokoku" aria-label="予告編">
+<div class="e"><video id="yv" playsinline preload="none" poster="img/trailer.jpg" width="1280" height="720" src="img/trailer.mp4" aria-label="予告編。夜の廊下を懐中電灯で歩き、監視カメラに切り替わると、後ろの扉が開いている"></video>
+<button type="button" id="yb" aria-label="予告編を再生する"><span></span></button></div>
+<p>予告編　39秒。音が出ます。最後に大きな音があります。</p>
 </section>
 
 <section class="futari" aria-label="ふたつの役割">
@@ -221,6 +236,8 @@ img{display:block;width:100%;height:auto}
 (()=>{
 const T=document.querySelectorAll('time'),p=n=>String(n).padStart(2,'0');
 const tick=()=>{const d=new Date(),s=d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());T.forEach(t=>t.textContent=s);};tick();setInterval(tick,1000);
+// 予告編：押したら音つきで始まり、終わったら最初の絵に戻る
+const v=document.getElementById('yv'),b=document.getElementById('yb');b.onclick=()=>{b.hidden=true;v.controls=true;v.play().catch(()=>{});v.focus();};v.onended=()=>{v.controls=false;v.load();b.hidden=false;};
 if(!('IntersectionObserver'in window))return;
 // 映像に切り替わった瞬間、一度だけ明かりがちらつく
 const F=[...document.querySelectorAll('.feed')],seen=new Set();
