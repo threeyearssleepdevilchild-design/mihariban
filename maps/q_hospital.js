@@ -9,6 +9,7 @@ export default E=>{const{THREE,ZO,R}=E,NM=['佐伯','三好','根岸','早瀬','
   init(){const t=R(6),b=R(4),o=R(4),bs=[],os=[];// 血液型だけ同じ人と、骨折だけ同じ人を必ず混ぜる
    const rest=[0,1,2,3,4,5].filter(i=>i!==t).sort(()=>Math.random()-.5),oth=(v)=>{let x;do x=R(4);while(x===v);return x;};bs[t]=b;os[t]=o;rest.forEach((i,j)=>{if(j<2){bs[i]=b;os[i]=oth(o);}else if(j<4){os[i]=o;bs[i]=oth(b);}else{bs[i]=oth(b);os[i]=oth(o);}});const n=[];while(n.length<6){const v=101+R(398);if(!n.includes(v))n.push(v);}
    return{q:{b:bs.join(''),o:os.join(''),n:n.join(),t},code:1000+R(9000)};},
+  guide(a){const Q=E.Q,F=E.F;if(!Q.n)return;const v=Q.n.split(',')[Q.t];a('レントゲンを見る（'+BO[Q.o[Q.t]]+'）※照明が必要',XR[0],XR[1],F.fr||F.key);a('輸血パックを見る（'+BL[Q.b[Q.t]]+'型）',BG[0],BG[2],F.bk||F.key);a('カルテで探す（'+NM[Q.t]+'　No.'+v+'）',CH[0],CH[2],F.card||F.key);a('安置棚を '+v+' で開ける',DR[0],DR[1],F.key);a('配電盤で電源を入れる',E.BK[0],E.BK[1],F.power,F.key);},
   targets(add){const Q=E.Q,F=E.F,nn=(Q.n||'').split(','),list=nn.map((v,i)=>NM[i]+'　'+BL[Q.b[i]]+'型　'+BO[Q.o[i]]+'　No.'+v).join('\n');
    add(HINT[0],HINT[2],'引き継ぎ書を読む',()=>{E.act('q',1);E.note('受付の引き継ぎ書','ひとりだけ、\nまだ退院していない',(E.noMi()?'':'レントゲンは、部屋の照明を点けないと読めない。')+'骨折と血液型を調べて、霊安室の棚を開けること',1);});
    add(CH[0],CH[2],'カルテの束を読む',()=>{E.act('q',2);E.note('入院患者の一覧',list,'安置棚の札番号も書いてある');});

@@ -17,6 +17,7 @@ export default E=>{const{THREE,ZO,R,F0}=E,NAME=['傘の人形','鞠の人形','�
  return{evs:{doll:{t:'人形がひとつ、段に戻された',s:'unlock',near:9},bad:{t:'並びが違う。人形たちが、一斉に笑った',s:'neck'},good:{t:'人形たちが静かになった。段の裏から、配電室の鍵が出てきた',s:'unlock'}},
   init(){const p=SP.map((v,i)=>i).sort(()=>Math.random()-.5),up=p.filter(i=>E.flo(SP[i][2])),dn=p.filter(i=>!E.flo(SP[i][2])),o=[0,1,2,3].sort(()=>Math.random()-.5),n=o.map(()=>1+R(9));lost={};
    return{q:{d:[dn[0],dn[1],up[0],up[1]].sort(()=>Math.random()-.5).map(i=>'s'+i).join(),o:o.join(''),n:n.join('')},code:+o.map(k=>n[k]).join('')};},
+  guide(a){const F=E.F,v=st();if(v.length<4)return;v.forEach((w,k)=>{const j=[...E.Q.o].map(Number).indexOf(k),h=w[0]==='h'?E.arukis().find(o=>o.i===+w.slice(1)):0,ok=w==='p'+j;if(w[0]==='s')a(NAME[k]+'を拾う（左から'+(j+1)+'番目へ）',SP[+w.slice(1)][0],SP[+w.slice(1)][2],F.key);else a(NAME[k]+'を、左から'+(j+1)+'番目に置く'+(h?'（持っている人）':''),h?h.p.x:SLOT[j][0],h?h.p.z:SLOT[j][1],ok||F.key);});a('配電盤で電源を入れる',E.BK[0],E.BK[1],F.power,F.key);},
   targets(add){const a=st(),i=me(),h=held(i),F=E.F;
    add(HINT[0],HINT[2],'帳面を読む',()=>E.act('q',900)||E.note('帳場の帳面',E.noMi()?[...E.Q.o].map((k,j)=>(j+1)+'．'+NAME[k]).join('\n'):'人形が4体、\nひとりでに出歩いている','人形の間の段に、左から正しい順に戻すこと。'+(E.noMi()?'':'並びは、監視カメラにだけ映る'),1));
    a.forEach((v,k)=>{if(v[0]==='s'){const q=SP[+v.slice(1)];add(q[0],q[2],NAME[k]+'を拾う',()=>{if(h>=0){E.say('両手がふさがっている。先に'+NAME[h]+'を戻す');return;}E.act('q',k);E.note(NAME[k],E.Q.n[k],'足の裏に、数字がひとつ書いてある');});}});

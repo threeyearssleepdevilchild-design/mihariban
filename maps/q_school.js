@@ -10,6 +10,7 @@ export default E=>{const{THREE,ZO,R}=E,SN=['ポロン','チリン','ブー','ジ
  let wt=0,bn=-1,pq=null,op=0,tm={};const mult=()=>E.arukis().length>1;
  return{auto:1,evs:{k0:{t:'ポロン　…ピアノの音',s:'piano'},k1:{t:'チリン　…ベルの音',s:'bell'},k2:{t:'ブー　…ブザーの音',s:'ng'},k3:{t:'ジリリ　…電話の音',s:'ring'},bad:{t:'順番が違う。校内のどこかで、子どもが笑った',s:'neck'},good:{t:'4つの音がそろった。1階の機械室と、2階の準備室のレバーが動くようになった',s:'unlock'},lv:{t:'レバーが下りた。もう1か所も下ろす。急いで',s:'lever'},up:{t:'時間切れ。レバーが戻ってしまった',s:'lever'}},
   init(){const s=[R(4)];while(s.length<4){const v=R(4);if(v!==s[s.length-1])s.push(v);}wt=0;bn=-1;pq=null;return{q:{s:s.join(''),m:1+R(3),b:0,p:0,g:0,k:0,a:0,c:0}};},
+  guide(a){const Q=E.Q,F=E.F;if(!Q.s)return;a('放送を流す（流さなくても進める）',PA[0],PA[1],F.card||Q.g||Q.k);[0,1,2,3].forEach(j=>{const i=+Q.s[j];a((j+1)+'番目の音：'+WH[i]+'（'+SN[i]+'）',DV[i][0],DV[i][1],Q.k||j<Q.g,j===Q.g);});a('主電源のレバーを下ろす（同時に）',LA[0],LA[1],F.power||Q.a,Q.k);a('補助電源のレバーを下ろす（同時に）',LB[0],LB[1],F.power||Q.c,Q.k);},
   targets(add){const Q=E.Q,F=E.F;add(HINT[0],HINT[2],'当番の日誌を読む',()=>{E.act('q',1);E.note('放送当番の日誌','放送と同じ順に\n4つの音を鳴らすこと','スピーカーが鳴るのは2階だけ。'+(E.noMi()?'':'聞こえない音は、1年1組の黒板に残っている。ただし、カメラ越しにしか見えない'),1);});
    if(!Q.k){add(PA[0]+.1,PA[1],Q.b?'放送を止める':'放送を流す',()=>E.act('q',10));const m=['ピアノを鳴らす','ベルを鳴らす','ブザーを押す','電話のベルを鳴らす'];DV.forEach((d,i)=>add(d[0],d[1],m[i],()=>E.act('q',20+i)));}
    else if(!F.power){const f=(n,on)=>on?'レバーは下りている':n;add(LA[0],LA[1],f('主電源のレバーを下ろす',Q.a),()=>E.act('q',30));add(LB[0],LB[1],f('補助電源のレバーを下ろす',Q.c),()=>E.act('q',31));}

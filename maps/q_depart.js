@@ -19,6 +19,7 @@ export default E=>{const{THREE,ZO,R}=E,IT=['赤い靴','麦わら帽子','うさ
  const set=(k,v)=>{E.Q.s=[...E.Q.s].map((c,j)=>j===k?v:c).join('');},drop=(k,x,z)=>{E.Q.d[k]=[+x.toFixed(1),+z.toFixed(1)];E.Q.h[k]=-1;set(k,0);};
  return{auto:1,evs:{pick:{t:'どこかで、子どもの笑い声がした',s:'piano'},back:{t:'忘れ物が、案内所へ返された',s:'unlock'},all:{t:'館内放送「お忘れ物は、すべて、お返しいただきました」　配電室の鍵が置かれている',s:'unlock'},giggle:{t:'',s:''}},
   init(){const c=Math.min(5,Math.max(3,cr().length+1)),a=[0,1,2,3,4,5].sort(()=>Math.random()-.5),b=[6,7,8,9,10,11].sort(()=>Math.random()-.5),p=[];for(let i=0;i<c;i++)p.push(i%2?a.pop():b.pop());op=0;tk=9;return{q:{p,s:'0'.repeat(c),h:p.map(()=>-1),d:p.map(()=>0)}};},
+  guide(a){const F=E.F,A=E.arukis();let c=0;for(let k=0;k<N();k++){const s=st(k),o=s===1?A.find(v=>v.id===cr()[E.Q.h[k]]):0,q=o?[o.p.x,o.p.z]:at(k);if(s===1)c=1;a(IT[k]+(s===1?'を案内所へ返す（持っている人）':'を拾う'),q[0],q[1],s===2||F.key);}a('案内所の窓口に返す　'+n()+'/'+N(),RET[0],RET[1],F.key,c);a('配電盤で電源を入れる',E.BK[0],E.BK[1],F.power,F.key);},
   targets(add){const Q=E.Q,F=E.F,me=mine();add(LIST[0],LIST[2],'忘れ物の届け出を読む',()=>{E.act('q',0);E.note('忘れ物の届け出',(Q.p||[]).map((s,k)=>IT[k]+(st(k)===2?'　済':E.noMi()?'　'+SP[s][2]:'')).join('\n'),E.noMi()?'案内所の窓口へ、1つずつ返してください':'なくした場所は書かれていない。カメラに、持ち主の影が映るらしい',1);});
    if(me>=0)add(RET[0],RET[1],IT[me]+'を窓口に返す',()=>E.act('q',1));
    (Q.p||[]).forEach((_,k)=>{if(st(k)===0&&!F.key){const q=at(k);add(q[0],q[1],IT[k]+'を拾う',()=>{if(mine()>=0){E.say('手がふさがっている。先に'+IT[mine()]+'を返そう');return;}E.act('q',10+k);});}});
