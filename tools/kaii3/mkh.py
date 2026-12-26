@@ -122,7 +122,9 @@ def build(name,sp):
         mesh.append(pk)
     if bits:mesh.append(merge(bits))
     if sp.get('gown'):mesh.append(gown(ctx,sp['gown'],name))
+    if sp.get('wear'):mesh+=wear(ctx,sp['wear'])
     if sp.get('hair'):mesh.append(hair(ctx,sp['hair']))
+    if sp.get('parts'):mesh=[m for m in mesh if m['mat'] in sp['parts']]
     save('out/'+name+'.hb',mesh,rl,D,sc,sp);print(name,round(time.time()-t0,1),'s',{m['mat']:len(m['F']) for m in mesh},{k:np.round(v,3).tolist() for k,v in D.items()})
 def save(fn,ms,rl,D,sc,sp):
     blob=b'';hd=[]
@@ -132,7 +134,7 @@ def save(fn,ms,rl,D,sc,sp):
     for m in ms:
         u=np.unique(m['F']);mp=np.zeros(len(m['V']),int);mp[u]=np.arange(len(u));F=mp[m['F']];q={k:m[k][u] for k in('V','N','UV','J','W','C')}
         assert len(u)<65536;p=np.round(q['V']*sc*10000).astype('<i2');h=dict(m=m['mat'],n=len(u),i=int(F.size),p=put(p),N=put(np.round(np.c_[q['N'],np.zeros(len(u))]*127).astype('i1')),j=put(q['J']),w=put(q['W']),f=put(F.astype('<u2')))
-        if m['mat']in('bits','hair','cloth'):h['c']=put(np.c_[np.round(np.sqrt(np.clip(q['C'],0,1))*255),np.full(len(u),255)].astype('u1'))
+        if m['mat']in('bits','hair','cloth','jack','pants','shoes'):h['c']=put(np.c_[np.round(np.sqrt(np.clip(q['C'],0,1))*255),np.full(len(u),255)].astype('u1'))
         if m['mat']!='bits':h['u']=put(np.round(np.clip(q['UV'],0,1)*65535).astype('<u2'))
         hd.append(h)
     h=json.dumps(dict(p=hd,b=rl,d={k:np.round(v,4).tolist() for k,v in D.items()},j=sp.get('jaw',.5)),separators=(',',':')).encode();h+=b' '*(-(len(h)+4)%4);open(fn,'wb').write(struct.pack('<I',len(h))+h+blob);print(fn,len(h)+len(blob))
@@ -208,7 +210,7 @@ def hair(c,o):
         p=R0[i].copy();L_=Ln*(1+rng.normal()*o.get('vl',.16));st=L_/seg;d=nrm(N0[i]*.7+[np.sign(p[0]-part_)*.5,.1,.15*rng.normal()]);w=o.get('w',.17)*(.6+.8*rng.random());cl=rng.integers(1000);u0=rng.integers(4)/4;P=[p-N0[i]*.03]
         side=np.sign(p[0]-part_) or 1;face=o.get('face',.35)
         for k in range(seg):
-            g=np.array([0,-1,0.]);sw=(fbm(np.array([[p[0]*.9+cl*0,p[1]*.35,p[2]*.9]]),1.,2,4)[0]-.5);d=nrm(d*(.62 if k<3 else .5)+g*(.55 if k<2 else .9)+np.array([sw*.5,0,(fbm(np.array([[p[0],p[1]*.4,p[2]]]),1.,2,9)[0]-.5)*.5]))
+            g=np.array([0,-1. if not o.get('up') else 1.,0.]);sw=(fbm(np.array([[p[0]*.9+cl*0,p[1]*.35,p[2]*.9]]),1.,2,4)[0]-.5);d=nrm(d*(.62 if k<3 else .5)+g*(.55 if k<2 else .9)+np.array([sw*.5,0,(fbm(np.array([[p[0],p[1]*.4,p[2]]]),1.,2,9)[0]-.5)*.5]))
             p=p+d*st
             for _ in range(3):
                 dd,ix=kt.query(p,k=4);q=(Vu[ix]).mean(0);m=nrm(Nu[ix].mean(0));e=np.dot(p-q,m);off=o.get('off',.1)+.05*rng.random()
@@ -301,3 +303,27 @@ def radlim(c,y,z0):
     def f(x,z,e=0):
         a=np.arctan2(x,z-z0);d=np.hypot(x,z-z0);q=min(d,np.interp(a,A,r)-c['sp'].get('cheek',.17)-e);return np.sin(a)*q,z0+np.cos(a)*q
     return f
+
+# ===== 上着とズボン。体にそわせて、しわを寄せる =====
+def wear(c,o):
+    V,J=c['V'],c['J'];ft=BS['f_helper-tights'];u=np.unique(ft);mp=np.zeros(NV,int);mp[u]=np.arange(len(u));v=V[u].copy();w=W1[u].copy();v,f,w=subq(v,mp[ft],w,1)
+    def nrms(v,f):
+        n=np.zeros_like(v);a=np.cross(v[f[:,2]]-v[f[:,0]],v[f[:,3]]-v[f[:,1]])
+        for k in range(4):np.add.at(n,f[:,k],a)
+        return nrm(n)
+    n=nrms(v,f);g=lambda *a:sum(w[:,gi[x+str(i)]] for x in a for i in(0,1));hand=g('ha')+sum(w[:,gi[k]] for k in GN if len(k)==4 and k[1].isdigit());arm=g('ua','fa')+hand;leg=g('th','sh');hem=J['spine04'][0][1]-.55 if 'spine04' in J else 9.;neck=J['neck01'][0][1];ank=J['foot.L'][0][1]
+    y=v[:,1];out=[];cy=y[f].mean(1);hw=hand[f].mean(1);aw=arm[f].mean(1)
+    for name,sel in(('jack',((cy>hem)|(aw>.4))&(hw<.45)&(cy<neck+.42)),('pants',(cy<hem+.35)&(aw<.3)&(cy>ank*.55)),('shoes',cy<ank*1.12)):
+        wr=(fbm(v*np.array([1.,2.6,1.]),1.5,4,5,1)-.55);j=name=='jack';gap={'jack':.17,'pants':.11,'shoes':.1}[name]
+        # ひじ・ひざ・すそに、しわとたるみ
+        k=1+ (1.2*ss(.45,.15,hand)*0 if 0 else 0)
+        off=gap+wr*(.16 if j else .13 if name=='pants' else .03)+(.12*ss(.5,1.1,g('fa')+g('sh')*0)*j)+(.1*ss(ank+2.2,ank+.6,y)*(name=='pants'))
+        if j:off=off+.12*ss(hem+1.1,hem+.35,y)*(arm<.3)*(1-ss(hem+.3,hem,y)*.8)+.16*ss(neck-.15,neck+.2,y)*(1-ss(neck+.25,neck+.45,y)*.5)
+        p=v+n*off[:,None]
+        if name=='shoes':p[:,1]=np.maximum(p[:,1],0)
+        F=f[sel];nn=nrms(p,F);C=np.ones((len(p),3))*(.72+.5*fbm(p,2.4,4,9))[:,None]
+        if j:
+            zip_=(abs(p[:,0])<.035)&(p[:,2]>J['neck01'][0][2])&(arm<.3);C[zip_]*=.25;C*=(1-.45*ss(hem+.45,hem+.3,y)*(arm<.3))[:,None]
+        if name=='shoes':C=np.where((p[:,1]<.22)[:,None],[.5,.48,.44],[.05,.05,.055])*(.7+.5*fbm(p,3.,3,8))[:,None]
+        m=pack(p,nn,np.c_[p[:,0]*.35+p[:,2]*.35,p[:,1]*.35]%1.,w,C*(.62 if j else 1),tri(F),'cloth');m['mat']=name;out.append(m)
+    return out

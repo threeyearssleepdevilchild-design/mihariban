@@ -17,7 +17,7 @@ S=dict(
 def run(b,k,stills=None,lvl=1):
     s=S[k];g=page(b,914,514,q=f"?k=0&m={s['m']}",device_scale_factor=1.4);start(g);J=g.evaluate
     J("proto.setL(%d);proto.TUNE.firstMove=1e9;proto.jp.t=1e9;proto.TUNE.tEnd=1e9;for(const m of[proto.MA,proto.MB])Object.assign(m,{x:-90,nx:-90,z:-90,nz:-90,mode:'wait',hold:0});document.head.insertAdjacentHTML('beforeend','<style>body>*:not(#c):not(#grain):not(#scan):not(#nz){visibility:hidden!important}</style>')"%lvl)
-    J("()=>{"+W+"for(let i=0;i<20;i++)P.step(1,.04);"+s['i']+";}")
+    J('proto.step(2)');g.wait_for_timeout(6000);J("()=>{"+W+"for(let i=0;i<20;i++)P.step(1,.04);"+s['i']+";}")
     if s.get('cam'):
         print(J("JSON.stringify([document.querySelectorAll('#cams button').length,[...document.querySelectorAll('#cams button')].map(b=>b.textContent)])"))
         J("()=>{const P=proto,B=[...document.querySelectorAll('#cams button')];B[%d].click();P.X0=%s;P.DX=%s;P.DOORS.forEach(d=>d.vv=Math.abs(d.z-1.3)<2&&%s)}"%CAM)

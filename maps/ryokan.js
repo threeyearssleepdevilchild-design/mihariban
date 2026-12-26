@@ -71,7 +71,7 @@ export default {
   D(2,'f',9,0,-4,2.2,1,0);D(2,'f',11,0,-4.1,2.2,1,.1);D(2,'f',13,0,-4,2.2,1,-.1);D(4,'f',14.9,0,-4,1.4);D(1,'n',15,1.2,-5+.09,.9,1.3);D(1,'s',10.9,1.3,8-i,1.1,1.5);D(0,'s',9.4,1.4,7.84,.3);D(4,'f',19.4,0,-7.2,1.2);D(0,'f',17.4,.56,-8.1,.25);
   D(4,'f',18.1,0,-1.0,1.2);D(3,'n',18.6,1.5,-5+i,1.4);D(9,'e',6+i,1.4,ZO-4.8,.7,1.5);D(7,'n',9.6,1.45,ZO-6+i,.7,1.4);D(12,'n',12.4,1.6,ZO-6+i,1.6);D(12,'n',14.6,1.5,ZO-6+i,1.5);D(3,'f',12,0,ZO-4,1.1);D(8,'w',16-i,1.4,ZO+3,.7,1.4);D(15,'f',9,0,ZO,1,2.4,PI/2);D(15,'f',11.6,0,ZO+.05,1,2.4,PI/2);
   for(let k=0;k<5;k++)D(10,'w',4-i,1.7-(k%2)*.4,ZO-1.4+.12*k*2+.6,.2,.36,.06*(k-2));for(let k=0;k<3;k++)D(10,'n',11.1+k*.4,2.0-(k%2)*.1,-5+i,.2,.36,.1*(k-1));D(11,'w',4-i,1.4,ZO-6.2,.9);},
- deco(K){const{THREE,put,S,bx1,cy,shroudAt,kimono,drape,doll,hina,portrait,candle,litter,win,tube,exitSign,lamp,black,redC,gold,porc,woodO,clothM,basic,mix}=K;
+ deco(K){const{THREE,put,S,bx1,cy,shroudAt,kimono,drape,doll,hina,stDoll,portrait,candle,litter,win,tube,exitSign,lamp,black,redC,gold,porc,woodO,clothM,basic,mix}=K;
   litter(11,.012,.02);
   // 宴会場：上座に並んだ客
   for(const[x,z,r]of[[-.2,-1.65,PI],[2.2,-1.65,PI+.1],[4.4,-.35,PI-.1],[2.2,1.25,PI],[-.2,1.25,PI+.15]])shroudAt(x,z,r+PI,.86,.8);
@@ -82,7 +82,7 @@ export default {
   and(8.9,-3.4-.9);and(14.4,2.6);and(7.0,.2,.6);and(10.6,ZO+.7);and(4.4,ZO-6.6,.7);and(15.6,ZO-5.6,.7);and(9.4,ZO+5.5,.6);and(17.3,5,.7);and(14.7,ZO+5.6,.7);
   cho(8.6,3.6);cho(11.4,3.6);cho(17,ZO+5.5);cho(10.9,-4.75,.5);
   // 人形の間：段いっぱいの市松人形が、入口を見ている
-  const kM=[0x7a1418,0x2a3a5c,0x5c2a4a,0x3a4a2a,0x8a5a1c].map(c=>S({color:c,roughness:.9}));for(let k=0;k<3;k++)for(let j=0;j<9;j++){const x=-1.04-k*.38,z=ZO-1.35+j*.46,y=.3+k*.35,s=1.5+.35*Math.sin(j*3+k*5),m=kM[(j*2+k)%5];put(cy(.03,.075,.17,12),m,x,y+.085*s,z,0,0,0,s);put(bx1,m,x,y+.11*s,z,0,0,0,.05*s,.05*s,.19*s);put(new THREE.SphereGeometry(.036,14,10),porc,x,y+.2*s,z,0,0,0,s);put(new THREE.SphereGeometry(.043,14,10,0,7,0,1.35),black,x-.004*s,y+.206*s,z,0,0,-.0,s);put(bx1,black,x-.024*s,y+.18*s,z,0,0,0,.03*s,.075*s,.082*s);for(const e of[-1,1])put(new THREE.SphereGeometry(.005,6,5),black,x+.034*s,y+.2*s,z+e*.013*s,0,0,0,s);}
+  const kC=[0x9a2024,0x3a4e78,0x7a3a62,0x4e6238,0xa87028];for(let k=0;k<3;k++)for(let j=0;j<9;j++)stDoll(-1.04-k*.38,.3+k*.35,ZO-1.35+j*.46,Math.PI/2+.1*Math.sin(j*5+k*3),.335+.075*Math.sin(j*3+k*5),kC[(j*2+k)%5]);
   for(let j=0;j<3;j++)portrait(.6+j*.9,1.95,ZO+2.9,PI,.9);candle(1.0,.32,ZO+.35,.12);candle(1.5,.32,ZO+.8,.08);lamp(.4,.7,ZO+.6,0xff8a3a,.9,'candle');
   kimono(15.5,ZO+1.5);shroudAt(12.7,ZO-4.8+.4,0,.9,.35);
   // 掛け軸
