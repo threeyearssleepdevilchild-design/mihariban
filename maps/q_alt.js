@@ -165,14 +165,14 @@ mg(furn);mg(F0);{const a=TB?[.45,.45]:K==='pour'?[.33,.33]:K==='order'?[.38,.98]
  const fin=(x,z)=>{E.F.key=1;E.ev('aA',x,z);E.hearNoise(x,z,13);},drop=(k,x,z)=>{q().d[k]=[+x.toFixed(1),+z.toFixed(1)];q().h[k]=-1;set(k,'0');};let op=0,bt=15,gn=0,lo={},rn={},hT={};
  const ordTxt=()=>[...(q().m||'')].map(k=>NM[+k]).join(K==='order'?'→':'・'),table=()=>C.names?[0,1,2,3].map(k=>C.num[k]+'番　'+C.kids[+(q().m||'0123').indexOf(k)]).join('\n'):DST.slice(0,cnt()).map((d,j)=>room(d)+'　'+NM[want(j)]).join('\n');
  C.ev[3]=C.ev[3].replace(/配電室|倉庫|発電機室|機械室/,E.T_.store);const eA2=C.ev[3];
- return{auto:1,alt:NO+1,NM,carries:()=>OBJ?NM.map((n,k)=>st(k)===1?[n+nn,cr()[(q().h||[])[k]]]:0).filter(Boolean):(q().h||[]).map((v,c)=>v>0?[K==='feed'?NM[v-1]:K==='pour'?C.lname:'種火',cr()[c]]:0).filter(v=>v&&v[1]),mode:K,evs:{slip:{t:'持っていた物が消えた。元の場所に戻ったようだ',s:'creak',near:4},aP:{t:eP,s:'piano',near:9},aO:{t:eO,s:'unlock',near:14},aN:{t:eN,s:'neck'},aA:{t:eA2,s:'unlock'},aX:{t:K==='flame'?eN:'',s:'',near:7}},spots:{DST,BOOK,SRC},
+ return{auto:1,alt:NO+1,NM,carries:()=>OBJ?NM.map((n,k)=>st(k)===1?[n+nn,cr()[(q().h||[])[k]]]:0).filter(Boolean):(q().h||[]).map((v,c)=>v>0?[K==='feed'?NM[v-1]:K==='pour'?C.lname:'種火',cr()[c]]:0).filter(v=>v&&v[1]),mode:K,evs:{slip:{t:'持っていた物が消えた。元の場所に戻ったようだ',s:'creak',near:4},aP:{t:eP,s:'piano',near:9},aO:{t:eO,s:'unlock',near:14},aN:{t:eN+(K==='order'?'。持っていた物は、元の場所へ戻った':''),s:'neck'},aA:{t:eA2,s:'unlock'},aX:{t:K==='flame'?eN:'',s:'',near:7}},spots:{DST,BOOK,SRC},
   init(){op=0;bt=15;lo={};rn={};hT={};gn=0;const sh=a=>a.slice().sort(()=>Math.random()-.5),c=cr().length;
    if(K==='flame'){const n=Math.min(5,2+c);return{q:{a:NO+1,n,t:Array(n).fill(0),h:Array(N8).fill(0)}};}
    if(K==='feed'){const n=Math.min(5,2+c);let m='';for(let i=0;i<n;i++)m+=i<3?'':R(3);m=sh([0,1,2]).join('')+m;return{q:{a:NO+1,n,s:'0'.repeat(n),m,h:Array(N8).fill(0)}};}
    if(K==='pour'){const n=c<2?150:c<3?210:c<4?280:c<5?350:c<7?430:520;return{q:{a:NO+1,n,v:0,h:Array(N8).fill(0)}};}
    const up=sh(SRC.map((_,i)=>i).filter(i=>f(SRC[i][1]))),dn=sh(SRC.map((_,i)=>i).filter(i=>!f(SRC[i][1]))),p=[];for(let i=0;i<NN;i++){const a=i%2?up:dn,b=i%2?dn:up;p.push(a.length?a.pop():b.pop());}
    const all=NM.map((_,i)=>i),z=v=>all.map(()=>v),gn2=c<3?3:c<7?4:5;return{q:{a:NO+1,...K==='gather'?{n:gn2}:{},s:'0'.repeat(NN),h:z(-1),d:z(0),w:z(-1),p:sh(p),m:sh(all).slice(0,K==='gather'?gn2:NN).join('')}};},
-  guide(a){const F=E.F,A=E.arukis(),h=mine();if(!q().a)return;a(C.hint+'を読む（読まなくても進める）',BOOK[0],BOOK[1],F.safe||done()>0||F.key);
+  guide(a){const F=E.F,A=E.arukis(),h=mine();if(!q().a)return;a(room(BOOK)+'にある'+C.book[1]+'を読む（読まなくても進める）',BOOK[0],BOOK[1],F.safe||done()>0||F.key);
    if(K==='flame'){a('板場の種火を取る（走ると消える）',SRC[0][0],SRC[0][1],F.key);for(let j=0;j<cnt();j++)a(room(DST[j])+'の灯籠を灯す'+(left(j)>0?'　残り'+left(j)+'秒':''),DST[j][0],DST[j][1],left(j)>0||F.key);}
    else if(K==='feed')for(let j=0;j<cnt();j++)a(room(DST[j])+'に「'+NM[want(j)]+'」を入れる',DST[j][0],DST[j][1],st(j)===2||F.key);
    else if(K==='pour'){a(C.from+'で'+C.lname+'を汲む（走るとこぼれる）',SRC[0][0],SRC[0][1],F.key);a(C.place+'に'+C.verb+'　'+done()+'/'+cnt(),DST[0][0],DST[0][1],F.key);}
@@ -193,7 +193,7 @@ mg(furn);mg(F0);{const a=TB?[.45,.45]:K==='pour'?[.33,.33]:K==='order'?[.38,.98]
     if(K==='flame'){Q.t[j]=cr().length<2?300:cr().length<3?240:200;E.ev('aO',p[0],p[1]);E.hearNoise(p[0],p[1],6);if(Q.t.every(t=>t>0))fin(p[0],p[1]);return;}
     if(K==='pour'){const v=Q.h[c];Q.h[c]=0;Q.v=Math.min(Q.n,(Q.v||0)+v);E.ev('aO',p[0],p[1]);E.hearNoise(p[0],p[1],8);if(Q.v>=Q.n)fin(p[0],p[1]);return;}
     if(K==='feed'){if(st(j)===2)return;Q.h[c]=0;if(want(j)===h){set(j,'2');E.ev('aO',p[0],p[1]);E.hearNoise(p[0],p[1],10);if(cN()===cnt())fin(p[0],p[1]);}else{E.ev('aN',p[0],p[1]);E.hearNoise(p[0],p[1],18);}return;}
-    const n0=cN(),ok=K==='gather'?Q.m.includes(h):K==='order'?+Q.m[n0]===h:inSlot(j)<0&&want(j)===h;if(!ok){if(!ONE&&inSlot(j)>=0)return;E.ev('aN',p[0],p[1]);E.hearNoise(p[0],p[1],18);if(K==='gather'){Q.d[h]=0;Q.h[h]=-1;set(h,'0');}return;}set(h,'2');Q.h[h]=-1;Q.w[h]=ONE?n0:j;E.ev('aO',p[0],p[1]);E.hearNoise(p[0],p[1],7);if(cN()===cnt())fin(p[0],p[1]);return;}
+    const n0=cN(),ok=K==='gather'?Q.m.includes(h):K==='order'?+Q.m[n0]===h:inSlot(j)<0&&want(j)===h;if(!ok){if(!ONE&&inSlot(j)>=0)return;E.ev('aN',p[0],p[1]);E.hearNoise(p[0],p[1],18);if(K==='gather'||K==='order'){Q.d[h]=0;Q.h[h]=-1;set(h,'0');}return;}set(h,'2');Q.h[h]=-1;Q.w[h]=ONE?n0:j;E.ev('aO',p[0],p[1]);E.hearNoise(p[0],p[1],7);if(cN()===cnt())fin(p[0],p[1]);return;}
    void me;},
   tick(dt){const Q=q(),F=E.F;if(!Q.a)return;const A=E.arukis(),G1=E.W.G,ng=G1&&G1.n!==gn;
    if(!F.key){if(K==='flame'){for(let j=0;j<cnt();j++)if(Q.t[j]>0){const k='t'+j;lo[k]=(lo[k]||0)+dt;if(lo[k]>=1){lo[k]-=1;Q.t[j]-=1;if(Q.t[j]===0)E.ev('aX',DST[j][0],DST[j][1]);}}
@@ -205,11 +205,11 @@ mg(furn);mg(F0);{const a=TB?[.45,.45]:K==='pour'?[.33,.33]:K==='order'?[.38,.98]
     if(C.beat&&(bt-=dt)<=0){bt=20+Math.random()*12;for(let k=0;k<NN;k++)if(st(k)===1){const o=A.find(a=>a.id===cr()[Q.h[k]]);if(o)E.hearNoise(o.p.x,o.p.z,9);}}}
    gn=G1?G1.n:0;if(F.power&&!F.open){if(op<=0)op=3.5;if((op-=dt)<=0){F.open=1;E.ev('open',E.EX,E.EZ);E.hearNoise(E.EX,E.EZ,11);}}},
   goal(){const F=E.F,h=E.view==='walk'?mine():-1,c=done()+'/'+need();if(F.power)return'出口へ向かう。まもなく開く';if(F.key)return E.T_.store+'の'+E.T_.power+'で電源を入れる';
-   if(K==='flame')return h>=0?'火を消さないように歩いて、灯籠を灯す　'+c:F.safe?'板場の種火で、すべての灯籠を同時に灯す　'+c:C.hint+'を読む';
-   if(K==='feed')return h>=0?NM[h]+'を、好む水槽の餌入れに入れる　'+c:F.safe?'2階の調餌室の餌を、水槽ごとに入れる　'+c+'（好みは当番表）':C.hint+'を読む';
-   if(K==='pour')return h>=0?C.lname+'（残り'+q().h[cr().indexOf(E.ME())]+'）を、'+C.place+'へ運ぶ　'+c:F.safe||done()?C.from+'で'+C.lname+'を汲み、'+C.place+'に注ぐ　'+c:C.hint+'を読む';
+   if(K==='flame')return h>=0?'火を消さないように歩いて、灯籠を灯す　'+c:F.safe?'板場の種火で、すべての灯籠を同時に灯す　'+c:room(BOOK)+'にある'+C.book[1]+'を読む';
+   if(K==='feed')return h>=0?NM[h]+'を、好む水槽の餌入れに入れる　'+c:F.safe?'2階の調餌室の餌を、水槽ごとに入れる　'+c+'（好みは当番表）':room(BOOK)+'にある'+C.book[1]+'を読む';
+   if(K==='pour')return h>=0?C.lname+'（残り'+q().h[cr().indexOf(E.ME())]+'）を、'+C.place+'へ運ぶ　'+c:F.safe||done()?C.from+'で'+C.lname+'を汲み、'+C.place+'に注ぐ　'+c:room(BOOK)+'にある'+C.book[1]+'を読む';
    if(h>=0&&ONE&&C.lab)return NM[h]+nn+'を、'+(K==='order'?'正しい順番で':'本物なら')+C.place+'に'+C.verb+'　'+c;
-   if(h>=0)return NM[h]+nn+'を、正しい'+(K==='order'?'順番で解剖室の台':C.names?'名前の靴箱':C.torso?'体':'台')+'へ運ぶ　'+c;if(F.safe||cN())return C.what+'を探して、'+C.place+(C.verb==='届ける'?'へ':'に')+C.verb+'　'+c+(E.noMi()||C.names?'':'（答えはカメラに映る）');return C.hint+'を読む';},
+   if(h>=0)return NM[h]+nn+'を、正しい'+(K==='order'?'順番で解剖室の台':C.names?'名前の靴箱':C.torso?'体':'台')+'へ運ぶ　'+c;if(F.safe||cN())return C.what+'を探して、'+C.place+(C.verb==='届ける'?'へ':'に')+C.verb+'　'+c+(E.noMi()||C.names?'':'（答えはカメラに映る）');return room(BOOK)+'にある'+C.book[1]+'を読む';},
   frame(T,dt){const Q=q(),on=E.playing()&&!!Q.a,cam=E.view==='cam',me=cr().indexOf(E.EYE()),walk=E.view==='walk';furn.visible=F0.visible=on;
    const hold=(g,o,mineH,y=0)=>{const p=mineH?E.pl:o.p,s=Math.sin(p.yaw),c=Math.cos(p.yaw);g.visible=!p.hid;dim(g,mineH);if(mineH){g.position.set(p.x-s*.52+c*.23,1.08+y+.008*Math.sin(T*2.6),p.z-c*.52-s*.23);g.rotation.set(0,p.yaw+(C.torso?-.15:.2),0);}else{g.position.set(p.x-s*.3+c*.12,.98+y,p.z-c*.3-s*.12);g.rotation.set(0,p.yaw,0);}};
    STD.forEach((g,i)=>{g.visible=on&&(Q.p||[]).includes(i);});

@@ -8,7 +8,7 @@ window.solveA=(seed,qz)=>{const S=proto,M=S.M,log=[];document.getElementById('go
  if(E.mode==='flame'){for(let j=0;j<Q().n;j++){if(!Q().h[0])go(/種火/);go(/灯す/,D[j]);}}
  else if(E.mode==='pour'){let n=0;while(!S.F.key&&n++<9){go(/を汲む/);S.step(150);if(n===1&&Q().h[0]>=100)throw Error('こぼれない');go(/を注ぐ/);}log.push('往復'+n);}
  else if(E.mode==='feed'){const N=NM;take((m()[0]+1)%3);go(/入れる/,D[0]);if(Q().s[0]==='2')throw Error('誤答で通る');for(let j=0;j<Q().n;j++){take(m()[j]);go(/入れる/,D[j]);}}
- else{if(names.length!==NM.length)throw Error('拾える物'+names.length);const one=E.mode!=='match',bad=E.mode==='gather'?NM.map((_,i)=>i).find(i=>!m().includes(i)):m()[1];take(bad);go(/に.*を/,D[0]);if(Q().s[bad]==='2')throw Error('誤答で通る');
-  if(E.mode==='gather'){if(Q().s[bad]!=='0')throw Error('偽物が戻らない');take(bad);take(m()[0]);go(/に.*を/,D[0]);}else if(E.mode==='match')go(/に.*を/,D[1]);else{S.W.G={n:99,w:'me',x:S.pl.x,z:S.pl.z,d:0,q:0};E.tick(.01);S.W.G=null;}
-  for(let j=0;j<m().length;j++){const k=m()[j];if(Q().s[k]==='2')continue;take(k);go(/に.*を/,D[one?0:j]);}}
+ else{if(names.length!==NM.length)throw Error('拾える物'+names.length);const one=E.mode!=='match',bad=E.mode==='gather'?NM.map((_,i)=>i).find(i=>!m().includes(i)):m()[1];take(bad);go(/(に|へ).*を/,D[0]);if(Q().s[bad]==='2')throw Error('誤答で通る');
+  if(E.mode==='gather'){if(Q().s[bad]!=='0')throw Error('偽物が戻らない');take(bad);take(m()[0]);go(/(に|へ).*を/,D[0]);}else if(E.mode==='match')go(/(に|へ).*を/,D[1]);else if(Q().s[bad]!=='0'||+Q().h[bad]>=0)throw Error('順番違いで戻らない');
+  for(let j=0;j<m().length;j++){const k=m()[j];if(Q().s[k]==='2')continue;take(k);go(/(に|へ).*を/,D[one?0:j]);}}
  if(!S.F.key)throw Error('鍵が出ない '+JSON.stringify(Q()));go(/鍵を開ける/);go(/電源を入れる/);S.step(150);if(!S.F.open)throw Error('出口が開かない');go(/脱出/);return{log,res:document.getElementById('oT').textContent+S.W.end};};
