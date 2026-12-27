@@ -176,7 +176,7 @@ mg(furn);mg(F0);{const a=TB?[.45,.45]:K==='pour'?[.33,.33]:K==='order'?[.38,.98]
    if(K==='flame'){a('板場の種火を取る（走ると消える）',SRC[0][0],SRC[0][1],F.key);for(let j=0;j<cnt();j++)a(room(DST[j])+'の灯籠を灯す'+(left(j)>0?'　残り'+left(j)+'秒':''),DST[j][0],DST[j][1],left(j)>0||F.key);}
    else if(K==='feed')for(let j=0;j<cnt();j++)a(room(DST[j])+'に「'+NM[want(j)]+'」を入れる',DST[j][0],DST[j][1],st(j)===2||F.key);
    else if(K==='pour'){a(C.from+'で'+C.lname+'を汲む（走るとこぼれる）',SRC[0][0],SRC[0][1],F.key);a(C.place+'に'+C.verb+'　'+done()+'/'+cnt(),DST[0][0],DST[0][1],F.key);}
-   else for(let k=0;k<NN;k++){if(K==='gather'&&!q().m.includes(k))continue;const s=st(k),o=s===1?A.find(v=>v.id===cr()[q().h[k]]):0,p=s===2?DST[ONE?0:q().w[k]]:o?[o.p.x,o.p.z]:at(k),j=[...q().m].map(Number).indexOf(k);a(NM[k]+nn+(K==='order'?'（'+(j+1)+'番目）':'　→　'+(C.names?C.kids[j]+'の靴箱':room(DST[j])))+(s===1?'　運んでいる人':''),p[0],p[1],s===2||F.key);}
+   else for(let k=0;k<NN;k++){if(K==='gather'&&!q().m.includes(k))continue;const s=st(k),o=s===1?A.find(v=>v.id===cr()[q().h[k]]):0,p=s===2?DST[ONE?0:q().w[k]]:o?[o.p.x,o.p.z]:at(k),j=[...q().m].map(Number).indexOf(k);a(NM[k]+nn+(K==='order'?'（'+(j+1)+'番目）':'　→　'+(C.names?C.kids[j]+'の靴箱':room(DST[ONE?0:j])))+(s===1?'　運んでいる人':''),p[0],p[1],s===2||F.key);}
    a('配電盤で電源を入れる',E.BK[0],E.BK[1],F.power,F.key);void h;},
   targets(add){const F=E.F,h=mine(),_=0;add(BOOK[0],BOOK[1],C.book[1]+'を読む',()=>{E.act('q',0);const nm=E.noMi()&&clue.length;E.note(C.book[1],C.names||K==='feed'?table():nm?(ONE?ordTxt():table()):C.book[2],nm?'（ミハリがいないので、答えがここに書かれている）':C.book[3],1);});
    if(!F.power)add(E.BK[0],E.BK[1],'電源を入れる',()=>E.act('power',0));if(F.key)return;
