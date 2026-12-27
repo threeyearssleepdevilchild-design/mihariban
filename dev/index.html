@@ -441,7 +441,7 @@ const useView=()=>{if(!TWO)return;useMo(view==='god'?MA:view==='cam'?HF(CAMS[cam
 const ut={on:0,x:0,z:0,yaw:0,t:0,nx:0,nz:0,nyaw:0}; // 2体目「ウツシミ」：カメラにだけ映る
 const MODES=['wait','roam','search','chase'],ROLE={aruki:'アルキ',mihari:'ミハリ',watch:'観戦'};
 // 難しさ。進行役が選ぶ
-const DF=[{n:'やさしい',d:'3回捕まると脱落。怪異は気づくのが遅い',lives:3,rageCh:.42,rageLen:30,rageChase:3.75,roam:.95,search:1.3,chase:2,notice:1.7,sight:5.5,stare:9,firstMove:45,ngWait:14},{n:'ふつう',d:'2回捕まると脱落',lives:2,rageCh:.55,rageLen:40,rageChase:4,roam:1.05,search:1.45,chase:2.35,notice:1.25,sight:6.5,stare:7,firstMove:35,ngWait:10},{n:'こわい',d:'1回で脱落。怪異は速く、目がいい',lives:1,rageCh:.7,rageLen:45,rageChase:4.3,roam:1.2,search:1.7,chase:2.6,notice:.9,sight:7.5,stare:5.5,firstMove:20,ngWait:7}];
+const DF=[{n:'やさしい',d:'4回捕まると脱落。怪異は気づくのが遅い',lives:4,rageCh:.42,rageLen:30,rageChase:3.75,roam:.95,search:1.3,chase:2,notice:1.7,sight:5.5,stare:9,firstMove:45,ngWait:14},{n:'ふつう',d:'3回捕まると脱落',lives:3,rageCh:.55,rageLen:40,rageChase:4,roam:1.05,search:1.45,chase:2.35,notice:1.25,sight:6.5,stare:7,firstMove:35,ngWait:10},{n:'こわい',d:'2回捕まると脱落。怪異は速く、目がいい',lives:2,rageCh:.7,rageLen:45,rageChase:4.3,roam:1.2,search:1.7,chase:2.6,notice:.9,sight:7.5,stare:5.5,firstMove:20,ngWait:7}];
 // 今夜の異変。「ふつう」以上で毎回1つ選ばれ、ルールが少し変わる
 const AN=[null,{n:'耳がいい',d:'怪異は遠くの音まで聞きつける。そのかわり、目はよく見えていない'},{n:'目がいい',d:'怪異は遠くから見つけてくる。そのかわり、耳は遠い。走っても気づかれにくい'},{n:'鳴りやまない電話',d:'館内の電話がひとりでに鳴り、怪異がそこへ向かう'},{n:'足音がしない',d:'怪異の足音が聞こえない。追ってくるときだけ聞こえる。歩みは少し遅い'},{n:'深い闇',d:'懐中電灯が弱い。そのかわり、照明を3か所まで点けられて電力も長持ちする'},{n:'閉まる扉',d:'開けておいた扉が、ひとりでに閉まっていく'},{n:'声を聞く',d:'大きな声を出すと、怪異がそこへ寄ってくる。小さな声で伝え合う'}];
 let anOn=1;try{if(localStorage.getItem('mihari-an')==='0')anOn=0;}catch(e){}
