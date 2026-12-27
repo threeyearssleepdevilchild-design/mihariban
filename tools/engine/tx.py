@@ -111,7 +111,32 @@ def c_board(n,col,holes,nx,ny,drop,rough=.95,bar=None):
     save(n,c,H,np.full((F,F),rough),512)
 def c_ryokan():c,H,g=planks(F,F,5,[(104,72,42),(76,50,28),(34,20,11)],True,0,.004);b,e=stain(F,F,.9);c=mx(c,C(24,16,9),.6*b+.4*e);save('c_ryokan',c,H,.62+.15*ss(-1,2,g),512)
 def c_aqua():f=N(F,F,1,30,1e9);l=N(F,F,2.5,1,20);c=C(15,20,26)*(1+.12*f+.2*l)[...,None];save('c_aqua',c,.0006*f+.002*l*.3,.8+.05*l,512)
-A=dict(w_komin=w_komin,w_ryokan=w_ryokan,w_hosp=w_hosp,w_conc=w_conc,w_school=w_school,w_aqua=w_aqua,f_check=f_check,f_plank=f_plank,f_gym=f_gym,f_parq=f_parq,f_lino=f_lino,f_tile=f_tile,f_conc=f_conc,f_navy=f_navy,f_carpet=f_carpet,f_tat=f_tat,c_komin=lambda:c_board('c_komin',(168,162,142),'worm',4,2,0),c_hosp=lambda:c_board('c_hosp',(158,160,150),'worm',3,3,.13,bar=(150,152,146)),c_school=lambda:c_board('c_school',(186,182,166),'dot',4,4,0),c_ryokan=c_ryokan,c_aqua=c_aqua)
+def rivets(h,w,px,xs,ys,r=.009):# 鋲。xs,ys は(m)
+    y,x=np.mgrid[0:h,0:w]/px;H=np.zeros((h,w));
+    for a,b in [(a,b) for a in xs for b in ys]:
+        d=np.hypot(x-a,y-b);H=np.maximum(H,.005*np.sqrt(np.clip(1-(d/r)**2,0,1)))
+    return H
+def rust(h,w,c,H,k=1.):# 塗膜の下から広がる錆と、垂れた錆水
+    n=N(h,w,2.5,2,120);r=ss(1.05-.25*k,1.5-.25*k,n);s=streak(h,w,.8);f=N(h,w,1.2,30,1e9);c=mx(c,C(92,48,22)*(1+.16*f)[...,None],.9*r);c=mx(c,C(70,34,14),.55*s*k);return c,H-.0016*r+.0006*r*f,r,s
+def w_ship():# 船の隔壁：溶接した鋼板と鋲、腰の帯
+    y,x=np.mgrid[0:HH,0:W]/PW;f=N(HH,W,1.2,40,1e9);l=N(HH,W,2.6,1,14);c=C(170,172,160)*(1+.03*f+.06*l)[...,None];dx=np.minimum(x%1,1-x%1);dy=np.abs(y-1.32);d=np.minimum(dx,dy);H=.0035*(1-ss(.008,.02,d))+.0010*l*.5
+    H=H+rivets(HH,W,PW,[.05,.95,1.05,1.95],list(np.arange(.07,2.6,.125)))+rivets(HH,W,PW,list(np.arange(.06,2,.125)),[1.27,1.37]);lo=(2.6-y)<1.05;c=np.where(lo[...,None],c*C(150,165,150)/C(170,172,160),c)
+    H,c=band(H,c,1.05,.05,.010,(120,112,88));H,c=band(H,c,.07,.14,.006,(40,42,40));p=ss(1.35,1.38,N(HH,W,2.5,2,120));c=mx(c,C(120,96,74),.75*p);c,H,r,s=rust(HH,W,c,H,.9);c,m=dirt(c,H,HH,W);save('w_ship',c,H,.55+.35*r+.2*p-.12*s,PW,1.)
+def w_yuen():# 見世物小屋の板壁：色あせた塗装、星、電球の並ぶ横木
+    d,G,g=planks(HH,W,10,[(214,204,180),(188,176,150),(120,104,80)],gap=.005);y,x=np.mgrid[0:HH,0:W]/PW;Y=2.6-y;c=d;H=G
+    p=ss(.9,.95,N(HH,W,2.5,2,140)+.25*g);c=mx(c,C(104,82,58)*(1+.10*g)[...,None],.85*p);H=H-.0012*p
+    for a,b,R in [(.5,2.0,.20),(1.5,1.72,.15),(1.0,2.28,.09)]:
+        q=np.arctan2(Y-b,x-a)-np.pi/2;rr=np.hypot(x-a,Y-b);e=R*(.62+.38*np.cos(5*q))*.9;t=1-ss(-.004,.004,rr-e);c=mx(c,C(236,226,190)*.98,.55*t*(1-p))
+    H,c=band(H,c,1.05,.13,.016,(150,60,46))
+    for k in range(8):
+        r=np.hypot(x-(.125+.25*k),Y-1.05);b=np.sqrt(np.clip(1-(r/.026)**2,0,1));H=np.maximum(H,.018+.02*b*(b>0));c=mx(c,C(226,206,150) if k%3 else C(60,54,44),(b>0)*1.)
+    H,c=band(H,c,.07,.14,.010,(70,40,30));s=streak(HH,W);c=mx(c,C(56,40,24),.75*s);b,e=stain(HH,W,.9);c=mx(c,C(80,64,40),.4*b+.35*e);c,m=dirt(c,H,HH,W);save('w_yuen',c,H,.8+.1*p-.15*s,PW,1.1)
+def c_ship():# 船の天井：鋼板と梁
+    n=1024;px=512;y,x=np.mgrid[0:n,0:n]/px;f=N(n,n,1.2,40,1e9);l=N(n,n,2.6,1,14);c=C(150,152,144)*(1+.03*f+.07*l)[...,None];u=np.abs(((x+.25)%.5)-.25);H=.012*(1-ss(.028,.034,u));H=np.maximum(H,.0035*(1-ss(.008,.02,np.minimum(y%1,1-y%1))));H=H+rivets(n,n,px,[.06,.44,.56,.94,1.06,1.44,1.56,1.94],list(np.arange(.0625,2,.125)),.008);c,H,r,s=rust(n,n,c,H,.8);c,m=dirt(c,H,n,n);save('c_ship',c,H,.6+.3*r,px,1.)
+def f_steel():# 縞鋼板
+    n=1024;px=512;y,x=np.mgrid[0:n,0:n]/px;H=np.zeros((n,n))
+    P=.0625;i=np.floor(x/P).astype(int);j=np.floor(y/P).astype(int);u=(x/P)%1-.5;v=(y/P)%1-.5;s=np.where((i+j)%2==0,1,-1);a=(u+s*v)*.7071;b=(u-s*v)*.7071;q=(a/.52)**2+(b/.13)**2;H=.0028*np.sqrt(np.clip(1-q,0,1));f=N(n,n,1.2,30,1e9);l=N(n,n,2.6,1,16);w=ss(0,.6,q<1)*1.;c=C(92,96,96)*(1+.05*f+.10*l)[...,None];c=mx(c,C(150,152,150),.45*(q<.8)*ss(-1,1,l));H=np.minimum(H,H-.002*(1-ss(.004,.010,np.minimum(np.minimum(x%1,1-x%1),np.minimum(y%1,1-y%1)))));c,H,r,st=rust(n,n,c,H,.8);c,m=dirt(c,H,n,n);save('f_steel',c,H,np.clip(.42+.4*r+.1*l*.3,0,1),px,1.)
+A=dict(w_ship=w_ship,w_yuen=w_yuen,c_ship=c_ship,f_steel=f_steel,w_komin=w_komin,w_ryokan=w_ryokan,w_hosp=w_hosp,w_conc=w_conc,w_school=w_school,w_aqua=w_aqua,f_check=f_check,f_plank=f_plank,f_gym=f_gym,f_parq=f_parq,f_lino=f_lino,f_tile=f_tile,f_conc=f_conc,f_navy=f_navy,f_carpet=f_carpet,f_tat=f_tat,c_komin=lambda:c_board('c_komin',(168,162,142),'worm',4,2,0),c_hosp=lambda:c_board('c_hosp',(158,160,150),'worm',3,3,.13,bar=(150,152,146)),c_school=lambda:c_board('c_school',(186,182,166),'dot',4,4,0),c_ryokan=c_ryokan,c_aqua=c_aqua)
 if __name__=='__main__':
     for k in(sys.argv[1:] or A):rng=np.random.default_rng(abs(hash(k))%1000 if 0 else sum(map(ord,k)));A[k]()
     L=sorted(f for f in os.listdir(OUT) if f.endswith('.jpg') and not f.endswith(('_n.jpg','_r.jpg')));S=Image.new('RGB',(7*270,((len(L)+6)//7)*300))
