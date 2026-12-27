@@ -1,5 +1,6 @@
 from playwright.sync_api import sync_playwright
 import json,re,sys
+STAY=len(sys.argv)>2
 R=sys.argv[1].split(',') if len(sys.argv)>1 else ['mihari']+['aruki']*7
 TH=open('/tmp/t/node_modules/three/build/three.module.js').read()
 HTML=open('/home/claude/mihariban/dev/index.html').read().replace('https://deathnote-game-default-rtdb.asia-southeast1.firebasedatabase.app','http://127.0.0.1:9000?ns=t')
@@ -44,11 +45,11 @@ with sync_playwright() as p:
     w0.evaluate("document.getElementById('wf2').click()");W(1500);print('停電',allp("document.getElementById('msg').textContent"));
     w0.evaluate("document.getElementById('wf0').click()");W(1500);print('音',h.evaluate("proto.W.nb"),w0.evaluate("[0,1,2].map(i=>document.getElementById('wf'+i).textContent)"));h.evaluate("proto.W.nb.forEach(b=>b[2]=.05)");W(1500);print('鳴った',g1.evaluate("document.getElementById('msg').textContent"),h.evaluate("[proto.mo.mode,proto.W.nb.length]"))
     # 人狼が脱落しても続く→音だけ使える
-    h.evaluate("i=>{const S=proto,W=S.W,o=S.arukis().find(o=>o.id===i);W.c[i]=9;S.grabO(o);for(const k in W.wc)W.wc[k]=[0,0,0]}",w0.evaluate("proto.net.id"));w0.wait_for_function("proto.s.view!=='walk'");W(6000)
+    if not STAY:h.evaluate("i=>{const S=proto,W=S.W,o=S.arukis().find(o=>o.id===i);W.c[i]=9;S.grabO(o);for(const k in W.wc)W.wc[k]=[0,0,0]}",w0.evaluate("proto.net.id"));STAY or w0.wait_for_function("proto.s.view!=='walk'");W(6000)
     print('脱落後',h.evaluate("[proto.W.play,proto.W.end]"),w0.evaluate("[proto.s.view,document.getElementById('wf').hidden,[0,1,2].map(i=>document.getElementById('wf'+i).hidden)]"))
     w0.evaluate("[...document.getElementById('eyes').children][1]&&[...document.getElementById('eyes').children][1].click()");W(1500);w0.evaluate("document.getElementById('wf0').click()");W(1500);print('脱落した人狼の音',h.evaluate("proto.W.nb"),w0.inner_text('#msg'))
     # 仲間が脱出→投票
-    h.evaluate("(()=>{const W=proto.W;W.crew.forEach(id=>{if(!W.wf.includes(id))W.esc[id]=1})})()");h.wait_for_function('proto.W.vp===1');W(4000)
+    h.evaluate("(()=>{const W=proto.W;W.crew.forEach(id=>{if(!W.wf.includes(id))W.esc[id]=1})})()");W(5000);print('人狼だけ残る' if STAY else '全員抜けた',allp("[proto.W.vp,proto.playing,document.getElementById('goal').textContent]"),g1.inner_text('#msg') if STAY else '');STAY and h.evaluate('proto.W.vl=1');h.wait_for_function('proto.W.vp===1');W(4000)
     print('投票',allp("[proto.W.vp,document.getElementById('oT').textContent,document.querySelectorAll('#vtL button').length,document.getElementById('lobby').hidden]"));shot(gd[0],'vote')
     wn=aw[0];[g.evaluate("n=>{const b=[...document.querySelectorAll('#vtL button')].find(b=>b.textContent.startsWith(n));(b||document.querySelector('#vtL button')).click()}",wn) for g in P.values()];W(4000)
     print('結果',allp("[proto.W.vp,proto.W.wr,document.getElementById('oT').textContent,document.getElementById('lobby').hidden]"));print(g1.inner_text('#oB'),g1.inner_text('#oC'));shot(gd[0],'res')
